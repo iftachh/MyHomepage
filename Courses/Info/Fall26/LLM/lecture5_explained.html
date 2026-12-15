@@ -1,0 +1,1628 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 5 Explained</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --fg:#1d1d22; --muted:#5d6068; --line:#e3e1da;
+  --accent:#3b3fb6;
+  --orig-bg:#eef0fb; --orig-bd:#3b3fb6; --orig-h:#d9dcf6;
+  --mot-bg:#e9f3fb; --mot-bd:#1f78b4;
+  --int-bg:#fff6dd; --int-bd:#c98a00;
+  --stp-bg:#e7f6f2; --stp-bd:#138a72;
+  --try-bg:#f3eefc; --try-bd:#7b4fc9;
+  --chk-bg:#edf7ea; --chk-bd:#3a8a2f;
+  --wrn-bg:#fdeeea; --wrn-bd:#c2410c;
+  --code-bg:#f2f1ec;
+  --bar1:#3b3fb6; --bar2:#c98a00; --bar3:#138a72;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16171b; --panel:#1e2026; --fg:#e7e7ea; --muted:#a3a6ad; --line:#33363e;
+    --accent:#9ea2ff;
+    --orig-bg:#1f2238; --orig-bd:#8a8ef5; --orig-h:#2a2e4d;
+    --mot-bg:#17283a; --mot-bd:#5aa9e6;
+    --int-bg:#2e2715; --int-bd:#e0b040;
+    --stp-bg:#142c27; --stp-bd:#3cc3a3;
+    --try-bg:#261f36; --try-bd:#b08cf0;
+    --chk-bg:#1a2b18; --chk-bd:#7ccf6c;
+    --wrn-bg:#33201a; --wrn-bd:#f08a5d;
+    --code-bg:#2a2c33;
+    --bar1:#8a8ef5; --bar2:#e0b040; --bar3:#3cc3a3;
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#16171b; --panel:#1e2026; --fg:#e7e7ea; --muted:#a3a6ad; --line:#33363e;
+    --accent:#9ea2ff;
+    --orig-bg:#1f2238; --orig-bd:#8a8ef5; --orig-h:#2a2e4d;
+    --mot-bg:#17283a; --mot-bd:#5aa9e6;
+    --int-bg:#2e2715; --int-bd:#e0b040;
+    --stp-bg:#142c27; --stp-bd:#3cc3a3;
+    --try-bg:#261f36; --try-bd:#b08cf0;
+    --chk-bg:#1a2b18; --chk-bd:#7ccf6c;
+    --wrn-bg:#33201a; --wrn-bd:#f08a5d;
+    --code-bg:#2a2c33;
+    --bar1:#8a8ef5; --bar2:#e0b040; --bar3:#3cc3a3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:16px}
+body{margin:0; background:var(--bg); color:var(--fg);
+  font-family:"Source Serif 4", Georgia, "Times New Roman", serif; font-size:18px; line-height:1.62;}
+h1,h2,h3,h4,.ui,button,summary,.tag,.side,table,label,select,input{font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif}
+.layout{display:grid; grid-template-columns:280px minmax(0,1fr); gap:0; max-width:1240px; margin:0 auto}
+nav.side{position:sticky; top:0; align-self:start; height:100vh; overflow-y:auto; padding:22px 16px 40px 22px;
+  border-right:1px solid var(--line); font-size:14px; line-height:1.45}
+nav.side .brand{font-weight:700; font-size:15px; margin-bottom:4px}
+nav.side .sub{color:var(--muted); font-size:12.5px; margin-bottom:14px}
+nav.side a{color:var(--fg); text-decoration:none; display:block; padding:3px 8px; border-radius:6px}
+nav.side a:hover{background:var(--orig-bg)}
+nav.side a.active{background:var(--orig-h); color:var(--accent); font-weight:600}
+nav.side .part{margin:14px 0 4px; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:700}
+nav.side .l2{padding-left:22px; font-size:13px; color:var(--muted)}
+nav.side .l2.active{color:var(--accent)}
+.themebtn{margin-top:16px; font-size:12px; padding:5px 10px}
+main{padding:28px 32px 120px; min-width:0}
+.col{max-width:800px; margin:0 auto}
+header.top h1{font-size:34px; line-height:1.2; margin:0 0 6px; color:var(--accent)}
+header.top .meta{color:var(--muted); font-size:15px; font-family:Inter,sans-serif}
+h2.part{font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:70px 0 0; border-top:3px solid var(--accent); padding-top:10px}
+h2.sec{font-size:28px; margin:12px 0 10px; line-height:1.25}
+h3{font-size:21px; margin:38px 0 8px}
+h4{font-size:17px; margin:22px 0 6px}
+p{margin:10px 0}
+a{color:var(--accent)}
+.box{border-left:5px solid; border-radius:8px; padding:12px 18px 12px; margin:18px 0; background:var(--panel)}
+.box > .tag{display:inline-block; font-size:12.5px; font-weight:700; letter-spacing:.02em; margin-bottom:4px}
+.box.orig{background:var(--orig-bg); border-color:var(--orig-bd); box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.box.orig > .tag{color:var(--orig-bd)}
+.box.orig .slide{float:right; font-family:Inter,sans-serif; font-size:12px; color:var(--muted); background:var(--orig-h); padding:2px 8px; border-radius:20px}
+.box.mot{background:var(--mot-bg); border-color:var(--mot-bd)} .box.mot>.tag{color:var(--mot-bd)}
+.box.int{background:var(--int-bg); border-color:var(--int-bd)} .box.int>.tag{color:var(--int-bd)}
+.box.stp{background:var(--stp-bg); border-color:var(--stp-bd)} .box.stp>.tag{color:var(--stp-bd)}
+.box.try{background:var(--try-bg); border-color:var(--try-bd)} .box.try>.tag{color:var(--try-bd)}
+.box.chk{background:var(--chk-bg); border-color:var(--chk-bd)} .box.chk>.tag{color:var(--chk-bd)}
+.box.wrn{background:var(--wrn-bg); border-color:var(--wrn-bd)} .box.wrn>.tag{color:var(--wrn-bd)}
+.thm{background:var(--panel); border:1px solid var(--line); border-radius:8px; margin:10px 0; overflow:hidden}
+.thm .th{background:var(--orig-h); padding:5px 14px; font-family:Inter,sans-serif; font-weight:700; font-size:15px; color:var(--orig-bd)}
+.thm .tb{padding:8px 14px; font-style:italic}
+.thm.alg .th{background:#d7eedb; color:#2c7a3a}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .thm.alg .th{background:#1f3a24; color:#8fd89b} }
+:root[data-theme="dark"] .thm.alg .th{background:#1f3a24; color:#8fd89b}
+.thm.alg .tb{font-style:normal}
+ul.sl{padding-left:22px; margin:6px 0} ul.sl li{margin:4px 0}
+ul.sl li::marker{content:"▶  "; color:var(--orig-bd); font-size:.8em}
+.mathblock{overflow-x:auto; overflow-y:hidden; padding:2px 0}
+.katex{font-size:1.08em}
+.katex-display{margin:.6em 0}
+ul.sl li.mo::marker{content:""}
+.deriv{margin:10px 0; display:flex; flex-direction:column; gap:6px}
+.dl{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:14px; align-items:center;
+  background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 12px}
+.dl .dm{overflow-x:auto; overflow-y:hidden}
+.dl .dw{font-size:14.5px; color:var(--muted); font-family:Inter,sans-serif; line-height:1.4}
+.dl .dw b{color:var(--fg)}
+.dl.key{border:2px solid var(--int-bd)}
+.keyidea{font-family:Inter,sans-serif; font-size:14.5px; background:var(--int-bg); border:1px dashed var(--int-bd); border-radius:8px; padding:8px 12px; margin:10px 0}
+.revctl{display:flex; gap:8px; flex-wrap:wrap; margin-top:6px}
+button{font-size:13.5px; border:1px solid var(--line); background:var(--panel); color:var(--fg); padding:6px 12px; border-radius:7px; cursor:pointer}
+button:hover{border-color:var(--accent); color:var(--accent)}
+button.pri{background:var(--accent); color:#fff; border-color:var(--accent)}
+button.pri:hover{opacity:.9; color:#fff}
+.hidden-step{display:none !important}
+details{margin:8px 0; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 12px}
+details summary{cursor:pointer; font-weight:600; font-size:15px}
+details[open] summary{margin-bottom:6px}
+.q{margin:10px 0 4px; font-weight:600}
+.legend{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:14px 0}
+.legend .box{margin:0; padding:8px 12px; font-size:14.5px; font-family:Inter,sans-serif; line-height:1.4}
+figure{margin:14px 0; text-align:center}
+figure svg{max-width:100%; height:auto}
+figcaption{font-size:13.5px; color:var(--muted); font-family:Inter,sans-serif; margin-top:4px}
+.widget{font-family:Inter,sans-serif; font-size:14.5px}
+.widget .row{display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin:8px 0}
+.widget input[type=range]{width:180px; accent-color:var(--try-bd)}
+.widget .out{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin-top:8px}
+.widget table{border-collapse:collapse; width:100%; font-size:14px}
+.widget td,.widget th{border-bottom:1px solid var(--line); padding:4px 6px; text-align:left}
+.num{font-variant-numeric:tabular-nums; font-weight:600}
+.good{color:var(--chk-bd)} .bad{color:var(--wrn-bd)}
+.barwrap{display:flex; align-items:center; gap:8px; margin:4px 0}
+.barwrap .lbl{width:170px; flex:none}
+.barwrap .bar{height:16px; border-radius:4px; background:var(--bar1); transition:width .25s}
+.adj{border-collapse:collapse} .adj td,.adj th{border:1px solid var(--line); width:30px; height:28px; text-align:center; padding:0}
+.adj td.diag{background:var(--code-bg)}
+.trace{font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12.5px; background:var(--code-bg); border-radius:8px; padding:8px 10px; max-height:280px; overflow:auto; white-space:pre; line-height:1.35}
+code{font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.88em; background:var(--code-bg); padding:1px 5px; border-radius:4px}
+table.cov{border-collapse:collapse; width:100%; font-size:14px}
+table.cov th, table.cov td{border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top}
+table.cov th{background:var(--orig-h)}
+.pill{display:inline-block; font-family:Inter,sans-serif; font-size:11.5px; font-weight:700; padding:1px 8px; border-radius:20px; background:var(--wrn-bg); color:var(--wrn-bd); border:1px solid var(--wrn-bd); vertical-align:middle}
+.toc-mobile{display:none}
+@media (max-width: 1000px){
+  .layout{grid-template-columns:1fr}
+  nav.side{display:none}
+  .toc-mobile{display:block}
+  main{padding:18px 16px 80px}
+  .dl{grid-template-columns:1fr; gap:4px}
+  body{font-size:17px}
+}
+@media print{
+  nav.side,.toc-mobile,.revctl,.themebtn,.noprint{display:none !important}
+  .layout{display:block}
+  main{padding:0}
+  body{background:#fff; color:#000; font-size:11.5pt}
+  .hidden-step{display:grid !important}
+  .box,.thm,.dl,figure{break-inside:avoid}
+  h2.part{break-before:page}
+  details{border:none; padding:0}
+  details > *{display:block}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="toc">
+  <div class="brand">Lecture 5, explained</div>
+  <div class="sub">More Combinatorics &amp; Constructive Lovász Local Lemma</div>
+  <a href="#howto">How to use this page</a>
+  <a href="#toolkit">Toolkit refresher</a>
+  <div class="part">Part I · Combinatorics</div>
+  <a href="#s1">1 · Graph Homomorphisms</a>
+  <a class="l2" href="#s1-claim">The claim</a>
+  <a class="l2" href="#s1-proof">Proving the claim</a>
+  <a href="#s2">2 · Perfect Matchings</a>
+  <a class="l2" href="#s2-thm">Bregman's theorem</a>
+  <a class="l2" href="#s2-easy">Easier claim</a>
+  <a class="l2" href="#s2-proof">Proving Bregman's theorem</a>
+  <a href="#s3">3 · Shearer's Lemma</a>
+  <a class="l2" href="#s3-warm">Three variables</a>
+  <a class="l2" href="#s3-lemma">Lemma 2</a>
+  <a class="l2" href="#s3-cor">Corollary 3</a>
+  <a class="l2" href="#s3-ex">Example</a>
+  <a class="l2" href="#s3-gen">More generally</a>
+  <a href="#s4">4 · Gold Coins</a>
+  <a class="l2" href="#s4-cube">Coins in a cube</a>
+  <a class="l2" href="#s4-hyper">Hyperspace case</a>
+  <a href="#s5">5 · Independent Sets <span class="pill">skipped in class</span></a>
+  <a href="#s6">6 · Intersecting Graphs <span class="pill">skipped in class</span></a>
+  <a class="l2" href="#s6-cor">Corollary 5</a>
+  <a class="l2" href="#s6-thm">Theorem 6</a>
+  <div class="part">Part II · Algorithms</div>
+  <a href="#s7">7 · Constructive LLL</a>
+  <a class="l2" href="#s7-def">k-CNF, Theorems 8 &amp; 9</a>
+  <a class="l2" href="#s7-solver">The solver</a>
+  <a class="l2" href="#s7-time">Lemma 12</a>
+  <a class="l2" href="#s7-exec">Execution function</a>
+  <a class="l2" href="#s7-inj">f is injective</a>
+  <a class="l2" href="#s7-bound">Bounding running time</a>
+  <div class="part">Back matter</div>
+  <a href="#notes">Notes on the slides</a>
+  <a href="#resources">Further resources</a>
+  <a href="#coverage">Slide-by-slide coverage</a>
+  <button class="themebtn" id="themebtn">Toggle dark / light</button>
+</nav>
+
+<main>
+<div class="col">
+
+<header class="top">
+  <h1>Lecture 5: More Combinatorics &amp; Constructive Lovász Local Lemma</h1>
+  <div class="meta">Application of Information Theory · Iftach Haitner (TAU) · November 30, 2026 · A self-study companion to the handout slides (31 slides)</div>
+</header>
+
+<details class="toc-mobile"><summary>Contents</summary>
+  <p class="ui" style="font-size:14px;line-height:1.8">
+  <a href="#howto">How to use</a> · <a href="#toolkit">Toolkit</a> · <a href="#s1">1 Homomorphisms</a> · <a href="#s2">2 Matchings</a> · <a href="#s3">3 Shearer</a> · <a href="#s4">4 Gold coins</a> · <a href="#s5">5 Independent sets</a> · <a href="#s6">6 Intersecting graphs</a> · <a href="#s7">7 Constructive LLL</a> · <a href="#notes">Notes on the slides</a> · <a href="#resources">Resources</a> · <a href="#coverage">Coverage</a>
+  </p>
+</details>
+
+<section id="howto">
+<h3>How to use this page</h3>
+<p>Everything that appears on the slides is shown inside a <b>blue “📘 From the slides”</b> box, tagged with its slide number, using the slides' notation, so you can read along with the PDF. Everything else is added material, and each kind has its own colour:</p>
+<div class="legend">
+  <div class="box orig"><span class="tag">📘 From the slides</span><br>Original content, with its slide number. Statements are not changed.</div>
+  <div class="box mot"><span class="tag">🎯 Motivation</span><br>Why we care, before the formal content.</div>
+  <div class="box int"><span class="tag">💡 Intuition</span><br>Plain language, analogies, small examples with numbers.</div>
+  <div class="box stp"><span class="tag">🔍 Step-by-step</span><br>Each derivation one line at a time, with the reason for each step.</div>
+  <div class="box try"><span class="tag">🧪 Try it</span><br>Interactive widgets. Change the parameters and watch what happens.</div>
+  <div class="box chk"><span class="tag">✅ Check yourself</span><br>Short questions. Answers are hidden until you open them.</div>
+  <div class="box wrn"><span class="tag">⚠️ Note on the slides</span><br>Places where a slide is ambiguous, seems to have a typo, or leaves a question open.</div>
+</div>
+<p>Long proofs are revealed <b>one step at a time</b>. Click “Next step”, or “Show all” to see the whole proof. When you print the page, every step and every answer is shown.</p>
+</section>
+
+<section id="toolkit">
+<div class="box int"><span class="tag">💡 Toolkit refresher (not on the slides): the one idea behind the whole lecture</span>
+<p>Every result in Part I uses the same three-step pattern, so it helps to have it in mind before you start. All logarithms are base 2.</p>
+<ol>
+<li><b>Uniform ⇒ entropy = log(count).</b> If \(X\) is uniform over a finite set \(Q\), then \(H(X)=\log|Q|\). So to <i>upper-bound</i> \(|Q|\), it is enough to upper-bound \(H(X)\).</li>
+<li><b>Support bound.</b> For <i>any</i> random variable \(Y\) whose values lie in a set \(S\): \(H(Y)\le\log|S|\). We use this to bound pieces of \(X\). For example, if a coordinate can take only \(d\) values, its entropy is at most \(\log d\).</li>
+<li><b>Entropy algebra.</b> We split \(H(X)\) into pieces with
+  <ul>
+    <li>the <b>chain rule</b>: \(H(X_1,\dots,X_n)=\sum_i H(X_i\mid X_1,\dots,X_{i-1})\), which holds in <i>any</i> order of the variables;</li>
+    <li><b>conditioning reduces entropy</b>: \(H(A\mid B,C)\le H(A\mid B)\le H(A)\);</li>
+    <li><b>functions</b>: if \(Z=g(Y)\), then \(H(Y)=H(Y,Z)\) and \(H(A\mid Y)\le H(A\mid Z)\).</li>
+  </ul></li>
+</ol>
+<p>Read the pattern as: <i>count → entropy of a uniform sample → break into small pieces → bound each piece by counting its possible values → back to a count.</i> Part II turns this around. There, entropy shows that an algorithm <i>cannot</i> run for long, because a long run would compress random bits, and random bits cannot be compressed.</p>
+</div>
+</section>
+
+<!-- ===================== PART I ===================== -->
+<h2 class="part" id="part1">Part I · Combinatorics <span style="float:right;font-weight:400">slide 2</span></h2>
+
+<!-- ===================== SECTION 1 ===================== -->
+<section id="s1">
+<h2 class="sec">Section 1 · Graph Homomorphisms</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 3–5</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>A <i>homomorphism</i> is a way to “draw” a small pattern graph inside a big graph \(T\) so that every edge of the pattern lands on an edge of \(T\). Counting homomorphisms is a basic tool in extremal graph theory. For example, counting copies of a triangle or a path inside a big network. A typical question asks which of two patterns always has more copies, in <i>every</i> host graph \(T\).</p>
+<p>Here we compare a directed triangle \(H\) with a directed “cherry” \(G\) (one vertex pointing to two others). Counting both directly for every possible \(T\) is hopeless. Entropy settles it in a few lines. This is a good first example of the method.</p>
+</div>
+
+<h3 id="s1-claim">Counting # of graph homomorphisms</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 4</span>
+<ul class="sl">
+<li>\(T=(V_T,E_T)\) — directed graph (no self loops)</li>
+<li>\(G=(V_G,E_G)\) <span style="display:inline-block;vertical-align:middle;margin-left:20px">
+ <svg width="120" height="70" viewBox="0 0 120 70" aria-label="Graph G: 1 to 2, 1 to 3">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+  <g stroke="currentColor" fill="none" stroke-width="1.4">
+   <line x1="28" y1="32" x2="85" y2="12" marker-end="url(#ar)"/><line x1="28" y1="38" x2="85" y2="58" marker-end="url(#ar)"/>
+  </g>
+  <g font-family="Inter,sans-serif" font-size="12" text-anchor="middle">
+   <circle cx="20" cy="35" r="10" fill="var(--panel)" stroke="currentColor"/><text x="20" y="39">1</text>
+   <circle cx="95" cy="10" r="9" fill="var(--panel)" stroke="currentColor"/><text x="95" y="14">2</text>
+   <circle cx="95" cy="60" r="9" fill="var(--panel)" stroke="currentColor"/><text x="95" y="64">3</text>
+  </g></svg></span></li>
+<li>\(H=(V_H,E_H)\) <span style="display:inline-block;vertical-align:middle;margin-left:20px">
+ <svg width="120" height="80" viewBox="0 0 120 80" aria-label="Graph H: 1 to 2, 2 to 3, 3 to 1">
+  <g stroke="currentColor" fill="none" stroke-width="1.4">
+   <line x1="28" y1="36" x2="85" y2="14" marker-end="url(#ar)"/>
+   <line x1="95" y1="20" x2="95" y2="58" marker-end="url(#ar)"/>
+   <line x1="86" y1="66" x2="30" y2="45" marker-end="url(#ar)"/>
+  </g>
+  <g font-family="Inter,sans-serif" font-size="12" text-anchor="middle">
+   <circle cx="20" cy="40" r="10" fill="var(--panel)" stroke="currentColor"/><text x="20" y="44">1</text>
+   <circle cx="95" cy="10" r="9" fill="var(--panel)" stroke="currentColor"/><text x="95" y="14">2</text>
+   <circle cx="95" cy="68" r="9" fill="var(--panel)" stroke="currentColor"/><text x="95" y="72">3</text>
+  </g></svg></span></li>
+<li>\((x_1,x_2,x_3)\) is a <b>homomorphism</b> of \(G\) in \(T\), if \(x_1,x_2,x_3\in V_T\) and \((i,j)\in E_G \implies (x_i,x_j)\in E_T\) &nbsp;&nbsp;&nbsp; (might be \(x_1=x_2\))</li>
+<li>Example: see board</li>
+<li>\(\Hom(X,T)\): all homomorphisms of \(X\) in \(T\)</li>
+<li>Claim: \(|\Hom(H,T)|\le|\Hom(G,T)|\)</li>
+<li>Trivial if \(G\) were a subgraph of \(H\)</li>
+<li>Special case of a more general theorem</li>
+</ul>
+</div>
+
+<div class="box wrn"><span class="tag">⚠️ Notes on slide 4</span>
+<ul>
+<li><b>“(might be \(x_1=x_2\))”.</b> The point is that a homomorphism does not have to be injective. Different vertices of the pattern may land on the same vertex of \(T\). For <i>this particular</i> \(G\), though, \(x_1=x_2\) is impossible: \((1,2)\in E_G\) forces \((x_1,x_2)\in E_T\), and \(T\) has no self loops. What <i>can</i> happen in \(G\) is \(x_2=x_3\). We read the remark as “the \(x_i\) need not be distinct”.</li>
+<li><b>“Example: see board”.</b> The board example is not in the handout. Below we give our own examples, marked as additions.</li>
+<li><b>“Special case of a more general theorem”.</b> The slides don't say which theorem. We don't guess, and this page doesn't cover it.</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition and a concrete example (our own, replacing “see board”)</span>
+<p>Read a homomorphism of \(H\) as a <b>closed directed walk of length 3</b> in \(T\): \(x_1\to x_2\to x_3\to x_1\). Read a homomorphism of \(G\) as a <b>vertex together with an ordered pair of its out-neighbours</b>, repetition allowed: \(x_1\to x_2\) and \(x_1\to x_3\). So
+\[|\Hom(G,T)|=\sum_{x\in V_T} d^{+}(x)^2,\]
+where \(d^+(x)\) is the out-degree of \(x\). The claim says: <i>in any directed graph, the number of closed 3-walks is at most the sum of squared out-degrees.</i></p>
+<p><b>Example 1.</b> \(T\) is the directed 3-cycle \(a\to b\to c\to a\). Then \(\Hom(H,T)=\{(a,b,c),(b,c,a),(c,a,b)\}\), which has 3 elements. Every vertex has out-degree 1, so \(|\Hom(G,T)|=1^2+1^2+1^2=3\). The two counts are equal.</p>
+<p><b>Example 2.</b> \(T\) is the complete directed graph on \(q\) vertices (all ordered pairs, no loops). For \(H\) we need \(x_1,x_2,x_3\) pairwise distinct, which gives \(q(q-1)(q-2)\). For \(G\) we need only \(x_2\ne x_1\) and \(x_3\ne x_1\), which gives \(q(q-1)^2\). The claim holds, and the gap is strict for \(q\ge2\).</p>
+<p><b>Why it is not trivial.</b> If \(E_G\subseteq E_H\), every \(H\)-homomorphism would satisfy all of \(G\)'s constraints, so \(\Hom(H,T)\subseteq\Hom(G,T)\). But \((1,3)\in E_G\) while \(H\) has \((3,1)\), not \((1,3)\). No relabelling helps either: every vertex of \(H\) has out-degree 1, but vertex 1 of \(G\) has out-degree 2.</p>
+</div>
+
+<div class="box try"><span class="tag">🧪 Try it: count homomorphisms in your own \(T\)</span>
+<div class="widget" id="homW">
+<p style="margin-top:0">Click cells of the adjacency matrix to toggle directed edges of \(T\) on 4 vertices (row → column). The counts are computed by brute force over all \(4^3\) triples.</p>
+<div class="row">
+  <div id="homMatrix"></div>
+  <svg id="homSvg" width="220" height="200" viewBox="0 0 220 200" aria-label="Drawing of T"></svg>
+</div>
+<div class="row">
+  <button data-preset="cycle">Directed 3-cycle</button>
+  <button data-preset="complete">Complete digraph</button>
+  <button data-preset="tour">Transitive tournament</button>
+  <button data-preset="random">Random</button>
+  <button data-preset="clear">Clear</button>
+</div>
+<div class="out" id="homOut"></div>
+</div>
+</div>
+
+<h3 id="s1-proof">Proving the claim</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 5</span>
+<ul class="sl">
+<li>\((X_1,X_2,X_3)\leftarrow\Hom(H,T)\)</li>
+<li class="mo"><div class="mathblock">\[\begin{aligned}\log|\Hom(H,T)| &amp;= H(X_1,X_2,X_3)\\ &amp;= H(X_1)+H(X_2|X_1)+H(X_3|X_1,X_2)\\ &amp;\le H(X_1)+H(X_2|X_1)+H(X_3|X_2)\\ &amp;= H(X_1)+2\cdot H(X_2|X_1) \qquad\text{(by symmetry of } H)\end{aligned}\]</div></li>
+<li>Let \(D_2(x)\) be the distribution of \(X_2|X_1=x\), and let \(X_2'\sim D_2(X_1)\)</li>
+<li class="mo"><div class="mathblock">\[\begin{aligned}H(X_1,X_2,X_2') &amp;= H(X_1)+H(X_2|X_1)+H(X_2'|X_1,X_2)\\ &amp;= H(X_1)+H(X_2|X_1)+H(X_2'|X_1)\\ &amp;= H(X_1)+2\cdot H(X_2|X_1)\end{aligned}\]</div></li>
+<li>\((X_1,X_2),(X_1,X_2')\in E_T \implies (X_1,X_2,X_2')\in\Hom(G,T)\)</li>
+</ul>
+<p style="margin-left:4px">\(\implies H(X_1,X_2,X_2')\le\log|\Hom(G,T)|\)<br>
+\(\implies \log|\Hom(H,T)|\le\log|\Hom(G,T)|.\ \square\)</p>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step</span>
+<p>The plan: (i) write \(\log|\Hom(H,T)|\) as an entropy and bound it from above by \(H(X_1)+2H(X_2|X_1)\). (ii) Build a random homomorphism of \(G\) whose entropy is <i>exactly</i> that quantity. (iii) Use the support bound.</p>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">\(\log|\Hom(H,T)| = H(X_1,X_2,X_3)\)</div><div class="dw">\((X_1,X_2,X_3)\) is <b>uniform</b> on \(\Hom(H,T)\) (that is what “\(\leftarrow\)” means), and a uniform variable has entropy \(\log\)(support size).</div></div>
+ <div class="dl"><div class="dm">\(= H(X_1)+H(X_2|X_1)+H(X_3|X_1,X_2)\)</div><div class="dw"><b>Chain rule</b> for entropy.</div></div>
+ <div class="dl"><div class="dm">\(\le H(X_1)+H(X_2|X_1)+H(X_3|X_2)\)</div><div class="dw"><b>Conditioning reduces entropy.</b> We drop \(X_1\) from the condition, so the entropy can only go up.</div></div>
+ <div class="dl key"><div class="dm">\(H(X_3|X_2)=H(X_2|X_1)\)</div><div class="dw"><b>Symmetry of \(H\).</b> The rotation \((x_1,x_2,x_3)\mapsto(x_2,x_3,x_1)\) maps \(\Hom(H,T)\) onto itself: the constraints \((x_1,x_2),(x_2,x_3),(x_3,x_1)\in E_T\) are the same set of constraints after rotating. So \((X_2,X_3,X_1)\) is also uniform on \(\Hom(H,T)\). In particular \((X_2,X_3)\) has the same distribution as \((X_1,X_2)\), so their conditional entropies agree.</div></div>
+ <div class="dl"><div class="dm">\(\log|\Hom(H,T)|\le H(X_1)+2\,H(X_2|X_1)\)</div><div class="dw">Combine the previous lines. This finishes part (i).</div></div>
+ <div class="dl key"><div class="dm">\(X_2'\sim D_2(X_1)\)</div><div class="dw"><b>The trick: a conditionally independent clone.</b> Look at \(X_1=x\), then draw \(X_2'\) fresh from the same conditional law as \(X_2\), independently of \(X_2\). So \((X_1,X_2')\) has the same joint distribution as \((X_1,X_2)\), and \(X_2\perp X_2'\mid X_1\).</div></div>
+ <div class="dl"><div class="dm">\(H(X_1,X_2,X_2')=H(X_1)+H(X_2|X_1)+H(X_2'|X_1,X_2)\)</div><div class="dw"><b>Chain rule</b>.</div></div>
+ <div class="dl"><div class="dm">\(=H(X_1)+H(X_2|X_1)+H(X_2'|X_1)\)</div><div class="dw">Given \(X_1\), \(X_2'\) is <b>independent</b> of \(X_2\), so conditioning on \(X_2\) as well changes nothing.</div></div>
+ <div class="dl"><div class="dm">\(=H(X_1)+2\,H(X_2|X_1)\)</div><div class="dw">\((X_1,X_2')\) and \((X_1,X_2)\) have the <b>same distribution</b>, so \(H(X_2'|X_1)=H(X_2|X_1)\).</div></div>
+ <div class="dl"><div class="dm">\((X_1,X_2,X_2')\in\Hom(G,T)\) always</div><div class="dw">\((X_1,X_2)\in E_T\) because \(1\to2\) is an edge of \(H\). \(X_2'\) is drawn from values that \(X_2\) can take when \(X_1=x\), so also \((X_1,X_2')\in E_T\). These are exactly \(G\)'s two edges \(1\to2,\ 1\to3\), with \(X_2'\) playing vertex 3.</div></div>
+ <div class="dl"><div class="dm">\(H(X_1,X_2,X_2')\le\log|\Hom(G,T)|\)</div><div class="dw"><b>Support bound.</b> \((X_1,X_2,X_2')\) need not be uniform on \(\Hom(G,T)\), but it lives inside it.</div></div>
+ <div class="dl"><div class="dm">\(\log|\Hom(H,T)|\le H(X_1)+2H(X_2|X_1)=H(X_1,X_2,X_2')\le\log|\Hom(G,T)|\)</div><div class="dw">Chain the two parts together. \(\square\)</div></div>
+</div>
+<div class="keyidea">🔑 <b>Key idea.</b> Both sides equal “\(H(\text{first vertex})+2\times H(\text{next vertex}\mid\text{first})\)”. In the triangle, the second constraint on \(x_3\) is <i>wasted</i>, because conditioning on \(x_1\) only lowers entropy. The clone \(X_2'\) achieves the same entropy with a structure that lives in \(\Hom(G,T)\).</div>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">1. Where exactly did the proof use that \(H\) is a directed <i>cycle</i>?</p>
+<details><summary>Show answer</summary>In the symmetry step \(H(X_3|X_2)=H(X_2|X_1)\). That needs the cyclic rotation to map \(\Hom(H,T)\) to itself. For a directed path \(1\to2\to3\), there is no such rotation, and the step would fail.</details>
+<p class="q">2. Use \(|\Hom(G,T)|=\sum_x d^+(x)^2\) to check the claim on the transitive tournament on 3 vertices (\(a\to b,\ a\to c,\ b\to c\)).</p>
+<details><summary>Show answer</summary>It has no directed cycle, so \(|\Hom(H,T)|=0\). The out-degrees are \(2,1,0\), so \(|\Hom(G,T)|=4+1+0=5\). And \(0\le5\).</details>
+<p class="q">3. Why is it fine that \((X_1,X_2,X_2')\) is <i>not</i> uniform on \(\Hom(G,T)\)?</p>
+<details><summary>Show answer</summary>We only need an <i>upper</i> bound on its entropy. Any random variable supported in a set \(S\) has \(H\le\log|S|\), uniform or not.</details>
+</div>
+</section>
+
+<!-- ===================== SECTION 2 ===================== -->
+<section id="s2">
+<h2 class="sec">Section 2 · Perfect Matchings</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 6–8</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>A perfect matching in a bipartite graph \(G=(A,B,E)\) with \(|A|=|B|\) pairs every vertex of \(A\) with a distinct neighbour in \(B\): jobs to workers, students to dorm rooms. The number of perfect matchings equals the <b>permanent</b> of the 0/1 biadjacency matrix. Computing it exactly is \(\#\mathsf{P}\)-hard (Valiant), so good <i>upper bounds</i> are valuable. Minc conjectured the bound below in 1963, and Bregman proved it in 1973. The short entropy proof shown here is due to Radhakrishnan (1997).</p>
+</div>
+
+<h3 id="s2-thm">Bregman's theorem</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 7</span>
+<p>For a bipartite graph \(G=(A,B,E)\), let \(d(v):=|N(v):=\{u\in B\colon (v,u)\in E\}|\)</p>
+<div class="thm"><div class="th">Theorem 1</div><div class="tb">Let \(G=(A,B,E)\) be a bipartite graph with \(|A|=|B|\), and let \(\mathcal M\) be the perfect matchings in \(G\). Then \(|\mathcal M|\le\prod_{v\in A}(d(v)!)^{1/d(v)}\).</div></div>
+<ul class="sl">
+<li>Let \(A=B=[n]=\{1,\dots,n\}\), and for \(m\in\mathcal M\) let \(m(i)\) be the node in \(B\) matched with \(i\) by \(m\).</li>
+<li id="s2-easy">Easier claim: \(|\mathcal M|\le\prod_{i\in[n]}d(i)\).
+<p>Proof: : Let \(M\leftarrow\mathcal M\). Hence,</p>
+<div class="mathblock">\[\begin{aligned}\log|\mathcal M| = H(M) &amp;= H(M(1))+H(M(2)|M(1))+\ldots+H(M(n)|M(1),\dots,M(n-1))\\ &amp;\le H(M(1))+H(M(2))+\ldots+H(M(n))\\ &amp;\le \log d(1)+\log d(2)+\ldots+\log d(n)\\ &amp;= \log\prod_{i\in[n]}d(i)\end{aligned}\]</div></li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition</span>
+<p><b>The naive count.</b> Choose a partner for vertex 1 (at most \(d(1)\) options), then for vertex 2 (at most \(d(2)\)), and so on. That gives \(\prod_i d(i)\). It is wasteful, because by the time we reach vertex \(i\), some of its neighbours are already taken.</p>
+<p><b>Bregman's refinement.</b> If we process the vertices in a <i>random</i> order, then the number of options still left for \(i\) is uniform on \(\{1,\dots,d(i)\}\). So instead of \(\log d(i)\) we pay, on average, \(\frac1{d(i)}\sum_{k=1}^{d(i)}\log k=\log\big((d(i)!)^{1/d(i)}\big)\). By Stirling, \((d!)^{1/d}\approx d/e\). So Bregman saves about a factor \(e\) per vertex compared with the easier claim.</p>
+<p><b>Numbers.</b> For \(K_{3,3}\) (every degree 3) there are \(3!=6\) perfect matchings. The easier claim gives \(3^3=27\). Bregman gives \(\big((3!)^{1/3}\big)^3=6\), which is <b>exact</b>. In general, Bregman is tight for \(K_{d,d}\) and for disjoint unions of copies of \(K_{d,d}\).</p>
+<p><b>Remark (ours).</b> The theorem implicitly needs \(d(v)\ge1\), since \((0!)^{1/0}\) is undefined. If some \(d(v)=0\), there is no perfect matching at all.</p>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step: the easier claim</span>
+<div class="deriv">
+ <div class="dl"><div class="dm">\(\log|\mathcal M|=H(M)\)</div><div class="dw">\(M\) is <b>uniform</b> on \(\mathcal M\).</div></div>
+ <div class="dl"><div class="dm">\(H(M)=H(M(1),\dots,M(n))\)</div><div class="dw">A matching is the same information as the list of partners \((m(1),\dots,m(n))\), a bijection.</div></div>
+ <div class="dl"><div class="dm">\(=\sum_{i}H(M(i)\mid M(1),\dots,M(i-1))\)</div><div class="dw"><b>Chain rule.</b></div></div>
+ <div class="dl"><div class="dm">\(\le\sum_i H(M(i))\)</div><div class="dw"><b>Conditioning reduces entropy</b>: drop all the conditioning.</div></div>
+ <div class="dl"><div class="dm">\(\le\sum_i\log d(i)\)</div><div class="dw"><b>Support bound.</b> \(M(i)\in N(i)\), a set of size \(d(i)\).</div></div>
+ <div class="dl"><div class="dm">\(=\log\prod_i d(i)\)</div><div class="dw">A sum of logs is the log of the product.</div></div>
+</div>
+<div class="keyidea">🔑 The waste happens in line 4. We threw away the information that earlier vertices have already used up some of \(i\)'s neighbours. Bregman's proof keeps part of it.</div>
+</div>
+
+<div class="box try"><span class="tag">🧪 Try it: how much better is Bregman?</span>
+<div class="widget" id="bregW">
+<p style="margin-top:0">A \(d\)-regular bipartite graph with \(n\) vertices on each side. We compare the two bounds on \(\log_2|\mathcal M|\).</p>
+<div class="row"><label>n = <span class="num" id="bregNv">12</span> <input type="range" id="bregN" min="1" max="40" value="12"></label>
+<label>d = <span class="num" id="bregDv">4</span> <input type="range" id="bregD" min="1" max="12" value="4"></label></div>
+<div class="out" id="bregOut"></div>
+</div>
+</div>
+
+<h3 id="s2-proof">Proving Bregman's theorem</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 8</span>
+<ul class="sl">
+<li>Claim: \(H(M(i)\mid M(1),\dots,M(i-1))\le\log|N(i)\setminus\{M(1),\dots,M(i-1)\}|\).</li>
+<li>Let \(\mathcal P\) be the set of all permutations over \([n]\).</li>
+<li>For \(p\in\mathcal P\): let \(\mathcal S_p(i):=\{j\in[n]\colon p^{-1}(j)&lt;p^{-1}(i)\}\)<br>(i.e., matchings preceding \(i\) with respect to \(p\))</li>
+<li>\(H(M)=\sum_{i=1}^n H(M(i)\mid M(\mathcal S_p(i)))\)</li>
+<li>For \(m\in\mathcal M\) and \(P\leftarrow\mathcal P\): &nbsp; \(|N(i)\setminus m(\mathcal S_P(i))|\) is <b>uniform</b> over \([d(i)]\)</li>
+</ul>
+<p>\(\implies\ \mathsf E_P\left[H(M(i)\mid M(\mathcal S_P(i)))\right]\le\frac1{d(i)}\sum_{k=1}^{d(i)}\log k=\log\left((d(i)!)^{1/d(i)}\right)\)</p>
+<p>\(\implies\)</p>
+<div class="mathblock">\[\begin{aligned}H(M)=\mathop{\mathsf E}_P\left[\sum_{i=1}^n H(M(i)\mid M(\mathcal S_P(i)))\right] &amp;= \sum_{i=1}^n \mathop{\mathsf E}_P\left[H(M(i)\mid M(\mathcal S_P(i)))\right]\\ &amp;\le \log\prod_{i\in[n]}\left((d(i)!)^{1/d(i)}\right).\qquad\square\end{aligned}\]</div>
+</div>
+
+<div class="box wrn"><span class="tag">⚠️ Notes on slide 8</span>
+<ul>
+<li><b>The first claim, read literally.</b> The right-hand side \(\log|N(i)\setminus\{M(1),\dots,M(i-1)\}|\) is a <i>random</i> quantity, because it depends on \(M\), while the left-hand side is a number. The precise statement is with an expectation:
+\(H(M(i)\mid M(1),\dots,M(i-1))\le\mathsf E_M\big[\log|N(i)\setminus\{M(1),\dots,M(i-1)\}|\big]\).
+This is the version the proof actually uses. Once you condition on the values \(M(1),\dots,M(i-1)\), \(M(i)\) lies in the set of remaining neighbours, and you average the support bound over the conditioning.</li>
+<li><b>“matchings preceding \(i\)”.</b> \(\mathcal S_p(i)\) is the set of <i>vertices</i> \(j\in A\) that come before \(i\) in the order \(p\). \(M(\mathcal S_p(i))\) is the set of their partners. Here \(p(1),p(2),\dots\) is the processing order, so \(p^{-1}(j)\) is the position of \(j\).</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step</span>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">\(H(M)=\sum_{i=1}^nH(M(i)\mid M(\mathcal S_p(i)))\) for every \(p\)</div><div class="dw">The <b>chain rule holds in any order</b>. Reveal the partners in the order \(p(1),p(2),\dots,p(n)\). When it is \(i\)'s turn, we condition on the partners of the vertices before \(i\), which are \(M(\mathcal S_p(i))\).</div></div>
+ <div class="dl"><div class="dm">\(H(M(i)\mid M(\mathcal S_p(i)))\le\mathsf E_M\big[\log|N(i)\setminus M(\mathcal S_p(i))|\big]\)</div><div class="dw"><b>Support bound, conditionally.</b> A matching is injective, so \(M(i)\) avoids the partners already used and must be in \(N(i)\setminus M(\mathcal S_p(i))\). Average \(\log\)(support) over the conditioning values.</div></div>
+ <div class="dl key"><div class="dm">for fixed \(m\): \(|N(i)\setminus m(\mathcal S_P(i))|\sim\mathrm{Unif}[d(i)]\)</div><div class="dw"><b>The uniformity trick.</b> Fix a matching \(m\). Each neighbour \(u\in N(i)\) is matched by \(m\) to some vertex \(m^{-1}(u)\in A\). Call these \(d(i)\) vertices the <i>rivals</i> of \(i\). One of them is \(i\) itself, because \(u=m(i)\). The neighbour \(u\) is “used up” exactly when its rival comes before \(i\). So the count of remaining neighbours is \(1+\#\{\text{rivals after }i\}\). In a uniformly random order, \(i\) is equally likely to be in any of the \(d(i)\) positions among its rivals, so the count is uniform on \(\{1,\dots,d(i)\}\).</div></div>
+ <div class="dl"><div class="dm">\(\mathsf E_P\big[H(M(i)\mid M(\mathcal S_P(i)))\big]\le\mathsf E_P\mathsf E_M\big[\log|N(i)\setminus M(\mathcal S_P(i))|\big]\)</div><div class="dw">Average the previous bound over a random order \(P\), chosen independently of \(M\).</div></div>
+ <div class="dl"><div class="dm">\(=\mathsf E_M\mathsf E_P\big[\log|N(i)\setminus M(\mathcal S_P(i))|\big]=\frac1{d(i)}\sum_{k=1}^{d(i)}\log k\)</div><div class="dw">Swap the expectations, which is allowed since \(P\) and \(M\) are independent. For <i>each</i> fixed \(m\), the inner expectation is the average of \(\log\) of a uniform value in \([d(i)]\).</div></div>
+ <div class="dl"><div class="dm">\(=\frac1{d(i)}\log(d(i)!)=\log\big((d(i)!)^{1/d(i)}\big)\)</div><div class="dw">\(\sum_{k=1}^{d}\log k=\log(1\cdot2\cdots d)=\log d!\).</div></div>
+ <div class="dl"><div class="dm">\(H(M)=\mathsf E_P\Big[\sum_i H(M(i)\mid M(\mathcal S_P(i)))\Big]\)</div><div class="dw">The identity in line 1 holds for every \(p\), so it also holds on average over \(P\). \(H(M)\) itself doesn't depend on \(P\).</div></div>
+ <div class="dl"><div class="dm">\(=\sum_i\mathsf E_P\big[H(M(i)\mid M(\mathcal S_P(i)))\big]\le\sum_i\log\big((d(i)!)^{1/d(i)}\big)\)</div><div class="dw"><b>Linearity of expectation</b>, then the bound for each \(i\).</div></div>
+ <div class="dl"><div class="dm">\(\log|\mathcal M|=H(M)\le\log\prod_i(d(i)!)^{1/d(i)}\)</div><div class="dw">A sum of logs is the log of the product. \(\square\)</div></div>
+</div>
+<div class="keyidea">🔑 <b>Key idea: randomise the order in the chain rule.</b> A fixed order can be unlucky for some vertex. Averaging over all orders makes every vertex lose, on average, a uniform fraction of its options.</div>
+</div>
+
+<div class="box try"><span class="tag">🧪 Try it: see the uniformity</span>
+<div class="widget" id="unifW">
+<p style="margin-top:0">Vertex \(i\) (★) and its \(d-1\) other rivals are put in a random order. The number of neighbours of \(i\) still available is \(1+\#\)(rivals after ★). Shuffle many times and watch the histogram flatten.</p>
+<div class="row"><label>d = <span class="num" id="unifDv">5</span> <input type="range" id="unifD" min="2" max="9" value="5"></label>
+<button class="pri" id="unifOne">Shuffle once</button><button id="unifMany">Shuffle 1000×</button><button id="unifReset">Reset</button></div>
+<div class="out"><div id="unifOrder" style="font-size:20px;letter-spacing:4px"></div><div id="unifHist"></div></div>
+</div>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">1. The 3-dimensional cube graph \(Q_3\) is bipartite and 3-regular, with 4 vertices on each side. What do the easier claim and Bregman give?</p>
+<details><summary>Show answer</summary>Easier claim: \(3^4=81\). Bregman: \((3!)^{4/3}=6^{4/3}\approx10.9\), so at most 10. The true number is 9.</details>
+<p class="q">2. Why couldn't we just use a fixed order, say \(1,2,\dots,n\), and claim that vertex \(i\) has lost \(i-1\) options?</p>
+<details><summary>Show answer</summary>The vertices processed earlier may have taken partners <i>outside</i> \(N(i)\). How many of \(i\)'s neighbours are used depends on the matching, and for a fixed order it can be zero for an unlucky \(i\). Only averaging over a random order gives a clean count: uniform on \([d(i)]\).</details>
+<p class="q">3. For which graphs is Bregman's bound an equality?</p>
+<details><summary>Show answer</summary>For example \(K_{d,d}\), and disjoint unions of copies of \(K_{d,d}\). There \(|\mathcal M|=(d!)^{n/d}=\prod_v(d!)^{1/d}\).</details>
+</div>
+</section>
+
+<!-- ===================== SECTION 3 ===================== -->
+<section id="s3">
+<h2 class="sec">Section 3 · Shearer's Lemma</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 9–14</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>Subadditivity, \(H(X_1,\dots,X_n)\le\sum_iH(X_i)\), bounds the whole by its single coordinates. Often, though, we know something about <i>groups</i> of coordinates: the shadows of a 3-D object on the three planes, the neighbourhoods in a graph, the restriction of a set system to a window. Shearer's lemma bounds the entropy of the whole by the entropies of <b>overlapping views</b>, as long as every coordinate is seen often enough. It powers Sections 4–6.</p>
+</div>
+
+<h3 id="s3-warm">\(H(X_1,X_2,X_3)\) vs. \(H(X_1,X_2)+H(X_2,X_3)+H(X_3,X_1)\)</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 10</span>
+<ul class="sl">
+<li>How does \(H(X_1,X_2,X_3)\) compare to \(H(X_1,X_2)+H(X_2,X_3)+H(X_3,X_1)\)?</li>
+<li>If \(X_1,X_2,X_3\) are independent, then<br>\(H(X_1,X_2,X_3)=\frac12\left(H(X_1,X_2)+H(X_2,X_3)+H(X_3,X_1)\right)\)</li>
+<li>In general: \(H(X_1,X_2,X_3)\le\frac12\left(H(X_1,X_2)+H(X_2,X_3)+H(X_3,X_1)\right)\)</li>
+<li>A tighter bound than \(H(X_1)+H(X_2)+H(X_3)\)</li>
+<li>Proof:
+<div class="mathblock">\[\begin{array}{rcllll}
+2H(X_1,X_2,X_3) &amp;=&amp; 2H(X_1) &amp; +2H(X_2|X_1) &amp; +2H(X_3|X_1,X_2)\\
+H(X_1,X_2) &amp;=&amp; H(X_1) &amp; +H(X_2|X_1) &amp; \\
+H(X_2,X_3) &amp;=&amp; &amp; +H(X_2) &amp; +H(X_3|X_2)\\
+H(X_1,X_3) &amp;=&amp; H(X_1) &amp; &amp; +H(X_3|X_1)
+\end{array}\]</div></li>
+<li>but
+<div class="mathblock">\[\begin{aligned}H(X_2|X_1)&amp;\le H(X_2)\\ H(X_3|X_1,X_2)&amp;\le H(X_3|X_1)\\ H(X_3|X_1,X_2)&amp;\le H(X_3|X_2)\end{aligned}\]</div></li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition</span>
+<p>Each variable appears in exactly <b>two</b> of the three pairs. So the three pairs together “see” every variable twice, and it is natural to compare their total with <i>twice</i> \(H(X)\). Independence gives equality, because each pair entropy is just the sum of its two singles. Dependence can only help the left side, since shared information is counted once in \(H(X_1,X_2,X_3)\) but possibly twice in the pairs.</p>
+<p><b>Numbers.</b></p>
+<ul>
+<li>\(X_1=X_2=X_3=\) one fair bit: \(H(X)=1\), \(\frac12\sum\text{pairs}=\frac12(1+1+1)=1.5\), \(\sum\text{singles}=3\).</li>
+<li>\(X_1,X_2\) independent fair bits, \(X_3=X_1\oplus X_2\): \(H(X)=2\), every pair is uniform on 4 values so \(\frac12(2+2+2)=3\), and \(\sum\text{singles}=3\). Here Shearer is no better than subadditivity.</li>
+<li>Three independent fair bits: \(3=3=3\). Equality everywhere.</li>
+</ul>
+<p>“Tighter than \(H(X_1)+H(X_2)+H(X_3)\)” holds because each \(H(X_i,X_j)\le H(X_i)+H(X_j)\). Summing over the three pairs and halving gives \(\frac12\sum\text{pairs}\le\sum\text{singles}\).</p>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step: reading the table</span>
+<div class="deriv">
+ <div class="dl"><div class="dm">Row 1: \(2H(X_1,X_2,X_3)=2H(X_1)+2H(X_2|X_1)+2H(X_3|X_1,X_2)\)</div><div class="dw"><b>Chain rule</b>, multiplied by 2.</div></div>
+ <div class="dl"><div class="dm">Rows 2–4</div><div class="dw">The <b>chain rule</b> for each pair, always conditioning a later variable on <i>earlier</i> ones only. Each term goes in the column of the variable being “paid for”.</div></div>
+ <div class="dl"><div class="dm">Column 1: \(H(X_1)+H(X_1)=2H(X_1)\)</div><div class="dw">Equal to row 1's first entry.</div></div>
+ <div class="dl"><div class="dm">Column 2: \(H(X_2|X_1)+H(X_2)\ge 2H(X_2|X_1)\)</div><div class="dw">Because \(H(X_2)\ge H(X_2|X_1)\) (<b>conditioning reduces entropy</b>).</div></div>
+ <div class="dl"><div class="dm">Column 3: \(H(X_3|X_2)+H(X_3|X_1)\ge 2H(X_3|X_1,X_2)\)</div><div class="dw">Both terms are \(\ge H(X_3|X_1,X_2)\), again because <b>conditioning reduces entropy</b>.</div></div>
+ <div class="dl key"><div class="dm">\(H(X_1,X_2)+H(X_2,X_3)+H(X_1,X_3)\ge 2H(X_1,X_2,X_3)\)</div><div class="dw">Add the columns. Dividing by 2 gives the claim. (The slide leaves this last line implicit.)</div></div>
+</div>
+</div>
+
+<div class="box try"><span class="tag">🧪 Try it: compare the three quantities</span>
+<div class="widget" id="sh3W">
+<p style="margin-top:0">Pick a joint distribution of three bits and compare \(H(X)\), \(\tfrac12\sum H(\text{pairs})\) and \(\sum H(\text{singles})\).</p>
+<div class="row">
+<button data-p="copy">All equal (one bit)</button><button data-p="xor">\(X_3=X_1\oplus X_2\)</button><button data-p="ind">Independent fair</button><button data-p="biased">Independent biased</button><button class="pri" data-p="rand">Random distribution</button>
+</div>
+<div class="out" id="sh3Out"></div>
+</div>
+</div>
+
+<h3 id="s3-lemma">Shearer's lemma</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 11</span>
+<p>For \(X=(X_1,\dots,X_n)\) and \(\mathcal S=\{i_1,\dots,i_k\}\subseteq[n]\), let \(X_{\mathcal S}=(X_{i_1},\dots,X_{i_k})\)</p>
+<div class="thm"><div class="th">Lemma 2 (Shearer's lemma)</div><div class="tb">Let \(X=(X_1,\dots,X_n)\) and let \(\mathcal F\) be a family of subsets of \([n]\) s.t. each \(i\in[n]\) appears in at <b>least</b> \(m\) subsets. Then \(H(X)\le\frac1m\sum_{\mathcal S\in\mathcal F}H(X_{\mathcal S})\).</div></div>
+<p>Proof: Let \(\mathcal S_{i,j}\) be the \(j\)'th family in \(\mathcal F\) containing \(i\).</p>
+<div class="mathblock">\[\begin{aligned}
+\sum_{\mathcal S\in\mathcal F}H(X_{\mathcal S}) &amp;= \sum_{\mathcal S\in\mathcal F}\sum_{i\in\mathcal S}H(X_i\mid\{X_\ell\colon \ell&lt;i\wedge\ell\in\mathcal S\})\\
+&amp;= \sum_{i\in[n]}\ \sum_{\mathcal S\in\mathcal F,i\in\mathcal S}H(X_i\mid\{X_\ell\colon \ell&lt;i\wedge\ell\in\mathcal S\})\\
+&amp;\ge \sum_{i\in[n]}\sum_{j\in[m]}H(X_i|\{X_\ell\colon\ell&lt;i\wedge\ell\in\mathcal S_{i,j}\}) \ge \sum_{i\in[n]}\sum_{j\in[m]}H(X_i|\{X_\ell\colon\ell&lt;i\})\\
+&amp;\ge m\cdot\sum_{i\in[n]}H(X_i|\{X_\ell\colon\ell&lt;i\})=m\cdot H(X)
+\end{aligned}\]</div>
+</div>
+
+<div class="box wrn"><span class="tag">⚠️ Notes on slide 11</span>
+<ul>
+<li><b>“the \(j\)'th <i>family</i> in \(\mathcal F\) containing \(i\)”.</b> \(\mathcal F\) is the family. \(\mathcal S_{i,j}\) is the \(j\)'th <i>set</i> (member) of \(\mathcal F\) that contains \(i\), for \(j=1,\dots,m\).</li>
+<li><b>The last “\(\ge\)” is an equality.</b> \(\sum_{j\in[m]}\) of a term that doesn't depend on \(j\) is exactly \(m\) times that term. Writing \(\ge\) is still correct, but it may confuse you when you look for the reason.</li>
+<li>\(\mathcal F\) may contain repeated sets (a multiset). The proof works the same way.</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition and an example</span>
+<p>Fix the order \(1,2,\dots,n\). The full chain rule pays for \(X_i\) “given <i>everything</i> before \(i\)”. A set \(\mathcal S\) only knows its own earlier members, so when it pays for \(X_i\) it pays <i>at least as much</i>. Every \(i\) is paid for by at least \(m\) sets, so the total over \(\mathcal F\) is at least \(m\) times the full chain rule, which is \(m\cdot H(X)\).</p>
+<figure>
+<svg width="420" height="170" viewBox="0 0 420 170" aria-label="Incidence diagram: elements 1-4, sets {1,2},{2,3},{3,4},{4,1}">
+ <g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
+  <text x="70" y="22" text-anchor="middle">{1,2}</text><text x="150" y="22" text-anchor="middle">{2,3}</text><text x="230" y="22" text-anchor="middle">{3,4}</text><text x="310" y="22" text-anchor="middle">{4,1}</text>
+  <text x="365" y="22">count</text>
+  <text x="20" y="50">1</text><text x="20" y="82">2</text><text x="20" y="114">3</text><text x="20" y="146">4</text>
+  <text x="375" y="50">2</text><text x="375" y="82">2</text><text x="375" y="114">2</text><text x="375" y="146">2</text>
+ </g>
+ <g stroke="var(--line)"><line x1="40" y1="30" x2="350" y2="30"/></g>
+ <g fill="var(--accent)">
+  <circle cx="70" cy="45" r="8"/><circle cx="70" cy="77" r="8"/>
+  <circle cx="150" cy="77" r="8"/><circle cx="150" cy="109" r="8"/>
+  <circle cx="230" cy="109" r="8"/><circle cx="230" cy="141" r="8"/>
+  <circle cx="310" cy="141" r="8"/><circle cx="310" cy="45" r="8"/>
+ </g>
+</svg>
+<figcaption>Rows are coordinates \(i\), columns are the sets of \(\mathcal F\). Every row has at least \(m=2\) dots, so<br>\(H(X_1,\dots,X_4)\le\frac12\big(H(X_1,X_2)+H(X_2,X_3)+H(X_3,X_4)+H(X_4,X_1)\big)\).</figcaption>
+</figure>
+<p>Special cases: \(\mathcal F=\{\{1\},\dots,\{n\}\}\), \(m=1\) is <b>subadditivity</b>. \(\mathcal F=\{\{1,2\},\{2,3\},\{1,3\}\}\), \(m=2\) is <b>slide 10</b>.</p>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step</span>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">\(H(X_{\mathcal S})=\sum_{i\in\mathcal S}H(X_i\mid\{X_\ell\colon\ell&lt;i\wedge\ell\in\mathcal S\})\)</div><div class="dw"><b>Chain rule</b> inside \(\mathcal S\), revealing its coordinates in increasing order. Sum over all \(\mathcal S\in\mathcal F\).</div></div>
+ <div class="dl"><div class="dm">\(\sum_{\mathcal S}\sum_{i\in\mathcal S}(\cdots)=\sum_i\sum_{\mathcal S\ni i}(\cdots)\)</div><div class="dw"><b>Swap the order of summation.</b> We sum over the same pairs \((\mathcal S,i)\) with \(i\in\mathcal S\), grouped by \(i\) instead of by \(\mathcal S\).</div></div>
+ <div class="dl"><div class="dm">\(\ge\sum_i\sum_{j\in[m]}H(X_i\mid\{X_\ell\colon\ell&lt;i\wedge\ell\in\mathcal S_{i,j}\})\)</div><div class="dw">Keep only the first \(m\) sets containing \(i\) (there are at least \(m\)). The dropped terms are entropies, so they are \(\ge0\).</div></div>
+ <div class="dl key"><div class="dm">\(\ge\sum_i\sum_{j\in[m]}H(X_i\mid\{X_\ell\colon\ell&lt;i\})\)</div><div class="dw"><b>Conditioning reduces entropy.</b> \(\{\ell&lt;i\}\supseteq\{\ell&lt;i,\ \ell\in\mathcal S_{i,j}\}\), and conditioning on <i>more</i> can only lower the entropy.</div></div>
+ <div class="dl"><div class="dm">\(=m\cdot\sum_iH(X_i\mid\{X_\ell\colon\ell&lt;i\})\)</div><div class="dw">The summand doesn't depend on \(j\). (On the slide this step is written “\(\ge\)”.)</div></div>
+ <div class="dl"><div class="dm">\(=m\cdot H(X)\)</div><div class="dw"><b>Chain rule</b> for all of \(X\). Divide by \(m\) to finish. \(\square\)</div></div>
+</div>
+</div>
+
+<h3 id="s3-cor">Corollary</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 12</span>
+<div class="thm"><div class="th">Corollary 3</div><div class="tb">Let \(\mathcal F=\{\mathcal S\subseteq[n]\colon|\mathcal S|=k\}\). Then<br>\(H(X)\le\frac nk\cdot\frac1{\binom nk}\cdot\sum_{\mathcal S\in\mathcal F}H(X_{\mathcal S})=\frac nk\cdot\mathsf E_{\mathcal S\leftarrow\mathcal F}[H(X_{\mathcal S})]\).</div></div>
+<p>Proof: \(\frac kn\cdot\binom nk\) is the # of times \(i\) appears in \(\mathcal F\).</p>
+<p>Implications:</p>
+<ul class="sl">
+<li>Let \(Q\subseteq\{0,1\}^n\) and \(X=(X_1,\dots,X_n)\xleftarrow{\text{R}}Q\)</li>
+<li>\(|Q|\le2^{\frac nk\cdot\mathsf E_{\mathcal S\leftarrow\mathcal F}[H(X_{\mathcal S})]}\)</li>
+<li>\(\mathsf E_{\mathcal S}[H(X_{\mathcal S})]\) is small \(\implies Q\) is small</li>
+<li>\(Q\) is large \(\implies\mathsf E_{\mathcal S}[H(X_{\mathcal S})]\) is large</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step</span>
+<div class="deriv">
+ <div class="dl"><div class="dm">\(\#\{\mathcal S\in\mathcal F: i\in\mathcal S\}=\binom{n-1}{k-1}=\frac kn\binom nk\)</div><div class="dw">Choose the other \(k-1\) members from the remaining \(n-1\). The identity follows from \(\binom nk=\frac nk\binom{n-1}{k-1}\).</div></div>
+ <div class="dl"><div class="dm">Shearer with \(m=\frac kn\binom nk\)</div><div class="dw">Every \(i\) appears in exactly that many sets.</div></div>
+ <div class="dl"><div class="dm">\(H(X)\le\frac{1}{\frac kn\binom nk}\sum_{\mathcal S}H(X_{\mathcal S})=\frac nk\cdot\frac{1}{\binom nk}\sum_{\mathcal S}H(X_{\mathcal S})\)</div><div class="dw">Algebra.</div></div>
+ <div class="dl"><div class="dm">\(=\frac nk\,\mathsf E_{\mathcal S\leftarrow\mathcal F}[H(X_{\mathcal S})]\)</div><div class="dw">\(|\mathcal F|=\binom nk\), so dividing the sum by \(|\mathcal F|\) gives the average over a uniform \(\mathcal S\).</div></div>
+ <div class="dl"><div class="dm">\(\log|Q|=H(X)\le\frac nk\mathsf E[H(X_{\mathcal S})]\)</div><div class="dw">\(X\) is <b>uniform</b> on \(Q\). Exponentiate to get the implication \(|Q|\le2^{\cdots}\).</div></div>
+</div>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition</span>
+<p>Think of \(Q\) as a set of \(n\)-bit strings, and look at it through a random <b>window</b> of \(k\) coordinates. On average, each coordinate inside the window is worth \(\mathsf E[H(X_{\mathcal S})]/k\) bits, and the corollary says the whole string is worth at most \(n\) times that. If every window shows only a few patterns, the whole set is small. Equivalently, a <b>large</b> set must look nearly random through most \(k\)-windows. Sanity checks: \(k=1\) gives subadditivity, and \(k=n\) gives the trivial \(H(X)\le H(X)\).</p>
+</div>
+
+<h3 id="s3-ex">Example</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 13</span>
+<ul class="sl">
+<li>\(Q\subseteq\{0,1\}^n\) with \(|Q|=2^n/2=2^{n-1}\); \(X\leftarrow Q\).</li>
+<li>\(\mathcal F=\{\mathcal S\subseteq[n]\colon|\mathcal S|=k\}\)</li>
+<li>By Cor 3, \(\log|Q|=n-1\le\frac nk\cdot\mathsf E_{\mathcal S\xleftarrow{\text{R}}\mathcal F}[H(X_{\mathcal S})]\)</li>
+</ul>
+<p>\(\implies\ \mathsf E_{\mathcal S}[H(X_{\mathcal S})]\ge k(1-\frac1n)=k-\frac kn\)<br>
+\(\implies\ \exists\mathcal S\in\mathcal F\) s.t. \(H(X_{\mathcal S})\ge k-\frac kn\)</p>
+<ul class="sl">
+<li>Assume \(n=1000\) and \(k=5\), hence \(H(X_{\mathcal S})\ge5-\frac1{200}\)</li>
+<li>\(X_{\mathcal S}\) takes at least \(2^{5-\frac1{200}}=2^{-\frac1{200}}\cdot2^5&gt;31\) (and hence 32) values</li>
+<li>Stronger conclusion: \(X_{\mathcal S}\) is <b>close to</b> the uniform distribution.</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step</span>
+<div class="deriv">
+ <div class="dl"><div class="dm">\(\log|Q|=\log2^{n-1}=n-1\)</div><div class="dw">\(X\) is uniform on \(Q\).</div></div>
+ <div class="dl"><div class="dm">\(n-1\le\frac nk\,\mathsf E[H(X_{\mathcal S})]\)</div><div class="dw"><b>Corollary 3.</b></div></div>
+ <div class="dl"><div class="dm">\(\mathsf E[H(X_{\mathcal S})]\ge\frac kn(n-1)=k-\frac kn\)</div><div class="dw">Multiply both sides by \(k/n\).</div></div>
+ <div class="dl"><div class="dm">\(\exists\mathcal S:\ H(X_{\mathcal S})\ge k-\frac kn\)</div><div class="dw"><b>Averaging argument.</b> Some value is at least the average.</div></div>
+ <div class="dl"><div class="dm">\(n=1000,k=5:\ \frac kn=\frac{5}{1000}=\frac1{200}\)</div><div class="dw">Plug in the numbers.</div></div>
+ <div class="dl"><div class="dm">\(|\mathrm{Supp}(X_{\mathcal S})|\ge2^{H(X_{\mathcal S})}\ge2^{5-1/200}\approx31.89\)</div><div class="dw"><b>Support bound</b> read backwards: \(H\le\log|\text{support}|\). Here \(2^{-1/200}\approx0.99654\).</div></div>
+ <div class="dl key"><div class="dm">\(|\mathrm{Supp}(X_{\mathcal S})|=32\)</div><div class="dw">The support size is an integer \(&gt;31\), and it is at most \(2^5=32\) because \(X_{\mathcal S}\) is a 5-bit string. So <b>every one of the 32 patterns</b> appears on the coordinates \(\mathcal S\).</div></div>
+</div>
+</div>
+
+<div class="box int"><span class="tag">💡 “Close to uniform”: one way to make it precise (not on the slides)</span>
+<p>Let \(U_k\) be uniform on \(\{0,1\}^k\). For any distribution \(P\) on \(k\)-bit strings, the KL divergence satisfies \(D(P\,\|\,U_k)=k-H(P)\). So \(H(X_{\mathcal S})\ge k-\frac kn\) means \(D(X_{\mathcal S}\|U_k)\le\frac kn\). If you have seen <b>Pinsker's inequality</b>, statistical distance \(\le\sqrt{\tfrac{\ln2}{2}D}\) with \(D\) in bits, then in the example the statistical distance from uniform is at most \(\sqrt{0.3466\cdot0.005}\approx0.042\).</p>
+</div>
+
+<h3 id="s3-gen">More generally</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 14</span>
+<ul class="sl">
+<li>\(|Q|\ge\frac1{2^d}\cdot2^n\); \(X\xleftarrow{\text{R}}Q\)</li>
+<li>\(\mathcal F=\{\mathcal S\subseteq[n]\colon|\mathcal S|=k\}\)</li>
+<li>\(n-d\le H(X)\le\frac nk\cdot\frac1{|\mathcal F|}\cdot\sum_{\mathcal S\in\mathcal F}H(X_{\mathcal S})\)</li>
+</ul>
+<p>\(\implies\ \frac1{|\mathcal F|}\cdot\sum_{\mathcal S\in\mathcal F}H(X_{\mathcal S})\ge k-\frac{dk}n\)<br>
+\(\implies\ \mathsf E_{\mathcal S\xleftarrow{\text{R}}\mathcal F}[H(X_{\mathcal S})]\ge k-\frac{dk}n\)</p>
+<ul class="sl"><li>If \(dk&lt;&lt;n\), then \(\exists\mathcal S\in\mathcal F\) s.t. \(X_{\mathcal S}\) is <b>close to</b> the uniform distribution (over \(k\) bits)</li></ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step</span>
+<div class="deriv">
+ <div class="dl"><div class="dm">\(H(X)=\log|Q|\ge\log(2^{n-d})=n-d\)</div><div class="dw">Uniform \(X\), and \(|Q|\ge2^{n-d}\).</div></div>
+ <div class="dl"><div class="dm">\(n-d\le\frac nk\,\mathsf E[H(X_{\mathcal S})]\ \Rightarrow\ \mathsf E[H(X_{\mathcal S})]\ge\frac kn(n-d)=k-\frac{dk}n\)</div><div class="dw">Corollary 3, then multiply by \(k/n\). Slide 13 is the case \(d=1\).</div></div>
+ <div class="dl"><div class="dm">\(dk\ll n\Rightarrow\) some window has \(H(X_{\mathcal S})\ge k-\varepsilon\), with \(\varepsilon=\frac{dk}n\) tiny</div><div class="dw">Averaging, then the KL/Pinsker remark above.</div></div>
+</div>
+<p><b>Takeaway:</b> any set containing a \(2^{-d}\) fraction of all strings looks almost perfectly random through some window of \(k\ll n/d\) coordinates. In fact through most such windows, by Markov's inequality applied to \(k-H(X_{\mathcal S})\ge0\).</p>
+</div>
+
+<div class="box try"><span class="tag">🧪 Try it: how random must a big set look?</span>
+<div class="widget" id="winW">
+<div class="row"><label>n = <span class="num" id="winNv">1000</span> <input type="range" id="winN" min="10" max="5000" step="10" value="1000"></label>
+<label>k = <span class="num" id="winKv">5</span> <input type="range" id="winK" min="1" max="20" value="5"></label>
+<label>d = <span class="num" id="winDv">1</span> <input type="range" id="winD" min="0" max="100" value="1"></label></div>
+<div class="out" id="winOut"></div>
+</div>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">1. Let \(Q=\{x\in\{0,1\}^n: x_1=0\}\), so \(|Q|=2^{n-1}\). Compute \(\mathsf E_{\mathcal S}[H(X_{\mathcal S})]\) exactly. Is the bound from slide 13 tight?</p>
+<details><summary>Show answer</summary>Windows that avoid coordinate 1 see \(k\) uniform bits, so \(H=k\). Windows containing coordinate 1 see a constant there, so \(H=k-1\). A fraction \(k/n\) of windows contain coordinate 1, so \(\mathsf E=k-\frac kn\). This matches the bound exactly, so the bound is tight.</details>
+<p class="q">2. Which instance of Shearer's lemma is slide 10?</p>
+<details><summary>Show answer</summary>\(n=3\), \(\mathcal F=\{\{1,2\},\{2,3\},\{1,3\}\}\), and every \(i\) is in \(m=2\) sets.</details>
+<p class="q">3. In Shearer's proof, why must the inner chain rule use the <i>same</i> global order \(1,\dots,n\) for every set?</p>
+<details><summary>Show answer</summary>So that each set's term for \(X_i\) can be compared with the <i>same</i> term \(H(X_i\mid X_{&lt;i})\) of the global chain rule. The comparison works because \(\{\ell&lt;i,\ \ell\in\mathcal S\}\subseteq\{\ell&lt;i\}\).</details>
+</div>
+</section>
+
+<!-- ===================== SECTION 4 ===================== -->
+<section id="s4">
+<h2 class="sec">Section 4 · Gold Coins</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 15–17</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>Suppose you can't see a pile of objects directly, only its <b>shadows</b> (projections) on the three coordinate planes. How many objects can there be? This is the discrete <b>Loomis–Whitney inequality</b> (1949), and Shearer's lemma proves it in one line.</p>
+</div>
+
+<h3 id="s4-cube"># of gold coins in a cube</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 16</span>
+<ul class="sl">
+<li>\(Q\) — (finite) set of points in \(\mathbb R^3\)
+  <ul><li>\(|Q_{x,y}|=6\) (i.e., # of projection points of \(Q\) on \(xy\))</li><li>\(|Q_{x,z}|=8\)</li><li>\(|Q_{y,z}|=12\)</li></ul></li>
+<li>Can we bound \(|Q|\)?</li>
+<li>The real story</li>
+<li>\(X=(X_1,X_2,X_3)\leftarrow Q\)</li>
+<li class="mo"><div class="mathblock">\[\begin{aligned}\log|Q|=H(X)&amp;\le\frac12\big(H(X_1,X_2)+H(X_1,X_3)+H(X_2,X_3)\big)\\ &amp;\le\frac12(\log6+\log8+\log12)\\ &amp;=\frac12(\log6\cdot8\cdot12).\end{aligned}\]</div></li>
+<li>Hence, \(|Q|\le\sqrt{6\cdot8\cdot12}=24\)</li>
+<li>Can it be 24? What is the minimal number?</li>
+</ul>
+</div>
+
+<div class="box wrn"><span class="tag">⚠️ Notes on slide 16</span>
+<ul>
+<li><b>“The real story”</b> refers to a story told in class. It is not in the handout, so we can't reproduce it.</li>
+<li><b>“Can it be 24? What is the minimal number?”</b> These are open questions on the slide. The answers below are <i>ours</i>, not the lecturer's.</li>
+<li>\(\frac12(\log6\cdot8\cdot12)\) means \(\frac12\log(6\cdot8\cdot12)\).</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step</span>
+<div class="deriv">
+ <div class="dl"><div class="dm">\(\log|Q|=H(X)\)</div><div class="dw">\(X\) is a uniformly random coin.</div></div>
+ <div class="dl"><div class="dm">\(\le\frac12\big(H(X_1,X_2)+H(X_1,X_3)+H(X_2,X_3)\big)\)</div><div class="dw"><b>Slide 10</b> (Shearer with the three pairs, \(m=2\)).</div></div>
+ <div class="dl"><div class="dm">\(H(X_1,X_2)\le\log|Q_{x,y}|=\log6\), and similarly \(\log 8\), \(\log 12\)</div><div class="dw"><b>Support bound.</b> \((X_1,X_2)\) is the shadow of the coin on the \(xy\)-plane, so it takes values in \(Q_{x,y}\).</div></div>
+ <div class="dl"><div class="dm">\(\log|Q|\le\frac12\log(6\cdot8\cdot12)=\frac12\log576\Rightarrow|Q|\le24\)</div><div class="dw">Logs turn the sum into a product. Exponentiate.</div></div>
+</div>
+</div>
+
+<div class="box int"><span class="tag">💡 Our answers to the two questions on the slide</span>
+<p><b>Can it be 24? Yes.</b> Take a box \(\{1,\dots,a\}\times\{1,\dots,b\}\times\{1,\dots,c\}\) with \(ab=6\), \(ac=8\), \(bc=12\). Multiplying gives \((abc)^2=576\), so \(abc=24\), \(a=24/12=2\), \(b=24/8=3\), \(c=24/6=4\). The \(2\times3\times4\) box has exactly the required shadows and 24 coins. Every inequality in the proof is then an equality: the coordinates are independent and uniform.</p>
+<figure>
+<svg id="boxSvg" width="420" height="260" viewBox="0 0 420 260" aria-label="2 by 3 by 4 box of coins with its projections"></svg>
+<figcaption>The \(2\times3\times4\) box: 24 coins whose shadows on \(xy\), \(xz\), \(yz\) have \(6, 8, 12\) points.</figcaption>
+</figure>
+<p><b>What is the minimal number? 12</b> (one natural reading of the question). Projecting can't create points, so \(|Q|\ge|Q_{y,z}|=12\). And 12 is achievable. Put every coin at the same \(x\)-coordinate, and choose 12 distinct pairs \((y,z)\) that together use exactly 6 different \(y\)-values and 8 different \(z\)-values. For example, \((y_i,z_i)\) for \(i=1..6\), plus \((y_1,z_7),(y_2,z_8)\), plus four more distinct pairs from \(\{y_1..y_6\}\times\{z_1..z_8\}\). Then \(|Q_{x,y}|=6\), \(|Q_{x,z}|=8\), \(|Q_{y,z}|=12\).</p>
+</div>
+
+<div class="box try"><span class="tag">🧪 Try it: remove coins and watch the bound</span>
+<div class="widget" id="coinW">
+<p style="margin-top:0">Start from an \(a\times b\times c\) box, then delete random coins. The bound \(\sqrt{|Q_{x,y}|\,|Q_{x,z}|\,|Q_{y,z}|}\) always stays above \(|Q|\).</p>
+<div class="row"><label>a = <span class="num" id="coinAv">2</span> <input type="range" id="coinA" min="1" max="6" value="2"></label>
+<label>b = <span class="num" id="coinBv">3</span> <input type="range" id="coinB" min="1" max="6" value="3"></label>
+<label>c = <span class="num" id="coinCv">4</span> <input type="range" id="coinC" min="1" max="6" value="4"></label></div>
+<div class="row"><button id="coinDel">Remove a random coin</button><button id="coinDel5">Remove 5</button><button class="pri" id="coinReset">Reset box</button></div>
+<div class="out" id="coinOut"></div>
+</div>
+</div>
+
+<h3 id="s4-hyper"># of gold coins, the hyperspace case</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 17</span>
+<ul class="sl">
+<li>\(Q\) — (finite) set of points in \(\mathbb R^n\)</li>
+<li>\(m_i\)— # of coins in projection on \((1,\dots,i-1,i+1,\dots,n)\)</li>
+<li>Claim: \(|Q|\le(\prod_{i\in[n]}m_i)^{1/(n-1)}\)</li>
+<li>Proof: \(X=(X_1,\dots,X_n)\leftarrow Q\), \(X_{-i}=(X_1,\dots,X_{i-1},X_{i+1},\dots,X_n)\)<br>
+\(\log|Q|=H(X)\le\frac1{n-1}\sum_iH(X_{-i})\le\frac1{n-1}\sum_i\log m_i.\ \square\)</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step</span>
+<div class="deriv">
+ <div class="dl"><div class="dm">\(\mathcal F=\{[n]\setminus\{i\}: i\in[n]\}\)</div><div class="dw">“Forget one coordinate”: the \(n\) projections onto hyperplanes.</div></div>
+ <div class="dl"><div class="dm">each \(j\) lies in \(n-1\) sets</div><div class="dw">\(j\) is in every set except \([n]\setminus\{j\}\). So Shearer applies with \(m=n-1\).</div></div>
+ <div class="dl"><div class="dm">\(H(X)\le\frac1{n-1}\sum_iH(X_{-i})\)</div><div class="dw"><b>Shearer's lemma.</b></div></div>
+ <div class="dl"><div class="dm">\(H(X_{-i})\le\log m_i\)</div><div class="dw"><b>Support bound.</b> \(X_{-i}\) is the shadow of the coin on the \(i\)-th projection.</div></div>
+ <div class="dl"><div class="dm">\(\log|Q|\le\frac1{n-1}\log\prod_im_i\)</div><div class="dw">Exponentiate. For \(n=3\) this is slide 16 (exponent \(\frac12\)).</div></div>
+</div>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">1. What does the hyperspace claim say for \(n=2\)? Is it obvious?</p>
+<details><summary>Show answer</summary>\(|Q|\le m_1m_2\). Here \(m_1\) is the number of distinct \(y\)-values and \(m_2\) the number of distinct \(x\)-values. Obvious: \(Q\) sits inside the grid of those values.</details>
+<p class="q">2. Shadows of sizes 4, 9, 16 on the \(xy\), \(xz\), \(yz\) planes. What is the bound? Can a box achieve it?</p>
+<details><summary>Show answer</summary>The bound is \(\sqrt{4\cdot9\cdot16}=24\). A box would need \(ab=4\), \(ac=9\), \(bc=16\). That forces \(abc=24\), so \(a=24/16=1.5\), which is not an integer. So no box reaches the bound here. The bound is still a valid upper bound. It just doesn't have to be tight for every choice of shadow sizes.</details>
+</div>
+</section>
+
+<!-- ===================== SECTION 5 ===================== -->
+<section id="s5">
+<h2 class="sec">Section 5 · Independent Sets. Skipped</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 18–20 · The slide title says this section was <b>skipped in class</b>. It is still in the handout, so it is covered here in full.</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>An <b>independent set</b> is a set of vertices with no edge inside it. How many independent sets can an \(n\)-regular bipartite graph with \(m+m\) vertices have? A natural candidate for the maximum is a disjoint union of \(m/n\) copies of \(K_{n,n}\). Each copy has \(2^n+2^n-1=2^{n+1}-1\) independent sets: any subset of one side, with the empty set counted once. That gives \((2^{n+1}-1)^{m/n}\) in total. Kahn (2001) used entropy to prove that this is the maximum for bipartite graphs, and the slides prove it via Shearer's lemma.</p>
+</div>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 19</span>
+<div class="thm"><div class="th">Theorem 4</div><div class="tb">Let \(G=(A,B,E)\) be an \(n\)-regular bipartite graph with \(|A|=|B|=m\). Then the number of independent sets in \(G\) is at most \(2^{m(1+1/n)}\).</div></div>
+<p>Proof: \(\mathcal I\) — set of independent sets in \(G\).</p>
+<ul class="sl">
+<li>Let \(I\leftarrow\mathcal I\), let \(X_v=1\) iff \(v\in I\), and \(X_{\mathcal S}=\{X_v\colon v\in\mathcal S\}\).</li>
+<li class="mo"><div class="mathblock">\[\begin{aligned}H(I)=H(X_{A\cup B})&amp;=H(X_A|X_B)+H(X_B)\\
+&amp;\le\sum_{v\in A}H(X_v|X_B)+\frac1n\sum_{v\in A}H(X_{N(v)})\qquad\text{(rhs by Shearer's Lemma)}\\
+&amp;\le\sum_{v\in A}\left(H(X_v|X_{N(v)})+\frac1nH(X_{N(v)})\right)\end{aligned}\]</div></li>
+<li>Fix \(v\in A\). Let \(\chi_v=\begin{cases}0,&amp;X_{N(v)}=0^{|N(v)|}\\1,&amp;\text{otherwise.}\end{cases}\), and \(p=p(v)=\Pr[\chi_v=0]\)</li>
+<li>\(H(X_v|X_{N(v)})\le H(X_v|\chi_v)\le p\)</li>
+<li>\(H(X_{N(v)})=H(\chi_v,X_{N(v)})=H(\chi_v)+H(X_{N(v)}|\chi_v)\le h(p)+(1-p)\log(2^n-1)\)</li>
+<li>Hence \(H(I)\le\sum_{v\in A}p(v)+\frac1n\left(h(p(v))+(1-p(v))\log(2^n-1)\right)\)</li>
+</ul>
+</div>
+
+<div class="box wrn"><span class="tag">⚠️ Notes on slides 19–20</span>
+<ul>
+<li><b>Name clash with Shearer's lemma.</b> In Theorem 4, \(m=|A|\) and \(n\) is the degree. In Lemma 2, \(m\) is the coverage and \(n\) is the number of variables. When Shearer is applied below, its “\(m\)” equals the degree \(n\) of the graph.</li>
+<li>In the last line of slide 19 (and the first line of slide 20), the sum \(\sum_{v\in A}\) applies to the <i>whole</i> expression \(p(v)+\frac1n(\cdots)\). Brackets are missing.</li>
+<li><b>The final step is not on the slides.</b> Slide 20 ends with \(\log|\mathcal I|\le\frac mn\log(2^{n+1}-1)\). Theorem 4's bound \(2^{m(1+1/n)}\) follows from \(\log(2^{n+1}-1)&lt;n+1\), as shown below.</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step (slide 19)</span>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">\(\log|\mathcal I|=H(I)=H(X_{A\cup B})\)</div><div class="dw">\(I\) is uniform on \(\mathcal I\), and \(I\) is the same information as its indicator vector.</div></div>
+ <div class="dl"><div class="dm">\(=H(X_A|X_B)+H(X_B)\)</div><div class="dw"><b>Chain rule</b>, revealing side \(B\) first.</div></div>
+ <div class="dl"><div class="dm">\(H(X_A|X_B)\le\sum_{v\in A}H(X_v|X_B)\)</div><div class="dw"><b>Subadditivity</b> of conditional entropy (chain rule, then conditioning reduces entropy).</div></div>
+ <div class="dl key"><div class="dm">\(H(X_B)\le\frac1n\sum_{v\in A}H(X_{N(v)})\)</div><div class="dw"><b>Shearer's lemma</b> for the variables \(X_B\), with family \(\{N(v):v\in A\}\). Since \(G\) is \(n\)-regular, every \(u\in B\) lies in exactly \(n\) of these neighbourhoods. So Shearer's “\(m\)” is \(n\).</div></div>
+ <div class="dl"><div class="dm">\(H(X_v|X_B)\le H(X_v|X_{N(v)})\)</div><div class="dw">\(N(v)\subseteq B\). Conditioning on <i>less</i> information can only increase the entropy.</div></div>
+ <div class="dl"><div class="dm">\(H(I)\le\sum_{v\in A}\big(H(X_v|X_{N(v)})+\frac1nH(X_{N(v)})\big)\)</div><div class="dw">Regroup the two sums vertex by vertex. Now each \(v\in A\) contributes a <b>local</b> term.</div></div>
+ <div class="dl"><div class="dm">\(\chi_v=0\iff\) no neighbour of \(v\) is in \(I\)</div><div class="dw">\(\chi_v\) records only whether the neighbourhood is empty. Let \(p=\Pr[\chi_v=0]\).</div></div>
+ <div class="dl"><div class="dm">\(H(X_v|X_{N(v)})\le H(X_v|\chi_v)\)</div><div class="dw">\(\chi_v\) is a <b>function</b> of \(X_{N(v)}\). Conditioning on a function of \(Y\) gives at least \(H(\cdot|Y)\).</div></div>
+ <div class="dl key"><div class="dm">\(H(X_v|\chi_v)=p\,H(X_v|\chi_v{=}0)+(1-p)\,H(X_v|\chi_v{=}1)\le p\cdot1+(1-p)\cdot0\)</div><div class="dw">If some neighbour is in \(I\) (\(\chi_v=1\)), then \(v\notin I\) because \(I\) is independent, so \(X_v=0\) is determined. If not, \(X_v\) is just a bit, and a bit has entropy \(\le1\).</div></div>
+ <div class="dl"><div class="dm">\(H(X_{N(v)})=H(\chi_v,X_{N(v)})=H(\chi_v)+H(X_{N(v)}|\chi_v)\)</div><div class="dw">Adding a function of a variable doesn't change its entropy. Then the <b>chain rule</b>.</div></div>
+ <div class="dl"><div class="dm">\(H(\chi_v)=h(p)\), &nbsp; \(H(X_{N(v)}|\chi_v)\le p\cdot0+(1-p)\log(2^n-1)\)</div><div class="dw">\(h\) is the binary entropy function. Given \(\chi_v=0\), \(X_{N(v)}=0^n\) is determined. Given \(\chi_v=1\), it is one of the \(2^n-1\) nonzero strings (here \(|N(v)|=n\)).</div></div>
+ <div class="dl"><div class="dm">\(H(I)\le\sum_{v\in A}\Big[p(v)+\frac1n\big(h(p(v))+(1-p(v))\log(2^n-1)\big)\Big]\)</div><div class="dw">Substitute both bounds.</div></div>
+</div>
+</div>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 20</span>
+<p style="margin-top:0"><b># of independent sets in bipartite graphs, cont.</b></p>
+<ul class="sl">
+<li>\(\log|\mathcal I|=H(I)\le\sum_{v\in A}p(v)+\frac1n\left(h(p(v))+(1-p(v))\log(2^n-1)\right)\)</li>
+<li>Let \(f(t):=t+\frac1n\left(h(t)+(1-t)\log(2^n-1)\right)\)</li>
+<li>By calculus, \(\max_{t\in[0,1]}f(t)=\frac1n\log(2^{n+1}-1)\)</li>
+<li>Hence, \(\log|\mathcal I|\le\frac mn\log(2^{n+1}-1).\ \square\)</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step: the “by calculus” step, and the last line</span>
+<div class="deriv">
+ <div class="dl"><div class="dm">\(f'(t)=1+\frac1n\Big(\log\frac{1-t}{t}-\log(2^n-1)\Big)\)</div><div class="dw">With base-2 logs, \(h'(t)=\log\frac{1-t}{t}\).</div></div>
+ <div class="dl"><div class="dm">\(f'(t^*)=0\iff\frac{1-t^*}{t^*}=\frac{2^n-1}{2^n}\iff t^*=\frac{2^n}{2^{n+1}-1}\)</div><div class="dw">Solve. \(f\) is <b>concave</b> (\(h\) is concave and the rest is linear), so this critical point is the maximum.</div></div>
+ <div class="dl key"><div class="dm">\(\max_t\big[ta+(1-t)b+h(t)\big]=\log(2^a+2^b)\)</div><div class="dw">A handy identity. \(ta+(1-t)b+h(t)=\log(2^a+2^b)-D\big(\mathrm{Bern}(t)\,\|\,\mathrm{Bern}(q)\big)\) with \(q=\frac{2^a}{2^a+2^b}\), and \(D\ge0\), with equality at \(t=q\).</div></div>
+ <div class="dl"><div class="dm">\(n\max_tf(t)=\log(2^n+2^n-1)=\log(2^{n+1}-1)\)</div><div class="dw">Apply the identity to \(nf(t)=tn+(1-t)\log(2^n-1)+h(t)\), so \(a=n\) and \(b=\log(2^n-1)\). Dividing by \(n\) gives the slide's value. (\(q=t^*\), as expected.)</div></div>
+ <div class="dl"><div class="dm">\(\log|\mathcal I|\le\sum_{v\in A}f(p(v))\le m\cdot\max_tf=\frac mn\log(2^{n+1}-1)\)</div><div class="dw">Each of the \(|A|=m\) terms is at most the maximum. This is the last line of slide 20.</div></div>
+ <div class="dl"><div class="dm">\(\le\frac mn(n+1)=m(1+\tfrac1n)\)</div><div class="dw"><b>Added step (not on the slides):</b> \(2^{n+1}-1&lt;2^{n+1}\). This gives Theorem 4: \(|\mathcal I|\le2^{m(1+1/n)}\).</div></div>
+</div>
+<div class="keyidea">🔑 <b>Key ideas.</b> (1) Reveal side \(B\) first, then each \(v\in A\) depends only on its own neighbourhood. (2) Shearer turns \(H(X_B)\) into a sum of local neighbourhood terms. (3) A one-bit summary \(\chi_v\) (“is the neighbourhood empty?”) captures everything that matters for \(X_v\).</div>
+</div>
+
+<div class="box int"><span class="tag">💡 The bound is tight</span>
+<p>For a disjoint union of \(m/n\) copies of \(K_{n,n}\): \(|\mathcal I|=(2^{n+1}-1)^{m/n}\), so \(\log|\mathcal I|=\frac mn\log(2^{n+1}-1)\). This matches slide 20's bound <b>exactly</b>. In this graph, each \(v\in A\) has \(\Pr[\chi_v=0]=\frac{2^n}{2^{n+1}-1}=t^*\), the maximiser.</p>
+</div>
+
+<div class="box try"><span class="tag">🧪 Try it: the function \(f(t)\)</span>
+<div class="widget" id="fW">
+<div class="row"><label>degree n = <span class="num" id="fNv">2</span> <input type="range" id="fN" min="1" max="12" value="2"></label></div>
+<svg id="fSvg" width="560" height="260" viewBox="0 0 560 260" style="max-width:100%" aria-label="Plot of f(t)"></svg>
+<div class="out" id="fOut"></div>
+</div>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">1. Count the independent sets of \(K_{2,2}\) (the 4-cycle). Compare with slide 20's bound and with Theorem 4.</p>
+<details><summary>Show answer</summary>The empty set, 4 singletons, and the two sides: \(1+4+2=7\). Slide 20 (\(m=n=2\)): \(\frac22\log7\), so \(|\mathcal I|\le7\), which is exact. Theorem 4: \(2^{2\cdot1.5}=8\).</details>
+<p class="q">2. Why is it important that we reveal \(X_B\) first and then bound each \(X_v\), \(v\in A\), separately?</p>
+<details><summary>Show answer</summary>Given \(X_B\), the vertices of \(A\) only interact with \(B\), never with each other (the graph is bipartite). So subadditivity loses little, and each \(X_v\) depends only on \(X_{N(v)}\).</details>
+</div>
+</section>
+
+<!-- ===================== SECTION 6 ===================== -->
+<section id="s6">
+<h2 class="sec">Section 6 · Intersecting Graphs, Skipped</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 21–23 · The slide title says this section was <b>skipped in class</b>. It is still covered here in full.</p>
+
+<h3 id="s6-cor">Another corollary of Shearer's lemma</h3>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>Shearer's lemma is about random variables. For counting <i>set systems</i> it helps to have a purely combinatorial version: “a family of sets is small if all of its restrictions to windows are small.” Corollary 5 is that version, and Theorem 6 applies it.</p>
+</div>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 22</span>
+<div class="thm"><div class="th">Corollary 5</div><div class="tb">Let \(\mathcal A\) and \(\mathcal F\) be collections of subsets of \([n]\), and for \(\mathcal S\in\mathcal F\) let \(\mathcal A_{\mathcal S}\) be the collection \(\{A\cap\mathcal S\colon A\in\mathcal A\}\). Assume that each element of \([n]\) appears in at least \(m\) subsets of \(\mathcal F\), then \(|\mathcal A|^m\le\prod_{F\in\mathcal F}|\mathcal A_{\mathcal S}|\).</div></div>
+<p>Proof:</p>
+<ul class="sl">
+<li>Let \(X=(X_1,\dots,X_n)\leftarrow\mathcal A\).</li>
+<li>\(\log|\mathcal A_{\mathcal S}|\ge H(X_{\mathcal S})\) &nbsp;&nbsp;&nbsp;&nbsp; ( \(\mathsf{Supp}(X_{\mathcal S})\subseteq\mathcal A_{\mathcal S}\))</li>
+<li>By Shearer's lemma, \(\log|\mathcal A|=H(X)\le\frac1m\sum_{\mathcal S\in\mathcal F}H(X_{\mathcal S}).\ \square\)</li>
+</ul>
+</div>
+
+<div class="box wrn"><span class="tag">⚠️ Note on slide 22</span>
+<p>The product is indexed by \(F\in\mathcal F\), but its term is \(|\mathcal A_{\mathcal S}|\). The index and the term should use the same letter. The intended statement is \(|\mathcal A|^m\le\prod_{\mathcal S\in\mathcal F}|\mathcal A_{\mathcal S}|\). Also, “\(X\leftarrow\mathcal A\)” identifies each set \(A\in\mathcal A\) with its indicator vector in \(\{0,1\}^n\).</p>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step</span>
+<div class="deriv">
+ <div class="dl"><div class="dm">\(\log|\mathcal A|=H(X)\)</div><div class="dw">\(X\) is the indicator vector of a uniform member of \(\mathcal A\).</div></div>
+ <div class="dl"><div class="dm">\(X_{\mathcal S}\leftrightarrow A\cap\mathcal S\)</div><div class="dw">Restricting the indicator vector to the coordinates in \(\mathcal S\) is the same information as \(A\cap\mathcal S\). So \(X_{\mathcal S}\) takes values in \(\mathcal A_{\mathcal S}\).</div></div>
+ <div class="dl"><div class="dm">\(H(X_{\mathcal S})\le\log|\mathcal A_{\mathcal S}|\)</div><div class="dw"><b>Support bound.</b></div></div>
+ <div class="dl"><div class="dm">\(\log|\mathcal A|\le\frac1m\sum_{\mathcal S}H(X_{\mathcal S})\le\frac1m\sum_{\mathcal S}\log|\mathcal A_{\mathcal S}|\)</div><div class="dw"><b>Shearer</b>, then the support bound for each term.</div></div>
+ <div class="dl"><div class="dm">\(|\mathcal A|^m\le\prod_{\mathcal S\in\mathcal F}|\mathcal A_{\mathcal S}|\)</div><div class="dw">Multiply by \(m\) and exponentiate. (The slide leaves this last step implicit.)</div></div>
+</div>
+</div>
+
+<h3 id="s6-thm"># of intersecting graphs</h3>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>View a graph on vertex set \([n]\) as a subset of the \(\binom n2\) possible edges. A family of graphs is <b>intersecting</b> if every two members share an edge. At most half of all graphs can form such a family, because a graph and its complement share nothing. Now ask for more: every two members share a <b>triangle</b>. The family of all graphs containing a fixed triangle has \(2^{\binom n2-3}\) members. Simonovits and Sós conjectured that this is optimal, and Ellis, Filmus and Friedgut proved it in 2012. Theorem 6 is the earlier Chung–Graham–Frankl–Shearer bound \(2^{\binom n2-2}\), and Shearer's lemma was invented for proofs like this one.</p>
+</div>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 23</span>
+<div class="thm"><div class="th">Theorem 6</div><div class="tb">Let \(\mathcal G\) be a family of graphs over \([n]\), s.t. \(G\cap G'\) contains a triangle for each \(G,G'\in\mathcal G\). Then \(|\mathcal G|\le2^{\binom n2-2}\).</div></div>
+<p>This improves over \(|\mathcal G|\le2^{\binom n2-1}\), which follows from \(G\cap G'\ne\emptyset\).<br>(wlg. all graphs share the same edge)</p>
+<p>Proof:</p>
+<ul class="sl">
+<li>We focus on even \(n\), and view graphs over \([n]\) as subsets of \([\binom n2]\)</li>
+<li>For an \(\frac n2\)-size set \(\mathcal S\subset[n]\), let \(F=F(\mathcal S)\) be the union of the cliques \(\mathcal S\) and \([n]\setminus\mathcal S\)</li>
+<li>\(F\cap G\cap G'\ne\emptyset\), for any \(G,G'\in\mathcal G\) and \(\mathcal S\) as above</li>
+<li>Hence \(|\mathcal G_{\mathcal S}:=G\cap F\colon G\in\mathcal G|\le2^{|F|-1}\)</li>
+<li>Let \(m=\binom n2\) and \(m'=|F|=n(\frac n2-1)\)</li>
+<li>Each edge over \([n]\times[n]\) appears in \(\frac{m'}m\) of the graphs \(\{F(\mathcal S)\}_{\mathcal S\subset[n]\colon|\mathcal S|=\frac n2}\).</li>
+<li>By Cor 5, \(|\mathcal G|^{\frac{m'}m\cdot\binom n{n/2}}\le(2^{m'-1})^{\binom n{n/2}}\)</li>
+<li>Hence, \(|\mathcal G|\le2^{m-\frac m{m'}}\le2^{\binom n2-2}\)</li>
+</ul>
+</div>
+
+<div class="box wrn"><span class="tag">⚠️ Notes on slide 23. Please read: one value seems to be wrong</span>
+<ul>
+<li><b>\(m'=|F|=n(\frac n2-1)\) seems to be a typo.</b> \(F(\mathcal S)\) is the union of two cliques on \(\frac n2\) vertices each, so
+\(|F|=2\binom{n/2}{2}=2\cdot\frac{\frac n2(\frac n2-1)}{2}=\frac n2\left(\frac n2-1\right)=\frac{n(n-2)}4,\)
+which is <i>half</i> of the slide's value. Check with \(n=4\): \(F\) is one edge inside \(\mathcal S\) plus one edge inside its complement, so \(|F|=2\). The slide's formula gives 4. This matters for the final step. With the correct value, \(\frac m{m'}=\frac{2(n-1)}{n-2}&gt;2\), so \(m-\frac m{m'}\le m-2\), as claimed. With the slide's value, \(\frac m{m'}=\frac{n-1}{n-2}\), which is only \(&gt;1\), and the final inequality \(\le2^{\binom n2-2}\) would <i>not</i> follow. The rest of the proof is written in terms of \(m'\) and stays valid.</li>
+<li><b>“(wlg. all graphs share the same edge)”</b> is ambiguous. An intersecting family need <i>not</i> have a common edge. We read it as describing the family that <i>achieves</i> \(2^{\binom n2-1}\): all graphs containing one fixed edge. The bound itself comes from the complement argument (see the motivation box).</li>
+<li><b>\(|\mathcal G_{\mathcal S}:=G\cap F\colon G\in\mathcal G|\)</b> is missing set braces. It means \(\mathcal G_{\mathcal S}:=\{G\cap F\colon G\in\mathcal G\}\). This is \(\mathcal A_{\mathcal S}\) from Corollary 5 with \(\mathcal A=\mathcal G\).</li>
+<li><b>“appears in \(\frac{m'}m\) of the graphs”</b> means a <i>fraction</i> \(\frac{m'}m\) of them. That is, each edge appears in \(\frac{m'}m\binom n{n/2}\) of the graphs \(F(\mathcal S)\). This number is the “\(m\)” of Corollary 5, which is why it appears in the exponent.</li>
+<li><b>Only even \(n\)</b> is treated. (Our remark: the same argument with \(|\mathcal S|=\lfloor n/2\rfloor\) also works for odd \(n=2k+1\). Then \(|F|=\binom k2+\binom{k+1}2=k^2\) and \(\frac m{m'}=\frac{2k+1}{k}&gt;2\).)</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition and picture</span>
+<p>Split the vertices into two halves \(\mathcal S\) and \([n]\setminus\mathcal S\). \(F(\mathcal S)\) contains all edges <i>inside</i> the halves. Its complement contains all edges <i>across</i>, which form a complete bipartite graph, and a bipartite graph has <b>no triangles</b>. So every triangle has at least one edge in \(F\). Looking only through the window \(F\), the family \(\mathcal G\) is still an intersecting family, so it has at most \(2^{|F|-1}\) restrictions. Corollary 5 then combines all these windows.</p>
+<figure>
+<svg width="460" height="210" viewBox="0 0 460 210" aria-label="F(S) for n=6: two triangles; complement K_{3,3}">
+ <g font-family="Inter,sans-serif" font-size="12" text-anchor="middle" fill="currentColor">
+  <text x="110" y="18" font-style="italic">S = {1,2,3}</text><text x="350" y="18" font-style="italic">[n] \ S = {4,5,6}</text>
+ </g>
+ <g stroke="var(--line)" stroke-width="1.2" stroke-dasharray="4 3">
+  <line x1="110" y1="45" x2="350" y2="45"/><line x1="110" y1="45" x2="300" y2="170"/><line x1="110" y1="45" x2="400" y2="170"/>
+  <line x1="60" y1="170" x2="350" y2="45"/><line x1="60" y1="170" x2="300" y2="170"/><line x1="60" y1="170" x2="400" y2="170"/>
+  <line x1="160" y1="170" x2="350" y2="45"/><line x1="160" y1="170" x2="300" y2="170"/><line x1="160" y1="170" x2="400" y2="170"/>
+ </g>
+ <g stroke="var(--accent)" stroke-width="3">
+  <line x1="110" y1="45" x2="60" y2="170"/><line x1="110" y1="45" x2="160" y2="170"/><line x1="60" y1="170" x2="160" y2="170"/>
+  <line x1="350" y1="45" x2="300" y2="170"/><line x1="350" y1="45" x2="400" y2="170"/><line x1="300" y1="170" x2="400" y2="170"/>
+ </g>
+ <g font-family="Inter,sans-serif" font-size="12" text-anchor="middle">
+  <circle cx="110" cy="45" r="12" fill="var(--panel)" stroke="currentColor"/><text x="110" y="49">1</text>
+  <circle cx="60" cy="170" r="12" fill="var(--panel)" stroke="currentColor"/><text x="60" y="174">2</text>
+  <circle cx="160" cy="170" r="12" fill="var(--panel)" stroke="currentColor"/><text x="160" y="174">3</text>
+  <circle cx="350" cy="45" r="12" fill="var(--panel)" stroke="currentColor"/><text x="350" y="49">4</text>
+  <circle cx="300" cy="170" r="12" fill="var(--panel)" stroke="currentColor"/><text x="300" y="174">5</text>
+  <circle cx="400" cy="170" r="12" fill="var(--panel)" stroke="currentColor"/><text x="400" y="174">6</text>
+ </g>
+</svg>
+<figcaption>\(n=6\). Thick edges: \(F(\mathcal S)\), two triangles, \(|F|=6=\frac62(\frac62-1)\). Dashed edges: the complement \(K_{3,3}\), which has no triangle. So any triangle uses a thick edge.</figcaption>
+</figure>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step</span>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">graph \(\equiv\) subset of \([\binom n2]\)</div><div class="dw">Identify a graph with its edge set, a subset of the \(m=\binom n2\) possible edges. So Corollary 5 applies with ground set \([m]\).</div></div>
+ <div class="dl key"><div class="dm">\(F\cap G\cap G'\ne\emptyset\)</div><div class="dw">\(G\cap G'\) contains a triangle. The complement of \(F\) is the bipartite graph between \(\mathcal S\) and \([n]\setminus\mathcal S\). By pigeonhole, two of a triangle's three vertices lie in the same half, and the edge between them is in \(F\).</div></div>
+ <div class="dl"><div class="dm">\(|\mathcal G_{\mathcal S}|\le2^{|F|-1}\)</div><div class="dw">\((G\cap F)\cap(G'\cap F)=F\cap G\cap G'\ne\emptyset\), so \(\mathcal G_{\mathcal S}\) is an intersecting family of subsets of \(F\). It can't contain both a set and its complement within \(F\), so it has at most half of the \(2^{|F|}\) subsets.</div></div>
+ <div class="dl"><div class="dm">\(m'=|F|=2\binom{n/2}2=\frac n2(\frac n2-1)\)</div><div class="dw">Two cliques of size \(n/2\). (The slide says \(n(\frac n2-1)\). See the note above.)</div></div>
+ <div class="dl"><div class="dm">each edge lies in \(\frac{m'}m\binom n{n/2}\) of the \(F(\mathcal S)\)</div><div class="dw"><b>Double counting plus symmetry.</b> The \(\binom n{n/2}\) graphs \(F(\mathcal S)\) contain \(m'\binom n{n/2}\) edges in total. By symmetry (permuting vertices), every edge is counted equally often, so divide by \(m\).</div></div>
+ <div class="dl"><div class="dm">\(|\mathcal G|^{\frac{m'}m\binom n{n/2}}\le\prod_{\mathcal S}|\mathcal G_{\mathcal S}|\le(2^{m'-1})^{\binom n{n/2}}\)</div><div class="dw"><b>Corollary 5</b> with coverage \(\frac{m'}m\binom n{n/2}\), then the bound \(2^{m'-1}\) for each of the \(\binom n{n/2}\) factors.</div></div>
+ <div class="dl"><div class="dm">\(\frac{m'}m\log|\mathcal G|\le m'-1\Rightarrow\log|\mathcal G|\le m-\frac m{m'}\)</div><div class="dw">Take \(\log\), divide by \(\binom n{n/2}\), multiply by \(\frac m{m'}\).</div></div>
+ <div class="dl"><div class="dm">\(\frac m{m'}=\frac{n(n-1)/2}{n(n-2)/4}=\frac{2(n-1)}{n-2}&gt;2\)</div><div class="dw">With the correct \(m'\).</div></div>
+ <div class="dl"><div class="dm">\(|\mathcal G|\le2^{m-\frac m{m'}}\le2^{\binom n2-2}\)</div><div class="dw">\(\square\)</div></div>
+</div>
+<p style="font-size:15px">Remark: \(\mathcal S\) and \([n]\setminus\mathcal S\) give the same \(F\), so each graph appears twice in the list \(\{F(\mathcal S)\}\). That's fine: both the coverage count and the product are doubled consistently, because we treat the list as a multiset.</p>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">1. Evaluate the bound \(2^{m-m/m'}\) for \(n=4\). Compare with the family of all graphs on \([4]\) that contain a fixed triangle.</p>
+<details><summary>Show answer</summary>\(m=6\), \(m'=2\), so \(m-\frac m{m'}=6-3=3\) and \(|\mathcal G|\le8\). The “fixed triangle” family has \(2^{6-3}=8\) graphs, and any two of them share that triangle. So for \(n=4\) the proof's bound is tight, and it is better than the theorem's stated \(2^{\binom42-2}=16\).</details>
+<p class="q">2. Why do we need the complement of \(F(\mathcal S)\) to be triangle-free?</p>
+<details><summary>Show answer</summary>So that every shared triangle leaves a trace inside \(F\). That keeps the restricted family \(\mathcal G_{\mathcal S}\) intersecting, which is what gives the \(2^{|F|-1}\) bound.</details>
+<p class="q">3. Corollary 5 with \(\mathcal A=2^{[3]}\) (all 8 subsets) and \(\mathcal F=\) the three pairs. What does it say?</p>
+<details><summary>Show answer</summary>\(m=2\): \(8^2=64\le4\cdot4\cdot4=64\). Equality.</details>
+</div>
+</section>
+
+<!-- ===================== PART II ===================== -->
+<h2 class="part" id="part2">Part II · Algorithms <span style="float:right;font-weight:400">slide 24</span></h2>
+
+<section id="s7">
+<h2 class="sec">Section 7 · Constructive Lovász Local Lemma</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 25–31</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>The Lovász Local Lemma (LLL) is a famous tool of the probabilistic method. If many “bad events” are each unlikely and each depends on only a few others, then with positive probability <i>none</i> of them happens. For a CNF formula, the bad events are “clause \(C_i\) is violated”, so the LLL says the formula is satisfiable. But the probability can be exponentially small, and the classical proof gives no way to <i>find</i> the satisfying assignment.</p>
+<p>In 2009 Robin Moser gave a strikingly simple randomized algorithm: <i>while some clause is violated, re-randomize its variables</i>, with a careful recursive order. He also gave a beautiful proof that it is fast. The proof is an <b>information-theoretic</b> argument now called <b>entropy compression</b>: if the algorithm ran for a long time, we could describe its random bits with fewer bits than they contain, which is impossible.</p>
+</div>
+
+<h3 id="s7-def">Lovász Local Lemma</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 26</span>
+<div class="thm"><div class="th">Definition 7 (\(k\)-CNF)</div><div class="tb" style="font-style:normal">\(\Phi=C_1\cap C_2\cap\ldots\cap C_n\) is a \(k\)-CNF if each \(C_i\) is of the form \(x_1\cup\ldots\cup x_k\).<br>Let \(\Gamma_\Phi(C)=\{C_j\colon C\cap C_j\ne\emptyset\}\) and \(\Gamma^+_\Phi(C)=C\cup\Gamma_\Phi(C)\).</div></div>
+<div class="thm"><div class="th">Theorem 8 (Lovász Local Lemma)</div><div class="tb">Let \(\Phi\) be a \(k\)-CNF such that \(\forall i\colon\ |\Gamma_\Phi(C_i)|\le2^{k-2}/k\), then \(\Phi\) is satisfiable.</div></div>
+<div class="thm"><div class="th">Theorem 9 (Constructive Lovász Local Lemma)</div><div class="tb">Let \(\Phi\) be a \(k\)-CNF such that \(\forall i\colon\ |\Gamma_\Phi(C_i)|\le2^{k-c}\), for some (universal) \(c\in\mathbb N\), then \(\Phi\) can be satisfied <b>efficiently</b>.</div></div>
+<p>Both theorems naturally extend to events of “bounded dependency”.</p>
+<ul class="sl">
+<li>In the following we fix \(\Phi\)</li>
+<li>For an assignment \(\alpha\) to \(\Phi\) and a set of clauses \(\mathcal C\), let \(\mathrm{violate}(\mathcal C,\alpha)\) be the clauses in \(\mathcal C\) not satisfied by \(\alpha\)</li>
+</ul>
+</div>
+
+<div class="box wrn"><span class="tag">⚠️ Notes on slide 26</span>
+<ul>
+<li><b>Notation.</b> \(\cap\) and \(\cup\) here mean AND (\(\wedge\)) and OR (\(\vee\)). The \(x_1,\dots,x_k\) in “\(x_1\cup\ldots\cup x_k\)” are generic <i>literals</i> (variables or their negations) over \(k\) distinct variables, not literally the first \(k\) variables. \(C\cap C_j\ne\emptyset\) should be read as “\(C\) and \(C_j\) share a <i>variable</i>”.</li>
+<li><b>Does \(\Gamma_\Phi(C)\) contain \(C\) itself?</b> As written (\(C\cap C\ne\emptyset\)) it does, and then \(\Gamma^+_\Phi(C)\) adds nothing. “\(C\cup\Gamma_\Phi(C)\)” should be \(\{C\}\cup\Gamma_\Phi(C)\), since we add the clause as an element. The usual convention is that \(\Gamma\) means the <i>other</i> clauses sharing a variable and \(\Gamma^+\) also includes \(C\). Either way it changes only constants. In fact the literal reading, \(C\in\Gamma_\Phi(C)\), gives \(|\Gamma^+_\Phi(C)|\le2^{k-c}\), which matches the \(k-c+2\) bit count of Claim 14 exactly (see below).</li>
+<li><b>Theorem 8's bound.</b> The PDF's text layer reads “\(2^{k-2/k}\)”, but the rendered slide clearly shows \(2^{k-2}/k\). We use the rendered version. Theorem 8 is stated without proof, and the lecture proves only Theorem 9.</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition and a small example</span>
+<p>A uniformly random assignment violates a fixed \(k\)-clause with probability exactly \(2^{-k}\): all \(k\) literals must be false. If there were fewer than \(2^k\) clauses, the union bound alone would give satisfiability. The LLL needs no bound on the <i>number</i> of clauses \(n\), only a <b>local</b> condition: each clause shares variables with not too many others.</p>
+<p><b>Example</b> (\(k=3\)): \(\Phi=(x_1\vee\neg x_2\vee x_3)\wedge(x_2\vee x_4\vee\neg x_5)\wedge(x_6\vee x_7\vee x_8)\). Clauses 1 and 2 share \(x_2\). Clause 3 shares nothing. So, in the literal reading, \(\Gamma_\Phi(C_1)=\{C_1,C_2\}\) and \(\Gamma_\Phi(C_3)=\{C_3\}\).</p>
+<p><b>A fact we will use (Claim 15):</b> a clause is violated by exactly <b>one</b> assignment to its own \(k\) variables, the one that makes every literal false. In the example, \(C_1\) is violated iff \(x_1=0,x_2=1,x_3=0\).</p>
+</div>
+
+<h3 id="s7-solver">The solver</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 27</span>
+<div class="thm alg"><div class="th">Algorithm 10 (\(\mathsf{Solver}=\mathsf{Solver}_\Phi\))</div><div class="tb">
+<b>1.</b> Sample a random assignment \(\alpha\) to \(\Phi\).<br>
+<b>2.</b> While \(\mathrm{violate}(\Phi,\alpha)\ne\emptyset\):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<b>2.1</b> Let \(C\) be the first (in lex. order) clause in \(\mathrm{violate}(\Phi,\alpha)\).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<b>2.2</b> \(\alpha\leftarrow\mathsf{Fix}(\alpha,C)\).<br>
+<b>3.</b> return \(\alpha\).</div></div>
+<div class="thm alg"><div class="th">Algorithm 11 (\(\mathsf{Fix}=\mathsf{Fix}_\Phi\))</div><div class="tb">
+▶ Input: assignment \(\alpha\) and clause \(C\).<br>
+▶ Operation:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<b>1.</b> Replace variables of \(C\) in \(\alpha\) with <b>random</b> values.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<b>2.</b> While \(\mathrm{violate}(\Gamma^+_\Phi(C),\alpha)\ne\emptyset\):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>2.1</b> Let \(C'\) be the first clause in \(\mathrm{violate}(\Gamma^+_\Phi(C),\alpha)\).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>2.2</b> \(\alpha\leftarrow\mathsf{Fix}(\alpha,C')\)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<b>3.</b> Return \(\alpha\).</div></div>
+<p>\(\mathsf{Solver}\) makes at most \(n\) outer calls to \(\mathsf{Fix}\). <span style="color:#d22">(?)</span></p>
+</div>
+
+<div class="box int"><span class="tag">💡 How Fix works</span>
+<p>\(\mathsf{Fix}(\alpha,C)\) “repairs” \(C\) by re-randomizing its \(k\) variables. That may break neighbouring clauses, which share variables with \(C\). So before returning, \(\mathsf{Fix}\) recursively repairs every violated clause in \(C\)'s neighbourhood \(\Gamma^+_\Phi(C)\), including \(C\) itself if it is still violated. The calls form a <b>recursion tree</b>. The roots are the outer calls made by \(\mathsf{Solver}\).</p>
+<p>Note that nothing so far guarantees that \(\mathsf{Fix}\) ever returns. That is exactly what Lemma 12 is about.</p>
+</div>
+
+<div class="box chk"><span class="tag">✅ The “(?)” on slide 27: why at most \(n\) outer calls? (our answer)</span>
+<details><summary>Show answer</summary>
+<p><b>Invariant:</b> if \(\mathsf{Fix}(\alpha,C)\) returns, then (a) \(C\) is satisfied, and (b) every clause that was satisfied before the call is still satisfied.</p>
+<p><i>Proof by induction on the recursion.</i> Step 1 changes only the variables of \(C\), so a clause can become violated in step 1 only if it shares a variable with \(C\), that is, only if it lies in \(\Gamma^+_\Phi(C)\). By induction, each recursive call preserves every clause that was satisfied when it started. The loop exits only when all of \(\Gamma^+_\Phi(C)\) is satisfied. So at the end, \(C\) and all its neighbours are satisfied (this gives (a)). Clauses outside \(\Gamma^+_\Phi(C)\) were not touched by step 1 and are preserved by the recursive calls (this gives (b)).</p>
+<p>So each outer call strictly shrinks \(\mathrm{violate}(\Phi,\alpha)\) by at least one clause and never adds any. With \(n\) clauses, there are at most \(n\) outer calls.</p>
+</details>
+</div>
+
+<div class="box try"><span class="tag">🧪 Try it: run Moser's solver</span>
+<div class="widget" id="mosW">
+<p style="margin-top:0">This generates a random \(k\)-CNF and runs \(\mathsf{Solver}\) and \(\mathsf{Fix}\) exactly as in Algorithms 10–11. The trace shows the recursion tree. The counters compare the <b>random bits consumed</b> (\(k\) per call) with the <b>bits needed to record the call</b> (the \(z\) of Definition 13 below). Inside the theorem's regime (\(c\ge3\)), each call costs fewer bits to record than the \(k\) it consumes. Outside it, a call can cost <i>more</i> than \(k\) bits, and the compression argument breaks down. Compare the two presets.</p>
+<div class="row">
+<label>k = <span class="num" id="mosKv">5</span> <input type="range" id="mosK" min="2" max="8" value="5"></label>
+<label>variables = <span class="num" id="mosVv">60</span> <input type="range" id="mosV" min="10" max="200" step="5" value="60"></label>
+<label>clauses n = <span class="num" id="mosNv">60</span> <input type="range" id="mosN" min="5" max="400" step="5" value="60"></label>
+</div>
+<div class="row"><button class="pri" id="mosRun">New formula + run</button><button id="mosRerun">Re-run on same formula</button><button id="mosThm">Preset: inside the theorem (k=8, 200 vars, 40 clauses)</button><button id="mosHard">Preset: outside it (k=4, 40 vars, 60 clauses)</button></div>
+<div class="out" id="mosOut"></div>
+<div class="trace" id="mosTrace"></div>
+</div>
+</div>
+
+<h3 id="s7-time">Solver running time</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 28</span>
+<div class="thm"><div class="th">Lemma 12</div><div class="tb">With probability \(\Omega(1/k)\), \(\mathsf{Solver}\) halts within \(O(n\log n)\) \(\mathsf{Fix}\) calls.</div></div>
+</div>
+
+<div class="box int"><span class="tag">💡 Proof strategy (the next three slides)</span>
+<ol>
+<li><b>Definition 13:</b> turn a run of \(\mathsf{Solver}\) into a <i>transcript</i> \(f(\alpha,r)\): which clauses were fixed, in what order, plus the final assignment.</li>
+<li><b>Claim 14:</b> the transcript is <i>short</i>. Each \(\mathsf{Fix}\) call costs only about \(k-c+2\) bits to record, but it consumed \(k\) fresh random bits.</li>
+<li><b>Claim 15:</b> the transcript is <i>lossless</i>. From it we can reconstruct all the random bits (\(f\) is injective).</li>
+<li><b>Slide 31:</b> a lossless, shorter description of uniformly random bits is impossible unless it is short only rarely. So long runs must be rare.</li>
+</ol>
+<p><b>Analogy.</b> No program can compress <i>every</i> file, because there are more \(N\)-bit files than shorter descriptions. If running \(\mathsf{Fix}\) for a long time worked as a compressor of its own random bits, it would beat this counting limit. So the algorithm can't run long, except with small probability.</p>
+</div>
+
+<h3 id="s7-exec">Execution function</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 29</span>
+<div class="thm"><div class="th">Definition 13 (Execution function \(f=f_\Phi\))</div><div class="tb" style="font-style:normal">
+▶ Input: assignment \(\alpha\), randomness \(r=(r_1,\dots,r_t)\in(\{0,1\}^k)^t\).<br>
+▶ Operation:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<b>1.</b> Set \(z\leftarrow\) “ ”.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<b>2.</b> Emulate \(\mathsf{Solver}(\alpha;r)\) for \(t\) steps. For each \(\mathsf{Fix}(\cdot,C)\) call:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>2.1</b> Append \(1j\) to \(z\) for \(j\) being the <b>relative</b> index of \(C\). (In \(\Gamma^+_\Phi(C_{\text{parent}})\), or in \(\Phi\) for outer calls.)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>2.2</b> Add 0 to \(z\) when the call returns.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<b>3.</b> Add \(r_{t'+1},\dots,r_t\) to \(z\), for \(t'\) being the number of \(\mathsf{Fix}\) calls.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<b>4.</b> Output \((z,\alpha_t)\) for \(\alpha_t\) being the final assignment.</div></div>
+<p>Let \(v\le k\cdot n\) be the number of variables in \(\Phi\).</p>
+<div class="thm"><div class="th">Claim 14</div><div class="tb" style="font-style:normal">\(|f(\alpha,r)|\le n(\log n+2)+t'(k-c+2)+(t-t')k+v\).</div></div>
+<p>Proof:</p>
+<ul class="sl">
+<li>\((\log n+2)/(k-c+2)\) bits for each outer/inner call to \(\mathsf{Fix}\)</li>
+<li>\((t-t')k\) bits for unused randomness</li>
+<li>\(v\) bits for \(\alpha_t\)</li>
+</ul>
+</div>
+
+<div class="box wrn"><span class="tag">⚠️ Notes on slide 29</span>
+<ul>
+<li><b>“for \(t\) steps”</b> should be read as “until \(t\) calls to \(\mathsf{Fix}\) have been made, or \(\mathsf{Solver}\) halts earlier”. Each call consumes one \(k\)-bit block \(r_i\) in its step 1. So \(t'\le t\) is the number of calls actually made, and \(r_{t'+1},\dots,r_t\) are the unused blocks.</li>
+<li><b>The “/” in “\((\log n+2)/(k-c+2)\)” means “respectively”, not division.</b> An outer call costs \(\log n+2\) bits and an inner call costs \(k-c+2\) bits.</li>
+<li>The third bullet (“\(v\) bits for \(\alpha_t\)”) appears in the slide's text but is cut off at the bottom of the rendered page.</li>
+<li><b>\(1j\)</b> means the bit 1 followed by \(j\) written in binary, using a <i>fixed</i> width that the decoder knows from context: \(\log n\) bits for an outer call, and \(\log|\Gamma^+_\Phi(C_{\text{parent}})|\le k-c\) bits for an inner call.</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step: where each term of Claim 14 comes from</span>
+<div class="deriv">
+ <div class="dl"><div class="dm">outer call: \(\underbrace{1}_{\text{start}}+\underbrace{\log n}_{j\in\Phi}+\underbrace{1}_{\text{return }0}=\log n+2\)</div><div class="dw">An outer call's clause is one of the \(n\) clauses of \(\Phi\). There are at most \(n\) outer calls (slide 27), which gives \(n(\log n+2)\).</div></div>
+ <div class="dl key"><div class="dm">inner call: \(1+\log|\Gamma^+_\Phi(C_{\text{parent}})|+1\le1+(k-c)+1\)</div><div class="dw"><b>This is where we save.</b> An inner call's clause is one of the at most \(2^{k-c}\) clauses in the parent's neighbourhood, so its relative index costs only \(k-c\) bits. Charging \(k-c+2\) to <i>all</i> \(t'\) calls, outer ones included, is a safe over-count: \(t'(k-c+2)\).</div></div>
+ <div class="dl"><div class="dm">\((t-t')k\)</div><div class="dw">The unused random blocks are copied verbatim into \(z\).</div></div>
+ <div class="dl"><div class="dm">\(v\)</div><div class="dw">The final assignment \(\alpha_t\), one bit per variable. Also \(v\le kn\), since each clause has \(k\) variables.</div></div>
+</div>
+<p><b>Encoding example.</b> Suppose \(\mathsf{Solver}\) makes an outer call \(\mathsf{Fix}(\alpha,C_3)\). Inside it, the second clause of \(\Gamma^+_\Phi(C_3)\) gets fixed, and that call returns without recursing further. Then \(C_3\)'s loop finds nothing violated and returns. The transcript is
+\(z=\underbrace{1\,\langle3\rangle_{\log n}}_{\text{enter }C_3}\ \underbrace{1\,\langle2\rangle_{k-c}}_{\text{enter child}}\ \underbrace{0}_{\text{child returns}}\ \underbrace{0}_{C_3\text{ returns}}\). The 1s and 0s act like opening and closing brackets, so \(z\) describes the recursion tree exactly.</p>
+<div class="keyidea">🔑 Each call consumes \(k\) random bits but costs only \(k-c+2\) bits in the transcript. With \(c\ge3\), every call <b>saves at least 1 bit</b>. A long run saves many bits, and that is the contradiction we are after.</div>
+</div>
+
+<h3 id="s7-inj">f is injective</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 30</span>
+<div class="thm"><div class="th">Claim 15</div><div class="tb" style="font-style:normal">\(f\) is injective.</div></div>
+<p>Proof: Let \((z,\alpha')=f(\alpha,r)\).</p>
+<ol>
+<li>Reading \(z\), we can tell the order of clause reassignments</li>
+<li>Each time a variable is reassigned a value by a clause reassignment, we know the value it had before <span style="color:#d22">(?)</span></li>
+<li>Hence, given also \(\alpha'\), we can reconstruct \((\alpha,r)\)</li>
+</ol>
+<p>\(\square\)</p>
+</div>
+
+<div class="box chk"><span class="tag">✅ The “(?)” on slide 30: how do we know the old value? (our answer)</span>
+<details><summary>Show answer</summary>
+<p>\(\mathsf{Fix}(\cdot,C)\) is called only on a clause that is currently <b>violated</b>. That holds for outer calls (\(C\in\mathrm{violate}(\Phi,\alpha)\)) and for inner calls (\(C'\in\mathrm{violate}(\Gamma^+_\Phi(C),\alpha)\)). A clause over \(k\) distinct variables is violated by exactly <b>one</b> assignment to them, the one making every literal false. So just before \(C\)'s variables were re-randomized, their values were forced, and we can read them off \(C\) itself.</p>
+</details>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step: decoding \((z,\alpha')\) back to \((\alpha,r)\)</span>
+<div class="deriv">
+ <div class="dl"><div class="dm">Parse \(z\)</div><div class="dw">Read the 1/0 bracket structure and the fixed-width indices. An outer index points into \(\Phi\). An inner index points into the parent's \(\Gamma^+_\Phi\), and we know the parent because we are parsing the tree. This gives the list of fixed clauses \(D_1,\dots,D_{t'}\) in order, followed by the unused blocks \(r_{t'+1},\dots,r_t\).</div></div>
+ <div class="dl"><div class="dm">Undo the last call</div><div class="dw">The last call re-randomized \(D_{t'}\)'s variables to \(r_{t'}\), and nothing changed them afterwards. So \(r_{t'}=\alpha'\) restricted to \(\mathrm{vars}(D_{t'})\). Before the call, those variables held the unique falsifying assignment of \(D_{t'}\). Write it back to get the assignment just before call \(t'\).</div></div>
+ <div class="dl"><div class="dm">Repeat backwards for \(D_{t'-1},\dots,D_1\)</div><div class="dw">Each step recovers one \(r_i\) and rolls the assignment back one call.</div></div>
+ <div class="dl"><div class="dm">End: the initial \(\alpha\) and all of \(r\)</div><div class="dw">So \((\alpha,r)\) is determined by \(f(\alpha,r)\), and \(f\) is injective.</div></div>
+</div>
+</div>
+
+<h3 id="s7-bound">Bounding Solver running time</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 31</span>
+<p>Let \(E\) be the event (over \(\mathsf{Solver}\)'s input) that \(\mathsf{Solver}\) makes at least \(\ell\) \(\mathsf{Fix}\)-calls, and let \(\varepsilon=\Pr[\neg E]\).</p>
+<div class="mathblock">\[\begin{aligned}v+k\ell&amp;=H(\alpha,R=(R_1,\dots,R_\ell))\\ &amp;\le1+\varepsilon(v+k\ell)+H(\alpha,R\mid E)\\ &amp;=1+\varepsilon(v+k\ell)+H(f(\alpha,R)\mid E)\\ &amp;\le1+\varepsilon(v+k\ell)+n(\log n+2)+\ell(k-c+2)+v.\end{aligned}\]</div>
+<p>Hence, \(\varepsilon\ge\left(\ell(c-2)-n(\log n+2)-1\right)/(v+k\ell)\).</p>
+<p>For \(n\ge4\), \(c=3\) and \(\ell=\Theta(n\log n)\), it holds that \(\varepsilon\in\Omega(1/k)\).</p>
+<p>\(n&lt;4\)?</p>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step</span>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">\(v+k\ell=H(\alpha,R)\)</div><div class="dw">The input is \(v\) uniformly random bits for \(\alpha\) plus \(\ell\) uniform blocks of \(k\) bits. Uniform bits have entropy equal to their number. (Here \(t=\ell\).)</div></div>
+ <div class="dl key"><div class="dm">\(H(\alpha,R)\le H(\mathbb 1_E)+\Pr[\neg E]\,H(\alpha,R\mid\neg E)+\Pr[E]\,H(\alpha,R\mid E)\)</div><div class="dw">Add the indicator of \(E\): \(H(Y)\le H(Y,\mathbb 1_E)=H(\mathbb 1_E)+H(Y\mid\mathbb 1_E)\). Then expand the conditional entropy over the two values of \(\mathbb 1_E\).</div></div>
+ <div class="dl"><div class="dm">\(\le1+\varepsilon(v+k\ell)+H(\alpha,R\mid E)\)</div><div class="dw">\(H(\mathbb 1_E)\le1\) (one bit). \(H(\cdot\mid\neg E)\le v+k\ell\) by the support bound. \(\Pr[E]\le1\).</div></div>
+ <div class="dl"><div class="dm">\(=1+\varepsilon(v+k\ell)+H(f(\alpha,R)\mid E)\)</div><div class="dw"><b>\(f\) is injective (Claim 15)</b>. Applying an injective function doesn't change entropy.</div></div>
+ <div class="dl"><div class="dm">\(\le1+\varepsilon(v+k\ell)+n(\log n+2)+\ell(k-c+2)+v\)</div><div class="dw"><b>Claim 14</b> with \(t=\ell\). On \(E\), at least \(\ell\) calls happen, so the emulation makes exactly \(t'=\ell\) calls and there is no unused randomness. Entropy \(\le\) number of bits in the output (support bound).</div></div>
+ <div class="dl"><div class="dm">\(0\le1+\varepsilon(v+k\ell)+n(\log n+2)-\ell(c-2)\)</div><div class="dw">Cancel \(v\) and \(k\ell\) on both sides: \(\ell(k-c+2)-k\ell=-\ell(c-2)\).</div></div>
+ <div class="dl"><div class="dm">\(\varepsilon\ge\dfrac{\ell(c-2)-n(\log n+2)-1}{v+k\ell}\)</div><div class="dw">Rearrange.</div></div>
+ <div class="dl key"><div class="dm">\(c=3,\ \ell=4n\log n\ (n\ge4):\quad\varepsilon\ge\dfrac{4n\log n-2n\log n-1}{kn+4kn\log n}\ge\dfrac{n\log n}{5kn\log n}=\dfrac1{5k}\)</div><div class="dw">One concrete choice (ours). For \(n\ge4\), \(\log n\ge2\), so \(n(\log n+2)\le2n\log n\). Also \(v\le kn\le kn\log n\), and \(2n\log n-1\ge n\log n\). So \(\varepsilon=\Omega(1/k)\). This shows why the slide asks for \(n\ge4\): it makes \(n(\log n+2)=O(n\log n)\) with clean constants.</div></div>
+</div>
+<p><b>Reading the result.</b> \(\varepsilon=\Pr[\neg E]\) is the probability that \(\mathsf{Solver}\) finishes with fewer than \(\ell=O(n\log n)\) calls. That is exactly Lemma 12.</p>
+</div>
+
+<div class="box wrn"><span class="tag">⚠️ Notes on slide 31</span>
+<ul>
+<li><b>Fine print on the last “\(\le\)”.</b> Outputs of \(f\) can have <i>different lengths</i> (for example, the number of outer calls varies). The number of binary strings of length <i>at most</i> \(L\) is \(2^{L+1}-1\), so strictly the bound is length \(+1\). This adds one more to the “\(-1\)” in the bound on \(\varepsilon\) and doesn't affect \(\Omega(1/k)\). You can avoid it by padding to a fixed length.</li>
+<li><b>“\(n&lt;4\)?”</b> is left as a question on the slide. Our answer: the inequality for \(\varepsilon\) holds for every \(n\). For \(n\le3\), pick \(\ell=2(n(\log n+2)+1)\le2(3(\log3+2)+1)\approx23.5\), a constant. With \(c=3\), \(\varepsilon\ge\frac{\ell/2}{v+k\ell}\ge\frac{\ell/2}{2k\ell}=\frac1{4k}\), using \(v\le kn\le k\ell\). So for tiny formulas, \(\mathsf{Solver}\) halts within a <i>constant</i> number of calls with probability \(\Omega(1/k)\). The only problem with \(n&lt;4\) is that “\(\Theta(n\log n)\)” is degenerate (for example, \(n\log n=0\) when \(n=1\)).</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 From Lemma 12 to Theorem 9 (not spelled out on the slides)</span>
+<p>Run \(\mathsf{Solver}\) for up to \(\ell=O(n\log n)\) \(\mathsf{Fix}\) calls. If it hasn't finished, <b>restart</b> with fresh randomness. Each attempt succeeds with probability \(\ge\varepsilon=\Omega(1/k)\), independently of the others. After \(O(k)\) attempts the failure probability is at most \((1-\varepsilon)^{O(k)}\), which is a small constant, and \(O(k\cdot s)\) attempts drive it down to \(e^{-\Omega(s)}\). Each \(\mathsf{Fix}\) call takes polynomial time, so the whole procedure is efficient. Whenever it outputs, the output is a satisfying assignment.</p>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">1. Where does the proof use that the dependency is at most \(2^{k-c}\), and not just “finite”?</p>
+<details><summary>Show answer</summary>In Claim 14. The relative index of an inner call costs \(\log|\Gamma^+_\Phi|\le k-c\) bits. That makes each call cost \(k-c+2&lt;k\) bits when \(c\ge3\), so each call saves bits.</details>
+<p class="q">2. Why does the proof need \(c\ge3\) rather than \(c=2\)?</p>
+<details><summary>Show answer</summary>The saving per call is \(c-2\) bits. With \(c=2\) a call costs exactly the \(k\) bits it consumes, so nothing is saved, and the numerator \(\ell(c-2)-\dots\) is negative.</details>
+<p class="q">3. Why must \(\mathsf{Fix}\) only ever be called on a <i>violated</i> clause for the proof to work?</p>
+<details><summary>Show answer</summary>Injectivity (Claim 15) needs to recover the old values of the variables. Being violated pins them to a unique assignment. If \(\mathsf{Fix}\) could be called on satisfied clauses, the old values could be any of \(2^k-1\) assignments, so we would lose information and the compression argument would break.</details>
+</div>
+</section>
+
+<!-- ===================== BACK MATTER ===================== -->
+<h2 class="part" id="back">Back matter</h2>
+
+<section id="notes">
+<h2 class="sec">Notes on the slides: everything flagged on this page</h2>
+<p>These places are also flagged where they occur. Nothing on the slides has been silently changed. The blue boxes reproduce the slides as written, including the items below.</p>
+<table class="cov">
+<tr><th>Slide</th><th>Issue</th><th>Type</th></tr>
+<tr><td>4</td><td>“(might be \(x_1=x_2\))”: impossible for this \(G\), since \((1,2)\in E_G\) and \(T\) has no self loops. Probably means “the \(x_i\) need not be distinct” (e.g. \(x_2=x_3\)).</td><td>Ambiguity</td></tr>
+<tr><td>4</td><td>“Example: see board” and “Special case of a more general theorem”: the content is not in the handout. Our own examples replace the board example. The general theorem is not identified.</td><td>Missing content</td></tr>
+<tr><td>7</td><td>“Proof: :” has a stray double colon.</td><td>Typography</td></tr>
+<tr><td>8</td><td>The first claim's right-hand side is random. It should be read with an expectation \(\mathsf E_M[\cdot]\). “matchings preceding \(i\)” means the vertices preceding \(i\), whose partners are \(M(\mathcal S_p(i))\).</td><td>Imprecision</td></tr>
+<tr><td>11</td><td>“\(j\)'th <i>family</i>” should be the \(j\)'th <i>set</i>. The last “\(\ge\)” is an equality.</td><td>Wording / harmless</td></tr>
+<tr><td>16</td><td>“The real story” was told in class and is not in the handout. “Can it be 24? What is the minimal number?” are open questions. The answers here (yes; 12) are ours.</td><td>Missing content / exercise</td></tr>
+<tr><td>19–20</td><td>Missing brackets around the summand. Name clash: \(m,n\) mean different things in Theorem 4 and Lemma 2. The final step \(\frac mn\log(2^{n+1}-1)\le m(1+\frac1n)\) is not written.</td><td>Notation / gap</td></tr>
+<tr><td>22</td><td>The product is indexed by \(F\in\mathcal F\) but its term is \(|\mathcal A_{\mathcal S}|\). Should be \(\prod_{\mathcal S\in\mathcal F}\).</td><td>Typo</td></tr>
+<tr><td>23</td><td><b>\(m'=|F|=n(\frac n2-1)\) seems wrong: the correct value is \(\frac n2(\frac n2-1)\).</b> With the slide's value, the final “\(\le2^{\binom n2-2}\)” would not follow. Also: “(wlg. all graphs share the same edge)” is ambiguous, set braces are missing in \(\mathcal G_{\mathcal S}\), “\(\frac{m'}m\) of the graphs” means a fraction, and only even \(n\) is treated.</td><td><b>Likely error</b> / ambiguity</td></tr>
+<tr><td>26</td><td>\(\Gamma_\Phi(C)\) as written contains \(C\). “\(C\cup\Gamma_\Phi(C)\)” should be \(\{C\}\cup\Gamma_\Phi(C)\). \(C\cap C_j\ne\emptyset\) means “share a variable”. The text layer says \(2^{k-2/k}\), but the rendered slide says \(2^{k-2}/k\) (we used the rendered one). Theorem 8 is stated without proof.</td><td>Notation</td></tr>
+<tr><td>27</td><td>“Solver makes at most \(n\) outer calls to Fix. (?)” is an exercise. Our answer is in the section.</td><td>Exercise</td></tr>
+<tr><td>29</td><td>“for \(t\) steps” means “up to \(t\) Fix calls”. The “/” means “respectively”. The third proof bullet is cut off in the rendered slide but present in its text.</td><td>Ambiguity</td></tr>
+<tr><td>30</td><td>“(?)” is an exercise. Answer: a violated clause has a unique falsifying assignment.</td><td>Exercise</td></tr>
+<tr><td>31</td><td>The variable-length output costs an extra \(+1\) in the entropy bound (harmless). “\(n&lt;4\)?” is an open question. Our answer is in the section. The step from Lemma 12 to Theorem 9 (restarts) is not spelled out.</td><td>Fine print / exercise</td></tr>
+</table>
+</section>
+
+<section id="resources">
+<h2 class="sec">Further resources</h2>
+<p>Each link below was checked to exist and to cover the stated topic. I couldn't confirm any freely available <i>video</i> lecture that matches this material closely, so none is listed rather than guessing.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Shearer%27s_inequality" target="_blank" rel="noopener">Shearer's inequality (Wikipedia)</a>: statement of Shearer's lemma (§3).</li>
+<li><a href="https://en.wikipedia.org/wiki/Bregman%E2%80%93Minc_inequality" target="_blank" rel="noopener">Bregman–Minc inequality (Wikipedia)</a>: Bregman's theorem, with references to Radhakrishnan's entropy proof (§2).</li>
+<li><a href="https://en.wikipedia.org/wiki/Loomis%E2%80%93Whitney_inequality" target="_blank" rel="noopener">Loomis–Whitney inequality (Wikipedia)</a>: the continuous version of the gold-coins bound (§4). Its proof uses Hölder's inequality rather than entropy, which makes a nice contrast.</li>
+<li><a href="https://arxiv.org/abs/1406.7872" target="_blank" rel="noopener">D. Galvin, “Three tutorial lectures on entropy and counting” (arXiv:1406.7872)</a>: lecture notes on entropy methods in counting, including Shearer's lemma and Brégman's theorem.</li>
+<li><a href="https://en.wikipedia.org/wiki/Lov%C3%A1sz_local_lemma" target="_blank" rel="noopener">Lovász local lemma (Wikipedia)</a>: the non-constructive LLL (Theorem 8) and its variants.</li>
+<li><a href="https://en.wikipedia.org/wiki/Algorithmic_Lov%C3%A1sz_local_lemma" target="_blank" rel="noopener">Algorithmic Lovász local lemma (Wikipedia)</a>: Moser and Moser–Tardos, and the entropy-compression idea (§7).</li>
+<li><a href="https://terrytao.wordpress.com/2009/08/05/mosers-entropy-compression-argument/" target="_blank" rel="noopener">T. Tao, “Moser's entropy compression argument” (blog post, 2009)</a>: a very readable treatment of the same recursive Fix algorithm for \(k\)-SAT.</li>
+</ul>
+</section>
+
+<section id="coverage">
+<h2 class="sec">Slide-by-slide coverage</h2>
+<p>Every slide of the handout and where it appears on this page.</p>
+<table class="cov">
+<tr><th>Slide</th><th>Content</th><th>On this page</th></tr>
+<tr><td>1</td><td>Title: Lecture 5, More Combinatorics &amp; Constructive Lovász Local Lemma, Handout Mode</td><td>Page header</td></tr>
+<tr><td>2</td><td>Part I: Combinatorics</td><td><a href="#part1">Part I heading</a></td></tr>
+<tr><td>3</td><td>Section 1: Graph Homomorphisms</td><td><a href="#s1">§1 heading</a></td></tr>
+<tr><td>4</td><td>Definitions of \(T,G,H\), homomorphism, \(\Hom(X,T)\); Claim; “trivial if subgraph”; “special case”</td><td><a href="#s1-claim">§1 · Counting # of graph homomorphisms</a></td></tr>
+<tr><td>5</td><td>Proof of the claim (chain rule, symmetry, clone \(X_2'\))</td><td><a href="#s1-proof">§1 · Proving the claim</a></td></tr>
+<tr><td>6</td><td>Section 2: Perfect Matchings</td><td><a href="#s2">§2 heading</a></td></tr>
+<tr><td>7</td><td>Definition of \(d(v),N(v)\); Theorem 1 (Bregman); easier claim and its proof</td><td><a href="#s2-thm">§2 · Bregman's theorem</a></td></tr>
+<tr><td>8</td><td>Proof of Bregman's theorem (random permutations, uniformity)</td><td><a href="#s2-proof">§2 · Proving Bregman's theorem</a></td></tr>
+<tr><td>9</td><td>Section 3: Shearer's Lemma</td><td><a href="#s3">§3 heading</a></td></tr>
+<tr><td>10</td><td>\(H(X_1,X_2,X_3)\) vs. pair entropies; independence case; general inequality; proof table</td><td><a href="#s3-warm">§3 · three variables</a></td></tr>
+<tr><td>11</td><td>Notation \(X_{\mathcal S}\); Lemma 2 (Shearer) and proof</td><td><a href="#s3-lemma">§3 · Shearer's lemma</a></td></tr>
+<tr><td>12</td><td>Corollary 3, proof, implications for \(Q\subseteq\{0,1\}^n\)</td><td><a href="#s3-cor">§3 · Corollary</a></td></tr>
+<tr><td>13</td><td>Example: \(|Q|=2^{n-1}\), \(n=1000\), \(k=5\), 32 values, close to uniform</td><td><a href="#s3-ex">§3 · Example</a></td></tr>
+<tr><td>14</td><td>More generally: \(|Q|\ge2^{-d}2^n\), \(\mathsf E[H(X_{\mathcal S})]\ge k-\frac{dk}n\)</td><td><a href="#s3-gen">§3 · More generally</a></td></tr>
+<tr><td>15</td><td>Section 4: Gold Coins</td><td><a href="#s4">§4 heading</a></td></tr>
+<tr><td>16</td><td>Coins in a cube: shadows 6, 8, 12; bound 24; questions</td><td><a href="#s4-cube">§4 · # of gold coins in a cube</a></td></tr>
+<tr><td>17</td><td>Hyperspace case: claim and proof</td><td><a href="#s4-hyper">§4 · hyperspace case</a></td></tr>
+<tr><td>18</td><td>Section 5: Independent Sets. Skipped</td><td><a href="#s5">§5 heading</a> (marked as skipped in class)</td></tr>
+<tr><td>19</td><td>Theorem 4 and the first part of its proof (\(\chi_v\), \(p(v)\))</td><td><a href="#s5">§5</a></td></tr>
+<tr><td>20</td><td>\(f(t)\), maximum by calculus, final bound</td><td><a href="#s5">§5 (cont.)</a></td></tr>
+<tr><td>21</td><td>Section 6: Intersecting Graphs, Skipped</td><td><a href="#s6">§6 heading</a> (marked as skipped in class)</td></tr>
+<tr><td>22</td><td>Corollary 5 and proof</td><td><a href="#s6-cor">§6 · Corollary 5</a></td></tr>
+<tr><td>23</td><td>Theorem 6, the remark on \(2^{\binom n2-1}\), and the proof</td><td><a href="#s6-thm">§6 · Theorem 6</a></td></tr>
+<tr><td>24</td><td>Part II: Algorithms</td><td><a href="#part2">Part II heading</a></td></tr>
+<tr><td>25</td><td>Section 7: Constructive Lovász Local Lemma</td><td><a href="#s7">§7 heading</a></td></tr>
+<tr><td>26</td><td>Definition 7, Theorem 8, Theorem 9, “bounded dependency” remark, violate\((\mathcal C,\alpha)\)</td><td><a href="#s7-def">§7 · Lovász Local Lemma</a></td></tr>
+<tr><td>27</td><td>Algorithm 10 (Solver), Algorithm 11 (Fix), “at most \(n\) outer calls (?)”</td><td><a href="#s7-solver">§7 · The solver</a></td></tr>
+<tr><td>28</td><td>Lemma 12</td><td><a href="#s7-time">§7 · Solver running time</a></td></tr>
+<tr><td>29</td><td>Definition 13 (execution function), \(v\le kn\), Claim 14 and proof</td><td><a href="#s7-exec">§7 · Execution function</a></td></tr>
+<tr><td>30</td><td>Claim 15 (\(f\) injective) and proof</td><td><a href="#s7-inj">§7 · f is injective</a></td></tr>
+<tr><td>31</td><td>Entropy bound on \(\varepsilon\); \(n\ge4\), \(c=3\), \(\ell=\Theta(n\log n)\); “\(n&lt;4\)?”</td><td><a href="#s7-bound">§7 · Bounding Solver running time</a></td></tr>
+</table>
+</section>
+
+</div><!-- .col -->
+</main>
+</div><!-- .layout -->
+
+<script>
+/* ---------- KaTeX ---------- */
+document.addEventListener("DOMContentLoaded", function(){
+  const macros = {"\\Hom":"\\operatorname{Hom}"};
+  function doRender(){
+    if (window.renderMathInElement){
+      renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+        macros:macros, throwOnError:false, ignoredTags:["script","noscript","style","textarea","pre","code","svg"]});
+    } else setTimeout(doRender,50);
+  }
+  doRender();
+  initReveal(); initTOC(); initTheme();
+  initHom(); initBreg(); initUnif(); initSh3(); initWin(); initBox(); initCoins(); initF(); initMoser();
+});
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const log2 = x => Math.log(x)/Math.LN2;
+function fmt(x,d=3){ return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toString(); }
+function hbin(p){ return (p<=0||p>=1)?0:-(p*log2(p)+(1-p)*log2(1-p)); }
+function entropy(probs){ let h=0; for(const p of probs) if(p>0) h-=p*log2(p); return h; }
+
+/* ---------- step reveal ---------- */
+function initReveal(){
+  document.querySelectorAll(".reveal").forEach(box=>{
+    const steps=[...box.children];
+    let shown=1;
+    const ctl=document.createElement("div"); ctl.className="revctl";
+    const bNext=document.createElement("button"); bNext.className="pri"; bNext.textContent="Next step ▸";
+    const bAll=document.createElement("button"); bAll.textContent="Show all";
+    const bReset=document.createElement("button"); bReset.textContent="Reset";
+    const cnt=document.createElement("span"); cnt.style.cssText="font:13px Inter,sans-serif;color:var(--muted);align-self:center";
+    ctl.append(bNext,bAll,bReset,cnt); box.after(ctl);
+    function upd(){ steps.forEach((s,i)=>s.classList.toggle("hidden-step",i>=shown)); cnt.textContent=`step ${Math.min(shown,steps.length)} of ${steps.length}`; bNext.disabled=shown>=steps.length; }
+    bNext.onclick=()=>{shown=Math.min(steps.length,shown+1);upd();};
+    bAll.onclick=()=>{shown=steps.length;upd();};
+    bReset.onclick=()=>{shown=1;upd();};
+    upd();
+  });
+  window.addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
+}
+
+/* ---------- TOC highlight ---------- */
+function initTOC(){
+  const links=[...document.querySelectorAll("nav.side a")];
+  const map=new Map(); links.forEach(a=>{const id=a.getAttribute("href").slice(1); const el=$(id); if(el) map.set(el,a);});
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove("active")); const a=map.get(e.target); if(a){a.classList.add("active"); a.scrollIntoView({block:"nearest"});} } });
+  },{rootMargin:"0px 0px -75% 0px"});
+  map.forEach((a,el)=>obs.observe(el));
+}
+function initTheme(){
+  const b=$("themebtn"); if(!b) return;
+  b.onclick=()=>{
+    const r=document.documentElement; const cur=r.getAttribute("data-theme");
+    const sysDark=window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const isDark = cur ? cur==="dark" : sysDark;
+    r.setAttribute("data-theme", isDark?"light":"dark");
+  };
+}
+
+/* ---------- §1 homomorphism widget ---------- */
+function initHom(){
+  const V=["a","b","c","d"], N=4;
+  let A=[[0,1,0,0],[0,0,1,0],[1,0,0,0],[0,0,0,0]];
+  const mat=$("homMatrix");
+  function drawMatrix(){
+    let h='<table class="adj"><tr><th></th>'+V.map(v=>`<th>${v}</th>`).join("")+"</tr>";
+    for(let i=0;i<N;i++){ h+=`<tr><th>${V[i]}</th>`;
+      for(let j=0;j<N;j++){ if(i===j) h+='<td class="diag">–</td>'; else h+=`<td><input type="checkbox" data-i="${i}" data-j="${j}" ${A[i][j]?"checked":""} aria-label="edge ${V[i]} to ${V[j]}"></td>`; }
+      h+="</tr>"; }
+    mat.innerHTML=h+"</table>";
+    mat.querySelectorAll("input").forEach(cb=>cb.onchange=()=>{A[+cb.dataset.i][+cb.dataset.j]=cb.checked?1:0; update();});
+  }
+  const pos=[[110,30],[190,110],[110,180],[30,110]];
+  function drawSvg(){
+    let s='<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--try-bd)"/></marker></defs>';
+    for(let i=0;i<N;i++)for(let j=0;j<N;j++) if(A[i][j]){
+      const [x1,y1]=pos[i],[x2,y2]=pos[j]; const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy); const ux=dx/L,uy=dy/L;
+      const off= A[j][i]?6:0; const nx=-uy*off, ny=ux*off;
+      s+=`<line x1="${x1+ux*16+nx}" y1="${y1+uy*16+ny}" x2="${x2-ux*18+nx}" y2="${y2-uy*18+ny}" stroke="var(--try-bd)" stroke-width="1.6" marker-end="url(#ar2)"/>`;
+    }
+    for(let i=0;i<N;i++) s+=`<circle cx="${pos[i][0]}" cy="${pos[i][1]}" r="14" fill="var(--panel)" stroke="currentColor"/><text x="${pos[i][0]}" y="${pos[i][1]+5}" text-anchor="middle" font-size="14" font-family="Inter,sans-serif" fill="currentColor">${V[i]}</text>`;
+    $("homSvg").innerHTML=s;
+  }
+  function update(){
+    let hH=[],hG=0;
+    for(let x=0;x<N;x++)for(let y=0;y<N;y++)for(let z=0;z<N;z++){
+      if(A[x][y]&&A[y][z]&&A[z][x]) hH.push(`(${V[x]},${V[y]},${V[z]})`);
+      if(A[x][y]&&A[x][z]) hG++;
+    }
+    const deg=A.map(r=>r.reduce((a,b)=>a+b,0));
+    $("homOut").innerHTML=`|Hom(H,T)| = <span class="num">${hH.length}</span> &nbsp; (closed 3-walks${hH.length?": "+hH.join(" "):""})<br>`+
+      `|Hom(G,T)| = <span class="num">${hG}</span> &nbsp; = Σ d⁺(x)² = ${deg.map(d=>d+"²").join(" + ")}<br>`+
+      (hH.length<=hG?`<span class="good">✓ Claim holds: ${hH.length} ≤ ${hG}</span>`:`<span class="bad">✗ violated?!</span>`);
+    drawSvg();
+  }
+  document.querySelectorAll("#homW [data-preset]").forEach(b=>b.onclick=()=>{
+    const p=b.dataset.preset;
+    A=[...Array(N)].map(()=>Array(N).fill(0));
+    if(p==="cycle"){A[0][1]=A[1][2]=A[2][0]=1;}
+    if(p==="complete"){for(let i=0;i<N;i++)for(let j=0;j<N;j++) if(i!==j)A[i][j]=1;}
+    if(p==="tour"){for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)A[i][j]=1;}
+    if(p==="random"){for(let i=0;i<N;i++)for(let j=0;j<N;j++) if(i!==j)A[i][j]=Math.random()<0.45?1:0;}
+    drawMatrix(); update();
+  });
+  drawMatrix(); update();
+}
+
+/* ---------- §2 Bregman bounds ---------- */
+function lgFact(d){ let s=0; for(let k=2;k<=d;k++) s+=log2(k); return s; }
+function initBreg(){
+  const nS=$("bregN"), dS=$("bregD");
+  function upd(){
+    const n=+nS.value; if(+dS.value>n) dS.value=n; dS.max=Math.min(12,n);
+    const d=+dS.value; $("bregNv").textContent=n; $("bregDv").textContent=d;
+    const easy=n*log2(d), breg=(n/d)*lgFact(d);
+    let html=`<table><tr><th>bound</th><th>log₂ of bound</th><th>bound</th></tr>
+      <tr><td>Easier claim ∏ d(i) = dⁿ</td><td class="num">${fmt(easy,2)}</td><td class="num">${easy<50?fmt(Math.pow(2,easy),1):"2^"+fmt(easy,1)}</td></tr>
+      <tr><td>Bregman ∏ (d!)<sup>1/d</sup></td><td class="num">${fmt(breg,2)}</td><td class="num">${breg<50?fmt(Math.pow(2,breg),1):"2^"+fmt(breg,1)}</td></tr></table>`;
+    html+=`<p style="margin:8px 0 0">Per vertex: d = ${d} vs (d!)<sup>1/d</sup> = <span class="num">${fmt(Math.pow(2,lgFact(d)/d),3)}</span> (≈ d/e = ${fmt(d/Math.E,3)} for large d). Bregman saves a factor <span class="num">${fmt(Math.pow(2,easy-breg),2)}</span> overall.</p>`;
+    html+= (n%d===0)?`<p class="good" style="margin:6px 0 0">Since d divides n, a disjoint union of ${n/d} copies of K<sub>${d},${d}</sub> has exactly (d!)<sup>n/d</sup> perfect matchings, so Bregman is <b>tight</b> here.</p>`
+                    :`<p style="margin:6px 0 0;color:var(--muted)">(When d divides n, disjoint copies of K<sub>d,d</sub> show Bregman is tight.)</p>`;
+    $("bregOut").innerHTML=html;
+  }
+  nS.oninput=upd; dS.oninput=upd; upd();
+}
+
+/* ---------- §2 uniformity demo ---------- */
+function initUnif(){
+  const dS=$("unifD"); let counts=[], d=5, last=null;
+  function reset(){ d=+dS.value; $("unifDv").textContent=d; counts=Array(d+1).fill(0); last=null; draw(); }
+  function shuffle(){ const a=["★"]; for(let i=1;i<d;i++) a.push(String.fromCharCode(96+i)); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+  function once(){ const a=shuffle(); const pos=a.indexOf("★"); const avail=d-pos; counts[avail]++; last={a,avail}; }
+  function draw(){
+    const tot=counts.reduce((x,y)=>x+y,0);
+    $("unifOrder").innerHTML= last? `order: ${last.a.map(x=>x==="★"?'<b style="color:var(--try-bd)">★</b>':x).join(" ")} &nbsp;→ <span style="font-size:15px">available = <b>${last.avail}</b></span>`:'<span style="font-size:14px;color:var(--muted)">press “Shuffle once”</span>';
+    let h=`<div style="margin-top:8px;font-size:13px;color:var(--muted)">${tot} shuffles · expected frequency of each value = 1/${d} = ${fmt(1/d,3)}</div>`;
+    const mx=Math.max(1,...counts);
+    for(let k=1;k<=d;k++){ const f=tot?counts[k]/tot:0; h+=`<div class="barwrap"><span class="lbl">available = ${k}</span><span class="bar" style="width:${Math.round(260*counts[k]/mx)}px;background:var(--try-bd)"></span><span class="num">${fmt(f,3)}</span></div>`; }
+    $("unifHist").innerHTML=h;
+  }
+  dS.oninput=reset; $("unifOne").onclick=()=>{once();draw();}; $("unifMany").onclick=()=>{for(let i=0;i<1000;i++)once();draw();}; $("unifReset").onclick=reset;
+  reset();
+}
+
+/* ---------- §3 three-variable Shearer ---------- */
+function initSh3(){
+  function compute(P){ // P[8], index = x1*4+x2*2+x3
+    const H=entropy(P);
+    const marg=(f)=>{const m={}; P.forEach((p,i)=>{const k=f((i>>2)&1,(i>>1)&1,i&1); m[k]=(m[k]||0)+p;}); return entropy(Object.values(m));};
+    const h12=marg((a,b,c)=>a+""+b), h23=marg((a,b,c)=>b+""+c), h13=marg((a,b,c)=>a+""+c);
+    const h1=marg(a=>a), h2=marg((a,b)=>b), h3=marg((a,b,c)=>c);
+    const half=(h12+h23+h13)/2, sing=h1+h2+h3;
+    const mx=Math.max(sing,0.01);
+    const bar=(lbl,v,col)=>`<div class="barwrap"><span class="lbl">${lbl}</span><span class="bar" style="width:${Math.round(300*v/mx)}px;background:${col}"></span><span class="num">${fmt(v,3)}</span></div>`;
+    let tbl='<div style="font-size:13px;color:var(--muted);margin-bottom:6px">P(x₁x₂x₃): '+P.map((p,i)=>`${(i>>2)&1}${(i>>1)&1}${i&1}:${fmt(p,3)}`).join(" · ")+'</div>';
+    $("sh3Out").innerHTML=tbl+bar("H(X₁,X₂,X₃)",H,"var(--bar1)")+bar("½ Σ H(pairs)",half,"var(--bar2)")+bar("Σ H(singles)",sing,"var(--bar3)")+
+      `<div style="margin-top:6px">${H<=half+1e-9?'<span class="good">✓ H(X) ≤ ½ Σ pairs</span>':'<span class="bad">✗</span>'} &nbsp; ${half<=sing+1e-9?'<span class="good">✓ ½ Σ pairs ≤ Σ singles</span>':'<span class="bad">✗</span>'}</div>`;
+  }
+  const presets={
+    copy:[.5,0,0,0,0,0,0,.5],
+    xor:(()=>{const P=Array(8).fill(0); for(let a=0;a<2;a++)for(let b=0;b<2;b++) P[a*4+b*2+(a^b)]=.25; return P;})(),
+    ind:Array(8).fill(.125),
+    biased:(()=>{const q=[.8,.3,.6]; const P=[]; for(let i=0;i<8;i++){const b=[(i>>2)&1,(i>>1)&1,i&1]; P.push(b.reduce((acc,x,j)=>acc*(x?q[j]:1-q[j]),1));} return P;})(),
+  };
+  document.querySelectorAll("#sh3W [data-p]").forEach(b=>b.onclick=()=>{
+    let P; if(b.dataset.p==="rand"){P=Array.from({length:8},()=>Math.pow(Math.random(),2.5)); const s=P.reduce((a,c)=>a+c,0); P=P.map(x=>x/s);} else P=presets[b.dataset.p];
+    compute(P);
+  });
+  compute(presets.xor);
+}
+
+/* ---------- §3 window widget ---------- */
+function initWin(){
+  const nS=$("winN"),kS=$("winK"),dS=$("winD");
+  function upd(){
+    const n=+nS.value,k=+kS.value,d=+dS.value; $("winNv").textContent=n; $("winKv").textContent=k; $("winDv").textContent=d;
+    const lb=k-d*k/n; const vals=Math.pow(2,lb); const tv=Math.sqrt(Math.LN2/2*Math.max(0,d*k/n));
+    let h=`|Q| ≥ 2<sup>n−d</sup> = 2<sup>${n-d}</sup> &nbsp;⇒&nbsp; E<sub>S</sub>[H(X<sub>S</sub>)] ≥ k − dk/n = <span class="num">${fmt(lb,4)}</span> bits (out of k = ${k}).<br>`;
+    if(lb>0){ h+=`Some window S has X<sub>S</sub> taking at least 2<sup>${fmt(lb,3)}</sup> ≈ <span class="num">${fmt(vals,2)}</span> of the 2<sup>${k}</sup> = ${Math.pow(2,k)} possible values`;
+      if(Math.pow(2,k)-vals<1) h+=` ⇒ <b class="good">all ${Math.pow(2,k)} patterns appear</b>`; h+=".<br>";
+      h+= d*k/n<1 ? `Pinsker: that window is within statistical distance ≈ <span class="num">${fmt(tv,3)}</span> of uniform.` : `<span style="color:var(--muted)">dk/n ≥ 1, so the window guarantee is weak (we need dk ≪ n).</span>`;
+    } else h+=`<span class="bad">The bound is vacuous (dk ≥ n).</span>`;
+    $("winOut").innerHTML=h;
+  }
+  [nS,kS,dS].forEach(s=>s.oninput=upd); upd();
+}
+
+/* ---------- §4 box picture ---------- */
+function iso(x,y,z,ox,oy,s){ return [ox+(x-y)*s*0.9, oy+(x+y)*s*0.48 - z*s*0.95]; }
+function initBox(){
+  const a=2,b=3,c=4,s=30,ox=120,oy=150; let h="";
+  const P=(x,y,z)=>iso(x,y,z,ox,oy,s);
+  // wireframe of the box
+  const E=[[0,0,0,a-1,0,0],[0,0,0,0,b-1,0],[a-1,0,0,a-1,b-1,0],[0,b-1,0,a-1,b-1,0],
+           [0,0,c-1,a-1,0,c-1],[0,0,c-1,0,b-1,c-1],[a-1,0,c-1,a-1,b-1,c-1],[0,b-1,c-1,a-1,b-1,c-1],
+           [0,0,0,0,0,c-1],[a-1,0,0,a-1,0,c-1],[0,b-1,0,0,b-1,c-1],[a-1,b-1,0,a-1,b-1,c-1]];
+  E.forEach(e=>{const [x1,y1]=P(e[0],e[1],e[2]),[x2,y2]=P(e[3],e[4],e[5]); h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--line)" stroke-width="1.5"/>`;});
+  const pts=[]; for(let x=0;x<a;x++)for(let y=0;y<b;y++)for(let z=0;z<c;z++) pts.push([x,y,z]);
+  pts.sort((p,q)=>(p[0]+p[1])-(q[0]+q[1]) || p[2]-q[2]);
+  pts.forEach(p=>{const [px,py]=P(p[0],p[1],p[2]); h+=`<ellipse cx="${px}" cy="${py}" rx="8" ry="6" fill="#e2b33c" stroke="#9a7413" stroke-width="1.2"/>`;});
+  const ax=(x,y,z,t)=>{const [px,py]=P(x,y,z); return `<text x="${px}" y="${py}" font-size="12" fill="var(--muted)">${t}</text>`;};
+  h+=`<g font-family="Inter,sans-serif">${ax(a-0.2,-0.9,0,"x")}${ax(-0.9,b-0.4,0,"y")}${ax(-0.2,-0.6,c-0.4,"z")}</g>`;
+  // three projections as small grids
+  const grid=(gx,gy,r,cN,lbl,sub)=>{let g=`<text x="${gx}" y="${gy-10}" font-size="12" font-family="Inter,sans-serif" fill="currentColor" font-weight="600">${lbl}</text>`;
+    for(let i=0;i<r;i++)for(let j=0;j<cN;j++) g+=`<circle cx="${gx+6+j*14}" cy="${gy+4+i*14}" r="4.5" fill="var(--bar2)"/>`;
+    g+=`<text x="${gx+cN*14+10}" y="${gy+4+(r-1)*7+4}" font-size="12" font-family="Inter,sans-serif" fill="var(--muted)">${sub}</text>`; return g;};
+  h+=grid(270,40,a,b,"xy-shadow","a·b = 6");
+  h+=grid(270,105,a,c,"xz-shadow","a·c = 8");
+  h+=grid(270,170,b,c,"yz-shadow","b·c = 12");
+  h+=`<text x="270" y="250" font-size="13" font-family="Inter,sans-serif" font-weight="700" fill="currentColor">|Q| = abc = 24 = √(6·8·12)</text>`;
+  const svg=$("boxSvg"); svg.setAttribute("viewBox","0 0 470 262"); svg.setAttribute("width","470"); svg.setAttribute("height","262"); svg.innerHTML=h;
+}
+
+/* ---------- §4 coins widget ---------- */
+function initCoins(){
+  let Q=[];
+  const S=["coinA","coinB","coinC"].map($);
+  function reset(){ const [a,b,c]=S.map(s=>+s.value); $("coinAv").textContent=a;$("coinBv").textContent=b;$("coinCv").textContent=c;
+    Q=[]; for(let x=0;x<a;x++)for(let y=0;y<b;y++)for(let z=0;z<c;z++) Q.push([x,y,z]); upd(); }
+  function del(k){ for(let i=0;i<k&&Q.length;i++) Q.splice(Math.floor(Math.random()*Q.length),1); upd(); }
+  function upd(){
+    const pr=(f)=>new Set(Q.map(f)).size;
+    const xy=pr(p=>p[0]+","+p[1]), xz=pr(p=>p[0]+","+p[2]), yz=pr(p=>p[1]+","+p[2]);
+    const bnd=Math.sqrt(xy*xz*yz);
+    $("coinOut").innerHTML=`|Q| = <span class="num">${Q.length}</span> &nbsp;·&nbsp; |Q<sub>x,y</sub>| = ${xy}, |Q<sub>x,z</sub>| = ${xz}, |Q<sub>y,z</sub>| = ${yz}<br>`+
+      `bound √(${xy}·${xz}·${yz}) = <span class="num">${fmt(bnd,3)}</span> &nbsp; ${Q.length<=bnd+1e-9?'<span class="good">✓ |Q| ≤ bound</span>':'<span class="bad">✗</span>'} ${Math.abs(Q.length-bnd)<1e-9?'<b>(tight)</b>':''}`;
+  }
+  S.forEach(s=>s.oninput=reset); $("coinDel").onclick=()=>del(1); $("coinDel5").onclick=()=>del(5); $("coinReset").onclick=reset; reset();
+}
+
+/* ---------- §5 f(t) plot ---------- */
+function initF(){
+  const nS=$("fN");
+  function upd(){
+    const n=+nS.value; $("fNv").textContent=n;
+    const L=log2(Math.pow(2,n)-1);
+    const f=t=>t+(hbin(t)+(1-t)*L)/n;
+    const W=560,Hh=260,ml=48,mr=16,mt=14,mb=34;
+    const ts=[...Array(201)].map((_,i)=>i/200), ys=ts.map(f);
+    const tstar=Math.pow(2,n)/(Math.pow(2,n+1)-1), fmax=log2(Math.pow(2,n+1)-1)/n, cap=1+1/n;
+    const ymin=Math.min(...ys,0)*0.98, ymax=Math.max(cap,...ys)*1.03;
+    const X=t=>ml+t*(W-ml-mr), Y=y=>mt+(ymax-y)/(ymax-ymin)*(Hh-mt-mb);
+    let s=`<rect x="${ml}" y="${mt}" width="${W-ml-mr}" height="${Hh-mt-mb}" fill="none" stroke="var(--line)"/>`;
+    for(let i=0;i<=4;i++){const yv=ymin+(ymax-ymin)*i/4; s+=`<text x="${ml-6}" y="${Y(yv)+4}" text-anchor="end" font-size="11" fill="var(--muted)" font-family="Inter">${fmt(yv,2)}</text><line x1="${ml}" x2="${W-mr}" y1="${Y(yv)}" y2="${Y(yv)}" stroke="var(--line)" stroke-dasharray="2 3"/>`;}
+    for(let i=0;i<=4;i++){const tv=i/4; s+=`<text x="${X(tv)}" y="${Hh-mb+16}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="Inter">${tv}</text>`;}
+    s+=`<text x="${(W+ml)/2}" y="${Hh-4}" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Inter">t</text>`;
+    s+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(cap)}" y2="${Y(cap)}" stroke="var(--wrn-bd)" stroke-dasharray="6 4"/><text x="${W-mr-4}" y="${Y(cap)-5}" text-anchor="end" font-size="11" fill="var(--wrn-bd)" font-family="Inter">1 + 1/n = ${fmt(cap,3)}</text>`;
+    s+=`<polyline fill="none" stroke="var(--try-bd)" stroke-width="2.5" points="${ts.map((t,i)=>X(t)+","+Y(ys[i])).join(" ")}"/>`;
+    s+=`<line x1="${X(tstar)}" x2="${X(tstar)}" y1="${Y(fmax)}" y2="${Hh-mb}" stroke="var(--try-bd)" stroke-dasharray="3 3"/><circle cx="${X(tstar)}" cy="${Y(fmax)}" r="5" fill="var(--try-bd)"/>`;
+    $("fSvg").innerHTML=s;
+    $("fOut").innerHTML=`f(t) = t + (1/n)(h(t) + (1−t)·log(2ⁿ−1)). Maximiser t* = 2ⁿ/(2ⁿ⁺¹−1) = <span class="num">${fmt(tstar,4)}</span>; max f = (1/n)·log(2ⁿ⁺¹−1) = <span class="num">${fmt(fmax,4)}</span> ≤ 1 + 1/n = ${fmt(cap,4)}.<br>`+
+      `So log|𝓘| ≤ m · ${fmt(fmax,4)}. For a disjoint union of K<sub>${n},${n}</sub>'s this is exact.`;
+  }
+  nS.oninput=upd; upd();
+}
+
+/* ---------- §7 Moser solver simulator ---------- */
+function initMoser(){
+  let F=null; // {k,v,n,clauses:[{vars:[],signs:[]}], gamma:[[...]]}
+  const kS=$("mosK"),vS=$("mosV"),nS=$("mosN");
+  function labels(){ $("mosKv").textContent=kS.value; $("mosVv").textContent=vS.value; $("mosNv").textContent=nS.value; }
+  [kS,vS,nS].forEach(s=>s.oninput=labels); labels();
+  function gen(){
+    const k=+kS.value, v=Math.max(+vS.value,k), n=+nS.value; const clauses=[];
+    for(let i=0;i<n;i++){ const set=new Set(); while(set.size<k) set.add(Math.floor(Math.random()*v)); const vars=[...set]; clauses.push({vars,signs:vars.map(()=>Math.random()<.5)}); }
+    const byVar=Array.from({length:v},()=>[]); clauses.forEach((c,i)=>c.vars.forEach(x=>byVar[x].push(i)));
+    const gamma=clauses.map((c,i)=>{ const s=new Set([i]); c.vars.forEach(x=>byVar[x].forEach(j=>s.add(j))); return [...s].sort((a,b)=>a-b); });
+    F={k,v,n,clauses,gamma};
+  }
+  function run(){
+    const {k,v,n,clauses,gamma}=F;
+    const alpha=Array.from({length:v},()=>Math.random()<.5);
+    const viol=i=>clauses[i].vars.every((x,j)=>alpha[x]!==clauses[i].signs[j]); // literal true iff alpha[x]===sign
+    let calls=0, outer=0, zbits=0, lines=[], aborted=false, maxDepth=0;
+    const CAP=20000, lgN=Math.max(1,Math.ceil(log2(n)));
+    function fix(C,depth,relIdx,width){
+      if(calls>=CAP){aborted=true;return;}
+      calls++; maxDepth=Math.max(maxDepth,depth);
+      zbits+=1+width+1;
+      if(lines.length<400) lines.push("  ".repeat(depth)+`Fix(C${C})   [1·${relIdx.toString(2).padStart(width,"0")} … 0]`);
+      clauses[C].vars.forEach(x=>alpha[x]=Math.random()<.5);
+      const G=gamma[C]; const w=Math.max(1,Math.ceil(log2(G.length)));
+      while(!aborted){ let found=-1,idx=-1; for(let t=0;t<G.length;t++) if(viol(G[t])){found=G[t];idx=t;break;} if(found<0)break; fix(found,depth+1,idx,w); }
+    }
+    while(!aborted){ let C=-1; for(let i=0;i<n;i++) if(viol(i)){C=i;break;} if(C<0)break; outer++; fix(C,0,C,lgN); }
+    const sat=!aborted && clauses.every((c,i)=>!viol(i));
+    const maxG=Math.max(...gamma.map(g=>g.length));
+    const rand=v+k*calls;
+    const depBits=Math.ceil(log2(maxG));
+    const cEff=k-depBits;
+    let h=`Formula: n = ${n} clauses, ${v} variables, k = ${k}. Max |Γ⁺(C)| = <span class="num">${maxG}</span> = 2^${fmt(log2(maxG),2)}, so the dependency condition |Γ| ≤ 2<sup>k−c</sup> holds with c ≈ <span class="num">${fmt(k-log2(maxG),2)}</span> `+
+      (k-log2(maxG)>=3?'<span class="good">(c ≥ 3: the theorem applies)</span>':'<span class="bad">(c &lt; 3: outside the theorem&rsquo;s guarantee. The algorithm often still works, but the proof says nothing here.)</span>')+`<br>`;
+    h+= aborted? `<span class="bad">Stopped after ${CAP} Fix calls (cap).</span><br>` : `Result: ${sat?'<span class="good">✓ satisfying assignment found</span>':'<span class="bad">✗</span>'} after <span class="num">${calls}</span> Fix calls (${outer} outer, max recursion depth ${maxDepth}).<br>`;
+    h+=`Random bits consumed: v + k·t′ = ${v} + ${k}·${calls} = <span class="num">${rand}</span>. Transcript z + final α: ${zbits} + ${v} = <span class="num">${zbits+v}</span> bits.`;
+    if(calls>0) h+=` Average cost per call ≈ <span class="num">${fmt(zbits/calls,2)}</span> bits vs. k = ${k} bits consumed.`;
+    $("mosOut").innerHTML=h;
+    $("mosTrace").textContent = lines.length? lines.join("\n")+(calls>lines.length?`\n… (${calls-lines.length} more calls)`:"") : "(the random initial assignment already satisfies Φ: zero Fix calls)";
+  }
+  $("mosRun").onclick=()=>{gen();run();};
+  $("mosRerun").onclick=()=>{ if(!F) gen(); run(); };
+  const preset=(k,v,n)=>{kS.value=k;vS.value=v;nS.value=n;labels();gen();run();};
+  $("mosThm").onclick=()=>preset(8,200,40);
+  $("mosHard").onclick=()=>preset(4,40,60);
+  gen(); run();
+}
+</script>
+</body>
+</html>
