@@ -1,0 +1,1352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 6 Explained</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --fg:#1d1d22; --muted:#5d6068; --line:#e3e1da;
+  --accent:#3b3fb6;
+  --orig-bg:#eef0fb; --orig-bd:#3b3fb6; --orig-h:#d9dcf6;
+  --mot-bg:#e9f3fb; --mot-bd:#1f78b4;
+  --int-bg:#fff6dd; --int-bd:#c98a00;
+  --stp-bg:#e7f6f2; --stp-bd:#138a72;
+  --try-bg:#f3eefc; --try-bd:#7b4fc9;
+  --chk-bg:#edf7ea; --chk-bd:#3a8a2f;
+  --wrn-bg:#fdeeea; --wrn-bd:#c2410c;
+  --code-bg:#f2f1ec;
+  --bar1:#3b3fb6; --bar2:#c98a00; --bar3:#138a72;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16171b; --panel:#1e2026; --fg:#e7e7ea; --muted:#a3a6ad; --line:#33363e;
+    --accent:#9ea2ff;
+    --orig-bg:#1f2238; --orig-bd:#8a8ef5; --orig-h:#2a2e4d;
+    --mot-bg:#17283a; --mot-bd:#5aa9e6;
+    --int-bg:#2e2715; --int-bd:#e0b040;
+    --stp-bg:#142c27; --stp-bd:#3cc3a3;
+    --try-bg:#261f36; --try-bd:#b08cf0;
+    --chk-bg:#1a2b18; --chk-bd:#7ccf6c;
+    --wrn-bg:#33201a; --wrn-bd:#f08a5d;
+    --code-bg:#2a2c33;
+    --bar1:#8a8ef5; --bar2:#e0b040; --bar3:#3cc3a3;
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#16171b; --panel:#1e2026; --fg:#e7e7ea; --muted:#a3a6ad; --line:#33363e;
+    --accent:#9ea2ff;
+    --orig-bg:#1f2238; --orig-bd:#8a8ef5; --orig-h:#2a2e4d;
+    --mot-bg:#17283a; --mot-bd:#5aa9e6;
+    --int-bg:#2e2715; --int-bd:#e0b040;
+    --stp-bg:#142c27; --stp-bd:#3cc3a3;
+    --try-bg:#261f36; --try-bd:#b08cf0;
+    --chk-bg:#1a2b18; --chk-bd:#7ccf6c;
+    --wrn-bg:#33201a; --wrn-bd:#f08a5d;
+    --code-bg:#2a2c33;
+    --bar1:#8a8ef5; --bar2:#e0b040; --bar3:#3cc3a3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:16px}
+body{margin:0; background:var(--bg); color:var(--fg);
+  font-family:"Source Serif 4", Georgia, "Times New Roman", serif; font-size:18px; line-height:1.62;}
+h1,h2,h3,h4,.ui,button,summary,.tag,.side,table,label,select,input{font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif}
+.layout{display:grid; grid-template-columns:280px minmax(0,1fr); gap:0; max-width:1240px; margin:0 auto}
+nav.side{position:sticky; top:0; align-self:start; height:100vh; overflow-y:auto; padding:22px 16px 40px 22px;
+  border-right:1px solid var(--line); font-size:14px; line-height:1.45}
+nav.side .brand{font-weight:700; font-size:15px; margin-bottom:4px}
+nav.side .sub{color:var(--muted); font-size:12.5px; margin-bottom:14px}
+nav.side a{color:var(--fg); text-decoration:none; display:block; padding:3px 8px; border-radius:6px}
+nav.side a:hover{background:var(--orig-bg)}
+nav.side a.active{background:var(--orig-h); color:var(--accent); font-weight:600}
+nav.side .part{margin:14px 0 4px; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:700}
+nav.side .l2{padding-left:22px; font-size:13px; color:var(--muted)}
+nav.side .l2.active{color:var(--accent)}
+.themebtn{margin-top:16px; font-size:12px; padding:5px 10px}
+main{padding:28px 32px 120px; min-width:0}
+.col{max-width:800px; margin:0 auto}
+header.top h1{font-size:34px; line-height:1.2; margin:0 0 6px; color:var(--accent)}
+header.top .meta{color:var(--muted); font-size:15px; font-family:Inter,sans-serif}
+h2.part{font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:70px 0 0; border-top:3px solid var(--accent); padding-top:10px}
+h2.sec{font-size:28px; margin:12px 0 10px; line-height:1.25}
+h3{font-size:21px; margin:38px 0 8px}
+h4{font-size:17px; margin:22px 0 6px}
+p{margin:10px 0}
+a{color:var(--accent)}
+.box{border-left:5px solid; border-radius:8px; padding:12px 18px 12px; margin:18px 0; background:var(--panel)}
+.box > .tag{display:inline-block; font-size:12.5px; font-weight:700; letter-spacing:.02em; margin-bottom:4px}
+.box.orig{background:var(--orig-bg); border-color:var(--orig-bd); box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.box.orig > .tag{color:var(--orig-bd)}
+.box.orig .slide{float:right; font-family:Inter,sans-serif; font-size:12px; color:var(--muted); background:var(--orig-h); padding:2px 8px; border-radius:20px}
+.box.mot{background:var(--mot-bg); border-color:var(--mot-bd)} .box.mot>.tag{color:var(--mot-bd)}
+.box.int{background:var(--int-bg); border-color:var(--int-bd)} .box.int>.tag{color:var(--int-bd)}
+.box.stp{background:var(--stp-bg); border-color:var(--stp-bd)} .box.stp>.tag{color:var(--stp-bd)}
+.box.try{background:var(--try-bg); border-color:var(--try-bd)} .box.try>.tag{color:var(--try-bd)}
+.box.chk{background:var(--chk-bg); border-color:var(--chk-bd)} .box.chk>.tag{color:var(--chk-bd)}
+.box.wrn{background:var(--wrn-bg); border-color:var(--wrn-bd)} .box.wrn>.tag{color:var(--wrn-bd)}
+.thm{background:var(--panel); border:1px solid var(--line); border-radius:8px; margin:10px 0; overflow:hidden}
+.thm .th{background:var(--orig-h); padding:5px 14px; font-family:Inter,sans-serif; font-weight:700; font-size:15px; color:var(--orig-bd)}
+.thm .tb{padding:8px 14px; font-style:italic}
+.thm.alg .th{background:#d7eedb; color:#2c7a3a}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .thm.alg .th{background:#1f3a24; color:#8fd89b} }
+:root[data-theme="dark"] .thm.alg .th{background:#1f3a24; color:#8fd89b}
+.thm.alg .tb{font-style:normal}
+ul.sl{padding-left:22px; margin:6px 0} ul.sl li{margin:4px 0}
+ul.sl li::marker{content:"▶  "; color:var(--orig-bd); font-size:.8em}
+.mathblock{overflow-x:auto; overflow-y:hidden; padding:2px 0}
+.katex{font-size:1.08em}
+.katex-display{margin:.6em 0}
+ul.sl li.mo::marker{content:""}
+.deriv{margin:10px 0; display:flex; flex-direction:column; gap:6px}
+.dl{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:14px; align-items:center;
+  background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 12px}
+.dl .dm{overflow-x:auto; overflow-y:hidden}
+.dl .dw{font-size:14.5px; color:var(--muted); font-family:Inter,sans-serif; line-height:1.4}
+.dl .dw b{color:var(--fg)}
+.dl.key{border:2px solid var(--int-bd)}
+.keyidea{font-family:Inter,sans-serif; font-size:14.5px; background:var(--int-bg); border:1px dashed var(--int-bd); border-radius:8px; padding:8px 12px; margin:10px 0}
+.revctl{display:flex; gap:8px; flex-wrap:wrap; margin-top:6px}
+button{font-size:13.5px; border:1px solid var(--line); background:var(--panel); color:var(--fg); padding:6px 12px; border-radius:7px; cursor:pointer}
+button:hover{border-color:var(--accent); color:var(--accent)}
+button.pri{background:var(--accent); color:#fff; border-color:var(--accent)}
+button.pri:hover{opacity:.9; color:#fff}
+.hidden-step{display:none !important}
+details{margin:8px 0; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 12px}
+details summary{cursor:pointer; font-weight:600; font-size:15px}
+details[open] summary{margin-bottom:6px}
+.q{margin:10px 0 4px; font-weight:600}
+.legend{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:14px 0}
+.legend .box{margin:0; padding:8px 12px; font-size:14.5px; font-family:Inter,sans-serif; line-height:1.4}
+figure{margin:14px 0; text-align:center}
+figure svg{max-width:100%; height:auto}
+figcaption{font-size:13.5px; color:var(--muted); font-family:Inter,sans-serif; margin-top:4px}
+.widget{font-family:Inter,sans-serif; font-size:14.5px}
+.widget .row{display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin:8px 0}
+.widget input[type=range]{width:180px; accent-color:var(--try-bd)}
+.widget .out{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin-top:8px}
+.widget table{border-collapse:collapse; width:100%; font-size:14px}
+.widget td,.widget th{border-bottom:1px solid var(--line); padding:4px 6px; text-align:left}
+.num{font-variant-numeric:tabular-nums; font-weight:600}
+.good{color:var(--chk-bd)} .bad{color:var(--wrn-bd)}
+.barwrap{display:flex; align-items:center; gap:8px; margin:4px 0}
+.barwrap .lbl{width:170px; flex:none}
+.barwrap .bar{height:16px; border-radius:4px; background:var(--bar1); transition:width .25s}
+.adj{border-collapse:collapse} .adj td,.adj th{border:1px solid var(--line); width:30px; height:28px; text-align:center; padding:0}
+.adj td.diag{background:var(--code-bg)}
+.trace{font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12.5px; background:var(--code-bg); border-radius:8px; padding:8px 10px; max-height:280px; overflow:auto; white-space:pre; line-height:1.35}
+code{font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.88em; background:var(--code-bg); padding:1px 5px; border-radius:4px}
+table.cov{border-collapse:collapse; width:100%; font-size:14px}
+table.cov th, table.cov td{border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top}
+table.cov th{background:var(--orig-h)}
+.pill{display:inline-block; font-family:Inter,sans-serif; font-size:11.5px; font-weight:700; padding:1px 8px; border-radius:20px; background:var(--wrn-bg); color:var(--wrn-bd); border:1px solid var(--wrn-bd); vertical-align:middle}
+.toc-mobile{display:none}
+@media (max-width: 1000px){
+  .layout{grid-template-columns:1fr}
+  nav.side{display:none}
+  .toc-mobile{display:block}
+  main{padding:18px 16px 80px}
+  .dl{grid-template-columns:1fr; gap:4px}
+  body{font-size:17px}
+}
+@media print{
+  nav.side,.toc-mobile,.revctl,.themebtn,.noprint{display:none !important}
+  .layout{display:block}
+  main{padding:0}
+  body{background:#fff; color:#000; font-size:11.5pt}
+  .hidden-step{display:grid !important}
+  .box,.thm,.dl,figure{break-inside:avoid}
+  h2.part{break-before:page}
+  details{border:none; padding:0}
+  details > *{display:block}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="toc">
+  <div class="brand">Lecture 6, explained</div>
+  <div class="sub">Statistical Distance &amp; Relative Entropy</div>
+  <a href="#howto">How to use this page</a>
+  <a href="#toolkit">Toolkit refresher</a>
+  <div class="part">Part I · Statistical Distance</div>
+  <a href="#sd">Statistical distance</a>
+  <a class="l2" href="#sd-def">Definition &amp; distinguishers</a>
+  <a class="l2" href="#sd-unif">Distance from uniform</a>
+  <div class="part">Part II · Relative Entropy</div>
+  <a href="#s1">1 · Definition &amp; Basic Facts</a>
+  <a class="l2" href="#s1-def">Definition</a>
+  <a class="l2" href="#s1-num">Numerical example</a>
+  <a class="l2" href="#s1-interp">Supporting the interpretation</a>
+  <a class="l2" href="#s1-change">Changing distribution</a>
+  <a class="l2" href="#s1-props">Additional properties</a>
+  <a class="l2" href="#s1-ex">Example: k bits</a>
+  <a href="#s2">2 · Axiomatic Derivation</a>
+  <a href="#s3">3 · Relation to Mutual Information</a>
+  <a class="l2" href="#s3-c2">Claim 2</a>
+  <a class="l2" href="#s3-c3">Claim 3</a>
+  <a href="#s4">4 · Relation to Data Compression</a>
+  <a href="#s5">5 · Conditional Relative Entropy</a>
+  <a class="l2" href="#s5-def">Definition 5</a>
+  <a class="l2" href="#s5-chain">Chain rule</a>
+  <a href="#s6">6 · Data-Processing Inequality</a>
+  <a href="#s7">7 · Relation to Statistical Distance</a>
+  <a class="l2" href="#s7-pinsker">Pinsker's inequality</a>
+  <a class="l2" href="#s7-bool">Boolean case</a>
+  <a class="l2" href="#s7-gen">General case</a>
+  <a class="l2" href="#s7-ext">Extreme events</a>
+  <a href="#s8">8 · Finding a Biased Coin</a>
+  <a class="l2" href="#s8-thm">Theorem 9</a>
+  <a class="l2" href="#s8-proof">Proof</a>
+  <a href="#s9">9 · Divergence from Product Distributions</a>
+  <a class="l2" href="#s9-t10">Theorem 10</a>
+  <a class="l2" href="#s9-t11">Theorem 11</a>
+  <a class="l2" href="#s9-t12">Theorem 12 &amp; Corollary 13</a>
+  <a class="l2" href="#s9-num">Numerical example</a>
+  <a class="l2" href="#s9-t14">Theorem 14 (extension)</a>
+  <div class="part">Back matter</div>
+  <a href="#notes">Notes on the slides</a>
+  <a href="#resources">Further resources</a>
+  <a href="#coverage">Slide-by-slide coverage</a>
+  <button class="themebtn" id="themebtn">Toggle dark / light</button>
+</nav>
+
+<main>
+<div class="col">
+
+<header class="top">
+  <h1>Lecture 6: Statistical Distance &amp; Relative Entropy</h1>
+  <div class="meta">Application of Information Theory · Iftach Haitner (TAU) · December 08, 2026 · A self-study companion to the handout slides (41 slides)</div>
+</header>
+
+<details class="toc-mobile"><summary>Contents</summary>
+  <p class="ui" style="font-size:14px;line-height:1.8">
+  <a href="#howto">How to use</a> · <a href="#toolkit">Toolkit</a> · <a href="#sd">Statistical distance</a> · <a href="#s1">1 Definition</a> · <a href="#s2">2 Axioms</a> · <a href="#s3">3 Mutual information</a> · <a href="#s4">4 Compression</a> · <a href="#s5">5 Conditional</a> · <a href="#s6">6 Data processing</a> · <a href="#s7">7 Pinsker</a> · <a href="#s8">8 Biased coin</a> · <a href="#s9">9 Product distributions</a> · <a href="#notes">Notes on the slides</a> · <a href="#resources">Resources</a> · <a href="#coverage">Coverage</a>
+  </p>
+</details>
+
+<section id="howto">
+<h3>How to use this page</h3>
+<p>Everything that appears on the slides is shown inside a <b>blue “📘 From the slides”</b> box, tagged with its slide number, using the slides' notation, so you can read along with the PDF. Everything else is added material, and each kind has its own colour:</p>
+<div class="legend">
+  <div class="box orig"><span class="tag">📘 From the slides</span><br>Original content, with its slide number. Statements are not changed.</div>
+  <div class="box mot"><span class="tag">🎯 Motivation</span><br>Why we care, before the formal content.</div>
+  <div class="box int"><span class="tag">💡 Intuition</span><br>Plain language, analogies, small examples with numbers.</div>
+  <div class="box stp"><span class="tag">🔍 Step-by-step</span><br>Each derivation one line at a time, with the reason for each step.</div>
+  <div class="box try"><span class="tag">🧪 Try it</span><br>Interactive widgets. Change the parameters and watch what happens.</div>
+  <div class="box chk"><span class="tag">✅ Check yourself</span><br>Short questions. Answers are hidden until you open them.</div>
+  <div class="box wrn"><span class="tag">⚠️ Note on the slides</span><br>Places where a slide is ambiguous, seems to have a typo, or leaves a question open.</div>
+</div>
+<p>Long proofs are revealed <b>one step at a time</b>. Click “Next step”, or “Show all” to see the whole proof. When you print the page, every step and every answer is shown.</p>
+</section>
+
+<section id="toolkit">
+<div class="box int"><span class="tag">💡 Toolkit refresher (not on the slides): what you need from earlier lectures</span>
+<p>All logarithms are base 2, so information is measured in bits. A distribution over \([m]\) is a vector \(p=(p_1,\dots,p_m)\) with \(p_i\ge0\) and \(\sum_ip_i=1\).</p>
+<ol>
+<li><b>Entropy.</b> \(H(p)=\sum_ip_i\log\frac1{p_i}\), with \(0\le H(p)\le\log m\). The upper bound is reached exactly by the uniform distribution, written \(\sim[m]\) on the slides.</li>
+<li><b>Conditioning and mutual information.</b> \(H(X\mid Y)=\mathsf E_{y\leftarrow Y}H(X\mid Y=y)\), and \(I(X;Y)=H(X)-H(X\mid Y)\ge0\), with equality iff \(X,Y\) are independent.</li>
+<li><b>Chain rule.</b> \(H(X,Y)=H(X)+H(Y\mid X)\). The same “first the marginal, then the conditional” split will reappear for relative entropy in §5.</li>
+<li><b>Conditional distributions.</b> \(X|_{Y=y}\) (also \(X|_E\) for an event \(E\)) is the distribution of \(X\) after we learn that \(Y=y\) (or that \(E\) happened): \(\Pr[X=i\mid Y=y]\).</li>
+<li><b>Jensen's inequality.</b> For concave \(f\) (like \(\log\) or \(\sqrt{\cdot}\)), \(\mathsf E f(Z)\le f(\mathsf EZ)\). It is used in §8 and in Theorem 14.</li>
+<li><b>Prefix-free codes</b> (Lecture 3). A code with lengths \(\ell(i)=\lceil\log\frac1{q_i}\rceil\) exists (Kraft), and its expected length under \(q\) is between \(H(q)\) and \(H(q)+1\).</li>
+</ol>
+<p>The new object of this lecture, \(D(p\|q)\), measures <i>how much we learned</i> when our belief about \(X\) moves from \(q\) to \(p\). Almost every result below is “entropy algebra” with this one new quantity.</p>
+</div>
+</section>
+
+<!-- ===================== PART I ===================== -->
+<h2 class="part" id="part1">Part I · Statistical Distance <span style="float:right;font-weight:400">slide 2</span></h2>
+
+<section id="sd">
+<h2 class="sec">Statistical distance</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 3–4</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>Very often we want to say that two distributions are “almost the same”. For example, an algorithm's output is almost uniform, or a real-world source almost looks like an ideal one. Statistical distance is the most demanding natural notion: if two distributions are \(\delta\)-close in statistical distance, then <b>no test whatsoever</b> can tell them apart with advantage better than \(\delta\). Relative entropy, the main topic of the lecture, is a softer measure that is easier to compute with (it has a chain rule). Pinsker's inequality in §7 connects the two.</p>
+</div>
+
+<h3 id="sd-def">Definition, distinguishers and data processing</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 3</span>
+<p><b>Statistical distance</b></p>
+<ul class="sl">
+<li>Let \(p=(p_1,\ldots,p_m)\) and \(q=(q_1,\ldots,q_m)\) be distributions over \([m]\)</li>
+<li>Their <b>statistical distance</b> (a.k.a. variation distance) is defined by
+\[\SD(p,q):=\frac12\sum_{i\in[m]}|p_i-q_i|\]</li>
+<li>This is simply (half) the \(L_1\) norm between the distribution vectors</li>
+<li>For \(X\sim p\) and \(Y\sim q\), let \(\SD(X,Y)=\SD(p,q)\)</li>
+<li>Claim (HW): \(\SD(p,q)=\max_{\mathcal S\subseteq[m]}\left(\sum_{i\in\mathcal S}p_i-\sum_{i\in\mathcal S}q_i\right)\)</li>
+<li>Hence, \(\SD(p,q)=\max_{\mathsf D}\left(\Pr_{X\sim p}[\mathsf D(X)=1]-\Pr_{X\sim q}[\mathsf D(X)=1]\right)\)</li>
+<li>Interpretation</li>
+<li>Claim (data processing): \(\SD(f(X),f(Y))\le\SD(X,Y)\) for any function \(f\).</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition: a distinguishing game (our reading of “Interpretation”)</span>
+<p>The slide's “Interpretation” was explained in class. Here is the standard one. Someone flips a fair coin and hands you a sample from \(p\) (heads) or from \(q\) (tails). You run a test \(\mathsf D\) that outputs 1 for “I think it came from \(p\)”. The best probability of guessing right is
+\[\tfrac12+\tfrac12\SD(p,q).\]
+So \(\SD=0\) means the two sources are indistinguishable, and \(\SD=1\) means a single sample always tells them apart (their supports are disjoint).</p>
+</div>
+
+<h3 id="sd-unif">Distance from the uniform distribution</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 4</span>
+<p><b>Distance from the uniform distribution</b></p>
+<ul class="sl">
+<li>Let \(X\) be rv over \([m]\)</li>
+<li>\(H(X)\le\log m\)</li>
+<li>\(H(X)=\log m\) \(\longleftrightarrow\) \(X\) is uniform over \([m]\)</li>
+</ul>
+<div class="thm"><div class="th">Theorem 1 (Soon)</div><div class="tb">Let \(X\) rv over \([m]\). Assume \(H(X)\ge\log m-\varepsilon\), then \(\SD(X,\sim[m])\le\sqrt{\varepsilon\cdot\frac{\ln2}2}=O(\sqrt\varepsilon)\)</div></div>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition</span>
+<p>Maximal entropy means exactly uniform. Theorem 1 is the robust version: <i>almost</i> maximal entropy means <i>almost</i> uniform. “Soon” means it is proved later in the lecture. It is the corollary of Pinsker's inequality on slide 27, because \(\log m-H(X)=D(X\|\sim[m])\) (slide 9).</p>
+<p>Example with numbers: if \(H(X)\ge\log m-0.01\), then \(\SD(X,\sim[m])\le\sqrt{0.01\cdot0.3466}\approx0.059\). Note that the bound does not depend on \(m\).</p>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">1. Compute \(\SD\big((\frac12,\frac12,0),(\frac13,\frac13,\frac13)\big)\) and find the best distinguishing set.</p>
+<details><summary>Show answer</summary>\(\frac12(\frac16+\frac16+\frac13)=\frac13\). The best set is \(\mathcal S^*=\{1,2\}\): \(p(\mathcal S^*)-q(\mathcal S^*)=1-\frac23=\frac13\).</details>
+<p class="q">2. Why can't data processing increase \(\SD\) even for a <i>randomized</i> function \(f\)?</p>
+<details><summary>Show answer</summary>Fix the randomness \(r\) of \(f\). For each \(r\) the inequality holds, and \(\Pr[f(X)\in\mathcal S]\) is an average over \(r\). The difference of averages is at most the average of the differences, each at most \(\SD(X,Y)\).</details>
+</div>
+</section>
+
+<!-- ===================== PART II ===================== -->
+<h2 class="part" id="part2">Part II · Relative Entropy <span style="float:right;font-weight:400">slide 5</span></h2>
+
+<section id="s1">
+<h2 class="sec">Section 1 · Definition and Basic Facts</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 6–13. From slide 8 on, most slides carry a small reminder box in the top-right corner: \(D(p\|q)=\sum_ip_i\log\frac{p_i}{q_i}\).</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>Entropy measures how much we <i>don't</i> know about \(X\). But learning is a change of belief: before, we thought \(X\sim q\); now we know more and believe \(X\sim p\). We want a number for “how much we learned” in that change. Relative entropy \(D(p\|q)\) is that number. It turns out to be the workhorse of information-theoretic lower bounds: mutual information, the cost of using the wrong code, the hardness of finding a biased coin, and (in Lecture 7) communication lower bounds all reduce to it.</p>
+</div>
+
+<h3 id="s1-def">Definition</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 7</span>
+<p><b>Definition</b></p>
+<ul class="sl">
+<li>For \(p=(p_1,\ldots,p_m)\) and \(q=(q_1,\ldots,q_m)\), let
+\[D(p\|q)=\sum_{i=1}^mp_i\log\frac{p_i}{q_i}\]
+\(0\log\frac00=0\), \(p\log\frac p0=\infty\)</li>
+<li>The relative entropy of a pair of rv's is the relative entropy of their distributions.</li>
+<li>Names: Entropy of \(p\) relative to \(q\), relative entropy, information divergence, Kullback-Leibler (KL) divergence/distance</li>
+<li>Many different interpretations</li>
+<li>Main interpretation: the information we <b>gained</b> about \(X\), if we originally thought \(X\sim q\) and now we learned \(X\sim p\)</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition: surprise, averaged</span>
+<p>\(\log\frac1{q_i}\) is how surprised we are to see \(i\) if we believe \(q\); \(\log\frac1{p_i}\) is the surprise under the new belief \(p\). So
+\[D(p\|q)=\mathsf E_{i\sim p}\Big[\log\tfrac1{q_i}-\log\tfrac1{p_i}\Big],\]
+the expected <i>drop in surprise</i>, averaged over what actually happens (which is distributed by the new belief \(p\)). Note the asymmetry: the average is over \(p\), not \(q\). That is why \(D(p\|q)\ne D(q\|p)\) in general.</p>
+<p>The conventions say: points that \(p\) never produces contribute nothing (\(0\log\frac00=0\), and also \(0\log\frac0q=0\)); a point that \(p\) can produce but \(q\) said was impossible costs infinitely much.</p>
+</div>
+
+<h3 id="s1-num">Numerical example</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 8</span>
+<p><b>Numerical Example</b></p>
+<p>\(D(p\|q)=\sum_{i=1}^mp_i\log\frac{p_i}{q_i}\)</p>
+<ul class="sl">
+<li>\(p=(\frac14,\frac12,\frac14,0)\), \(q=(\frac12,\frac14,\frac18,\frac18)\)</li>
+<li>\(D(p\|q)=\frac14\log\frac{1/4}{1/2}+\frac12\log\frac{1/2}{1/4}+\frac14\log\frac{1/4}{1/8}+0\log0=\frac14\cdot(-1)+\frac12\cdot1+\frac14\cdot1=\frac12\)</li>
+<li>\(D(q\|p)=\frac12\log\frac{1/2}{1/4}+\frac14\log\frac{1/4}{1/2}+\frac18\log\frac{1/8}{1/4}+\frac18\log\frac{1/8}0=\frac12\cdot1+\frac14\cdot(-1)+\frac18\cdot(-1)+\infty=\infty\)</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 What the example shows</span>
+<p>Two things. First, single terms can be <b>negative</b> (\(\frac14\log\frac12=-\frac14\)): on point 1 the new belief puts <i>less</i> weight than the old one. Only the total is guaranteed to be \(\ge0\) (slide 12). Second, the asymmetry is extreme here: \(D(p\|q)=\frac12\) but \(D(q\|p)=\infty\), because \(q\) gives point 4 positive probability while \(p\) rules it out. In the slide's “\(0\log0\)”, the term is \(0\log\frac0{1/8}=0\).</p>
+</div>
+
+<div class="box try"><span class="tag">🧪 Try it: a divergence calculator</span>
+<div class="widget" id="klW">
+<p style="margin-top:0">Type two distributions over the same points (comma-separated; they are normalized for you). The slide-8 example is preloaded.</p>
+<div class="row"><label>p = <input id="klP" size="28" value="1/4, 1/2, 1/4, 0"></label></div>
+<div class="row"><label>q = <input id="klQ" size="28" value="1/2, 1/4, 1/8, 1/8"></label></div>
+<div class="row"><button data-kl="ex8">Slide 8</button><button data-kl="flip">Slide 10 (flip)</button><button data-kl="cond">Slide 13 (condition, k=2)</button><button data-kl="near">Almost uniform</button></div>
+<div class="out" id="klOut"></div>
+</div>
+</div>
+
+<h3 id="s1-interp">Supporting the interpretation</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 9</span>
+<p><b>Supporting the interpretation</b></p>
+<ul class="sl">
+<li>\(X\) rv over \([m]\)</li>
+<li>\(H(X)\) — measure for amount of information we do not have about \(X\)</li>
+<li>\(\log m-H(X)\) — measure for information we <b>do</b> have about \(X\)<br>(just by knowing its distribution)</li>
+<li>Example \(X=(X_1,X_2)\sim(\frac12,0,0,\frac12)\) over \(\{00,01,10,11\}\)</li>
+<li>\(H(X)=1\), \(\log m-H(X)=2-1=1\)</li>
+<li>Indeed, we know \(X_1\oplus X_2\)</li>
+<li>\[\begin{aligned}H(\sim[m])-H(p_1,\ldots,p_m)&=\log m-H(p_1,\ldots,p_m)\\&=\log m+\sum_ip_i\log p_i=\sum_ip_i\big(\log p_i-\log\tfrac1m\big)\\&=\sum_ip_i\log\frac{p_i}{\frac1m}=D(p\|\sim[m])\end{aligned}\]</li>
+<li>\(D(X\|\sim[m])\) — <b>measures</b> the information we <b>gained</b> about \(X\), if we originally thought it is \(\sim[m]\) and now we learned it is \(\sim p\)</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step: why \(\log m-H(p)=D(p\|\sim[m])\)</span>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">\(\log m-H(p)=\log m+\sum_ip_i\log p_i\)</div><div class="dw">Definition of entropy: \(H(p)=-\sum_ip_i\log p_i\).</div></div>
+ <div class="dl"><div class="dm">\(=\sum_ip_i\log m+\sum_ip_i\log p_i\)</div><div class="dw">\(\sum_ip_i=1\), so \(\log m=\sum_ip_i\log m\).</div></div>
+ <div class="dl"><div class="dm">\(=\sum_ip_i\big(\log p_i-\log\tfrac1m\big)\)</div><div class="dw">\(\log m=-\log\frac1m\).</div></div>
+ <div class="dl key"><div class="dm">\(=\sum_ip_i\log\frac{p_i}{1/m}=D(p\|\sim[m])\)</div><div class="dw">Definition of \(D\) with \(q_i=\frac1m\).</div></div>
+</div>
+<div class="keyidea">🔑 Starting from total ignorance (uniform), the information gained by learning the distribution is exactly \(D(p\|\sim[m])\). This is the special case that the axioms of §2 take as a starting point.</div>
+</div>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 10</span>
+<p><b>Supporting the interpretation, cont.</b></p>
+<ul class="sl">
+<li>(generally) \(D(p\|q)\ne H(q)-H(p)\)</li>
+<li>\(H(q)-H(p)\) is <span style="color:var(--wrn-bd)">not</span> a good measure for information change</li>
+<li>Example: \(q=(0.01,0.99)\) and \(p=(0.99,0.01)\)</li>
+<li>We were almost sure that \(X=1\) but learned that \(X\) is almost surely \(0\)</li>
+<li>But \(H(q)-H(p)=0\)</li>
+<li>Also, \(H(q)-H(p)\) might be negative</li>
+<li>We <b>understand</b> \(D(p\|q)\) as the information we gained about \(X\), if we originally thought it is \(\sim q\) and now we learned it is \(\sim p\)</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Putting a number on slide 10's example</span>
+<p>Here \(H(p)=H(q)\approx0.081\), so the entropy difference is 0, yet our belief flipped completely. Relative entropy sees it: \(D(p\|q)=0.99\log\frac{0.99}{0.01}+0.01\log\frac{0.01}{0.99}\approx6.50\) bits. (Try the “Slide 10” button in the calculator.) Entropy difference measures how <i>uncertain</i> we are before and after, not <i>what</i> we believe.</p>
+</div>
+
+<h3 id="s1-change">Changing distribution</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 11</span>
+<p><b>Changing distribution</b></p>
+<ul class="sl">
+<li>What does it mean: originally thought \(X\sim q\) and now we learned \(X\sim p\)?<br>How can a distribution change?</li>
+<li>Typically, this happens by learning additional information</li>
+<li>\(q_i=\Pr[X=i]\) and \(p_i=\Pr[X=i\mid E]\)</li>
+<li>Example \(X\sim(\frac12,\frac14,\frac14,0)\); someone saw \(X\) and tells us that \(X\le2\)</li>
+<li>The distribution changes to \(X\sim(\frac23,\frac13,0,0)\)</li>
+<li>Another example
+<table class="cov" style="width:auto;margin:6px 0"><tr><th>\(X\backslash Y\)</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+<tr><td>0</td><td>\(\frac14\)</td><td>\(\frac14\)</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>\(\frac14\)</td><td>0</td><td>\(\frac14\)</td><td>0</td></tr></table></li>
+<li>\(Y\sim(\frac12,\frac14,\frac14,0)\), but</li>
+<li>\(Y\sim(\frac12,\frac12,0,0)\) conditioned on \(X=0\)</li>
+<li>\(Y\sim(\frac12,0,\frac12,0)\) conditioned on \(X=1\)</li>
+<li>Generally, a distribution can change if we condition on event \(E\)</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 How much did we learn in these examples?</span>
+<p>In the first example, \(D\big((\frac23,\frac13,0,0)\,\|\,(\frac12,\frac14,\frac14,0)\big)=\frac23\log\frac43+\frac13\log\frac43=\log\frac43\approx0.415\) bits. Notice that this equals \(\log\frac1{\Pr[X\le2]}\). That is no accident: slide 13 shows that conditioning on an event of probability \(2^{-k}\) always gives exactly \(k\) bits.</p>
+<p>In the table, learning \(X\) moves \(Y\)'s distribution from \((\frac12,\frac14,\frac14,0)\) to one of two conditional distributions. Each move is worth \(D=\frac12\log\frac{1/2}{1/2}+\frac12\log\frac{1/2}{1/4}=\frac12\) bit. The <i>average</i> of these moves, \(\frac12\) bit, is exactly \(I(X;Y)=H(Y)-H(Y\mid X)=1.5-1\). That is Claim 2 in §3.</p>
+</div>
+
+<h3 id="s1-props">Additional properties</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 12</span>
+<p><b>Additional properties</b></p>
+<ul class="sl">
+<li>\(0\log\frac00=0\), \(p\log\frac p0=\infty\) for \(p>0\)</li>
+<li>\(\exists i\) s.t. \(p_i>0\) and \(q_i=0\), then \(D(p\|q)=\infty\)</li>
+<li>If originally \(\Pr[X=i]=0\), then it cannot be more than \(0\) after we learned something.</li>
+<li>Hence, it makes sense to think of it as infinite amount of information learnt</li>
+<li>Alternatively, we can define \(D(p\|q)\) only for distributions with \(q_i=0\implies p_i=0\)<br>(recall that \(\Pr[X=i]=0\implies\Pr[X=i\mid E]=0\), for any event \(E\))</li>
+<li>If \(p_i\) is large and \(q_i\) is small, then \(D(p\|q)\) is large</li>
+<li>\(D(p\|q)\ge0\), with equality iff \(p=q\) (hw)</li>
+</ul>
+</div>
+
+<h3 id="s1-ex">Example: conditioning on an event gives \(k\) bits</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 13</span>
+<p><b>Example</b></p>
+<ul class="sl">
+<li>\(q=(q_1,\ldots,q_m)\) with \(\sum_{i=1}^nq_i=2^{-k}\) (i.e., \(n&lt;m\))</li>
+<li>\(p_i=\begin{cases}q_i/2^{-k},&1\le i\le n\\0,&\text{otherwise.}\end{cases}\)</li>
+<li>\(p=(p_1,\ldots,p_m)\) — the distribution of \(q\) conditioned on the event \(i\in[n]\)</li>
+<li>\(D(p\|q)=\sum_{i=1}^np_i\log\frac{p_i}{q_i}=\sum_{i=1}^np_i\log2^k=\sum_{i=1}^np_ik=k\)</li>
+<li>We gained \(k\) bits of information</li>
+<li>Example: \(\sum_{i=1}^nq_i=\frac12\), and we were told that \(i\le n\) or \(i&gt;n\), we got one bit of information</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Why this example matters later</span>
+<p>Conditioning on an event \(W\) changes the distribution by exactly \(\log\frac1{\Pr[W]}\) bits, however the mass inside \(W\) is spread. This one-line fact is the engine of §9 (Theorem 11): an unlikely event (probability \(2^{-10}\)) can only buy 10 bits of “change”, and those bits must be shared among all coordinates of a product distribution.</p>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">1. Compute \(D\big((1,0)\,\|\,(\frac12,\frac12)\big)\) and \(D\big((\frac12,\frac12)\,\|\,(1,0)\big)\).</p>
+<details><summary>Show answer</summary>\(D((1,0)\|(\frac12,\frac12))=1\cdot\log2=1\) (we learned one bit). \(D((\frac12,\frac12)\|(1,0))=\infty\): we were sure it was 1, then learned that 2 is possible, which the slides read as infinitely surprising.</details>
+<p class="q">2. Find \(p\ne q\) with \(H(p)=H(q)\). What is \(D(p\|q)\)?</p>
+<details><summary>Show answer</summary>Any permutation works, e.g. slide 10's \(p=(0.99,0.01)\), \(q=(0.01,0.99)\): \(H(p)=H(q)\) but \(D(p\|q)\approx6.5&gt;0\), as it must be by slide 12.</details>
+<p class="q">3. Is \(D(p\|q)\) finite when \(p\) is uniform on \([m]\)?</p>
+<details><summary>Show answer</summary>Only if \(q_i&gt;0\) for every \(i\). Then \(D(\sim[m]\|q)=\frac1m\sum_i\log\frac1{mq_i}\), which is finite.</details>
+</div>
+</section>
+
+<!-- ===================== SECTION 2 ===================== -->
+<section id="s2">
+<h2 class="sec">Section 2 · Axiomatic Derivation</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 14–15</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>Is the formula \(\sum p_i\log\frac{p_i}{q_i}\) a choice, or is it forced? This section shows it is forced: any reasonable measure of “information gained” that (1) agrees with slide 9 when the old belief is uniform and (2) does not care how we split a point into finer points must be exactly \(D\). This is the same style of argument as the axiomatic derivation of entropy.</p>
+</div>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 15</span>
+<p><b>Axiomatic derivation</b></p>
+<p>Let \(\tilde D\) be a continuous and symmetric (wrt each distribution) function such that</p>
+<ol>
+<li>\(\tilde D(p\|\sim[m])=\log m-H(p)\)</li>
+<li>\(\tilde D((p_1,\ldots,p_m)\|(q_1,\ldots,q_m))=\tilde D((p_1,\ldots,p_{m-1},\alpha p_m,(1-\alpha)p_m)\|(q_1,\ldots,q_{m-1},\alpha q_m,(1-\alpha)q_m))\), for any \(\alpha\in[0,1]\)</li>
+</ol>
+<p>then \(\tilde D=D\).</p>
+<p>Interpretation</p>
+<p><b>Proof.</b> Let \(p\) and \(q\) be distributions over \([m]\), and assume \(\forall i\colon q_i\in\mathbb Q\setminus\{0\}\).</p>
+<ul class="sl">
+<li>\(\tilde D(p\|q)=\tilde D((\alpha_{1,1}p_1,\ldots,\alpha_{1,k_1}p_1,\ldots,\alpha_{m,1}p_m,\ldots,\alpha_{m,k_m}p_m)\|\)<br>\((\alpha_{1,1}q_1,\ldots,\alpha_{1,k_1}q_1,\ldots,\alpha_{m,1}q_m,\ldots,\alpha_{m,k_m}q_m))\), for \(\sum_j\alpha_{i,j}=1\) and \(\alpha_{i,j}\ge0\)</li>
+<li>Taking \(\alpha\)'s s.t. \(\alpha_{i,1}=\alpha_{i,2}\ldots,\alpha_{i,k_i}=\alpha_i\) and \(\alpha_iq_i=\frac1M\), it follows that
+\[\begin{aligned}\tilde D(p\|q)&=\log M-H(\alpha_{1,1}p_1,\ldots,\alpha_{1,k_1}p_1,\ldots,\alpha_{m,1}p_m,\ldots,\alpha_{m,k_m}p_m)\\&=\sum p_i\log M+\sum_ip_i\log\alpha_ip_i=\sum_ip_i\Big(\log M+\log\frac{p_i}{q_iM}\Big)=\sum_ip_i\log\frac{p_i}{q_i}.\ \square\end{aligned}\]</li>
+<li>Zeros and non-rational \(q_i\)'s are dealt with by continuity</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition: the two axioms, and our reading of “Interpretation”</span>
+<p><b>Axiom 2 (splitting).</b> Suppose outcome \(m\) is secretly two outcomes, \(m'\) and \(m''\), and a coin with bias \(\alpha\) that is independent of everything decides which one, <i>both before and after</i> we learned. Then we have learned nothing new about that coin. So splitting a point in the same proportion in \(p\) and in \(q\) should not change the information gained. (The slide's “Interpretation” was given in class; this is the standard reading.)</p>
+<p><b>Symmetry</b> means that relabelling the points (the same permutation applied to both \(p\) and \(q\)) does not change \(\tilde D\). It lets us split any point, not only the last one.</p>
+<p><b>The trick.</b> Split each point until the <i>old</i> belief \(q\) becomes uniform on \(M\) tiny points. Then axiom 1 applies, and it computes everything.</p>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step: the proof with concrete numbers chosen</span>
+<p>Write \(q_i=a_i/M\) with integers \(a_i\ge1\) (possible since the \(q_i\) are positive rationals: take \(M\) a common denominator). Split point \(i\) into \(k_i=a_i\) equal pieces, so \(\alpha_i=\frac1{a_i}\) and each piece has old probability \(\alpha_iq_i=\frac1M\).</p>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">\(\tilde D(p\|q)=\tilde D(p'\|q')\)</div><div class="dw">Apply axiom 2 (with symmetry) repeatedly. \(p'\) gives each piece of point \(i\) the mass \(\alpha_ip_i\), and \(q'\) gives every piece \(\frac1M\).</div></div>
+ <div class="dl"><div class="dm">\(q'=\sim[M]\)</div><div class="dw">There are \(\sum_ia_i=M\) pieces, each of mass \(\frac1M\).</div></div>
+ <div class="dl"><div class="dm">\(=\log M-H(p')\)</div><div class="dw"><b>Axiom 1.</b></div></div>
+ <div class="dl"><div class="dm">\(H(p')=-\sum_i a_i\cdot\alpha_ip_i\log(\alpha_ip_i)=-\sum_ip_i\log(\alpha_ip_i)\)</div><div class="dw">Point \(i\) has \(a_i\) pieces of mass \(\alpha_ip_i\), and \(a_i\alpha_i=1\).</div></div>
+ <div class="dl"><div class="dm">\(\tilde D(p\|q)=\sum_ip_i\log M+\sum_ip_i\log(\alpha_ip_i)\)</div><div class="dw">Substitute, using \(\sum_ip_i=1\).</div></div>
+ <div class="dl"><div class="dm">\(=\sum_ip_i\Big(\log M+\log\frac{p_i}{q_iM}\Big)\)</div><div class="dw">\(\alpha_i=\frac1{Mq_i}\).</div></div>
+ <div class="dl key"><div class="dm">\(=\sum_ip_i\log\frac{p_i}{q_i}=D(p\|q)\)</div><div class="dw">The \(\log M\) terms cancel. Continuity extends this to irrational \(q_i\) and to zeros.</div></div>
+</div>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">1. For \(q=(\frac13,\frac23)\), what \(M\) and \(k_i\) does the proof use?</p>
+<details><summary>Show answer</summary>\(M=3\), \(a_1=1\), \(a_2=2\): point 1 is not split and point 2 is split in two halves. Then \(q'=(\frac13,\frac13,\frac13)\) and \(p'=(p_1,\frac{p_2}2,\frac{p_2}2)\).</details>
+<p class="q">2. Does \(H(q)-H(p)\) satisfy axiom 2?</p>
+<details><summary>Show answer</summary>No. Splitting point \(m\) adds \(q_m h(\alpha)\) to \(H(q)\) and \(p_mh(\alpha)\) to \(H(p)\), where \(h\) is binary entropy. The difference changes unless \(p_m=q_m\). This is another reason, besides slide 10, why the entropy difference is not the right measure.</details>
+</div>
+</section>
+
+<!-- ===================== SECTION 3 ===================== -->
+<section id="s3">
+<h2 class="sec">Section 3 · Relation to Mutual Information</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 16–18</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>Mutual information \(I(X;Y)\) was defined as an entropy difference. This section gives two new formulas for it in terms of \(D\). Both are used constantly. The first says <i>how much seeing \(Y\) changes our belief about \(X\), on average</i>; Lecture 7 uses exactly this form to lower-bound information cost (slide 29 there). The second says <i>how far the joint distribution is from independent</i>.</p>
+</div>
+
+<h3 id="s3-c2">Claim 2: mutual information as expected relative entropy</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 17</span>
+<p><b>Mutual information as expected relative entropy</b></p>
+<div class="thm"><div class="th">Claim 2</div><div class="tb">\(I(X;Y)=\mathsf E_{y\leftarrow Y}\big[D(X|_{Y=y}\|X)\big]\).</div></div>
+<p><b>Proof.</b></p>
+<ul class="sl">
+<li>Let \(X\sim(q_1,\ldots,q_m)\) over \([m]\), and \(Y\) be rv over \(\{0,1\}\) &nbsp; (to keep it simple)</li>
+<li>\(X|_{Y=j}\sim p_j=(p_{j,1},\ldots,p_{j,m})\), &nbsp; \(p_{j,i}=\Pr[X=i\mid Y=j]\)</li>
+<li class="mo">\[\begin{aligned}\mathsf E_Y\big[D(p_Y\|q)\big]&=\Pr[Y=0]\cdot D(p_{0,1},\ldots,p_{0,m}\|q_1,\ldots,q_m)\\&\quad+\Pr[Y=1]\cdot D(p_{1,1},\ldots,p_{1,m}\|q_1,\ldots,q_m)\\&=\Pr[Y=0]\cdot\sum_ip_{0,i}\log\frac{p_{0,i}}{q_i}+\Pr[Y=1]\cdot\sum_ip_{1,i}\log\frac{p_{1,i}}{q_i}\\&=\Pr[Y=0]\cdot\sum p_{0,i}\log p_{0,i}+\Pr[Y=1]\cdot\sum p_{1,i}\log p_{1,i}\\&\quad-\Pr[Y=0]\cdot\sum p_{0,i}\log q_i-\Pr[Y=1]\cdot\sum p_{1,i}\log q_i\\&=-H(X|Y)-\sum\big(\Pr[Y=0]\cdot p_{0,i}+\Pr[Y=1]\cdot p_{1,i}\big)\log q_i\\&=-H(X|Y)+H(X)=I(X;Y).\ \square\end{aligned}\]</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step: the two non-obvious lines</span>
+<div class="deriv">
+ <div class="dl"><div class="dm">\(\sum_j\Pr[Y=j]\sum_ip_{j,i}\log p_{j,i}=-H(X\mid Y)\)</div><div class="dw">\(-\sum_ip_{j,i}\log p_{j,i}=H(X\mid Y=j)\), and \(H(X\mid Y)\) is its average over \(j\).</div></div>
+ <div class="dl"><div class="dm">\(\sum_j\Pr[Y=j]\,p_{j,i}=q_i\)</div><div class="dw"><b>Law of total probability</b>: averaging the posteriors gives back the prior.</div></div>
+ <div class="dl key"><div class="dm">\(-\sum_iq_i\log q_i=H(X)\)</div><div class="dw">So the second group of terms is \(+H(X)\), and the total is \(H(X)-H(X\mid Y)=I(X;Y)\). Nothing used that \(Y\) is binary.</div></div>
+</div>
+<div class="keyidea">🔑 Read it as: <i>mutual information = the average amount by which seeing \(Y\) moves our belief about \(X\) away from the prior.</i> The posterior \(X|_{Y=y}\) is compared with the prior \(X\).</div>
+</div>
+
+<h3 id="s3-c3">Claim 3: distance from independence</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 18</span>
+<p><b>Equivalent definition for mutual information</b></p>
+<div class="thm"><div class="th">Claim 3</div><div class="tb">Let \((X,Y)\sim p\), then \(I(X;Y)=D(p\|p_Xp_Y)=D((X,Y)\|(X\otimes Y))\).</div></div>
+<p>Reproving, \(I(X;Y)=0\) iff \(X\) and \(Y\) are independent.</p>
+<ul class="sl">
+<li><b>Proof.</b>
+\[\begin{aligned}D(p\|p_Xp_Y)&=\sum_{x,y}p(x,y)\log\frac{p(x,y)}{p_X(x)p_Y(y)}\\&=\sum_{x,y}p_Y(y)\,p_{X|Y}(x|y)\log\frac{p_Y(y)\,p_{X|Y}(x|y)}{p_X(x)p_Y(y)}\\&=\sum_yp_Y(y)\sum_xp_{X|Y}(x|y)\log\frac{p_{X|Y}(x|y)}{p_X(x)}\\&=\mathsf E_{y\leftarrow Y}\big[D(X|_{Y=y}\|X)\big]=I(X;Y)\quad\text{(Claim 2)}\ \square\end{aligned}\]</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition</span>
+<p>\(X\otimes Y\) (also written \(p_Xp_Y\)) is the <i>independent</i> pair with the same marginals: sample \(X\) and \(Y\) separately. Claim 3 says mutual information is how much information you gain when you learn that the pair is really \(p\), having believed it was independent. Since \(D\ge0\) with equality iff the distributions are equal (slide 12), we get “\(I(X;Y)=0\iff\) independent” for free.</p>
+<p>Example: the table of slide 11 has \(I(X;Y)=\frac12\). Check with Claim 3: \(p(0,1)=\frac14\) vs \(p_X(0)p_Y(1)=\frac12\cdot\frac12=\frac14\); \(p(0,2)=\frac14\) vs \(\frac12\cdot\frac14=\frac18\); and so on. The four nonzero cells give \(\frac14\cdot0+\frac14\cdot1+\frac14\cdot0+\frac14\cdot1=\frac12\).</p>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">1. If \(Y=X\), what does Claim 2 give, and does it match \(I(X;X)=H(X)\)?</p>
+<details><summary>Show answer</summary>\(X|_{X=x}\) is the point mass on \(x\), so \(D(X|_{X=x}\|X)=\log\frac1{\Pr[X=x]}\). Its average over \(x\) is \(H(X)\). ✓</details>
+<p class="q">2. Is \(D(p_Xp_Y\|p)\) also equal to \(I(X;Y)\)?</p>
+<details><summary>Show answer</summary>No. It is a different quantity (sometimes called the “lautum information”), and it can even be infinite, e.g. when \(p\) has a zero cell where \(p_Xp_Y\) does not.</details>
+</div>
+</section>
+
+<!-- ===================== SECTION 4 ===================== -->
+<section id="s4">
+<h2 class="sec">Section 4 · Relation to Data Compression</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 19–20</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>Here is an operational meaning of \(D\): if you design a code for the source \(q\), but the data actually come from \(p\), you pay \(D(p\|q)\) extra bits per symbol, on average. Relative entropy is the price of a wrong model. The same fact underlies the “cross-entropy loss” used to train language models: the cross-entropy \(H(p)+D(p\|q)\) is minimized when the model \(q\) equals the true \(p\).</p>
+</div>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 20</span>
+<p><b>Wrong code</b></p>
+<div class="thm"><div class="th">Theorem 4</div><div class="tb">Let \(p\) and \(q\) be distributions over \([m]\), and let \(C\) be a code with \(\ell(i)=|C(i)|=\lceil\log\frac1{q_i}\rceil\). Then \(H(p)+D(p\|q)\le\mathsf E_{i\leftarrow p}[\ell(i)]\le H(p)+D(p\|q)+1\)</div></div>
+<ul class="sl">
+<li>Recall that \(H(q)\le\mathsf E_{i\leftarrow q}[\ell(i)]\le H(q)+1\).</li>
+<li>Proof of upper bound (lower bound is proved similarly)
+\[\begin{aligned}\mathsf E_{i\leftarrow p}[\ell(i)]&=\sum_ip_i\Big\lceil\log\frac1{q_i}\Big\rceil&lt;\sum_ip_i\Big(\log\frac1{q_i}+1\Big)\\&=1+\sum_ip_i\Big(\log\frac{p_i}{q_i}\frac1{p_i}\Big)=1+\sum_ip_i\Big(\log\frac{p_i}{q_i}\Big)+\sum_ip_i\Big(\log\frac1{p_i}\Big)\\&=1+D(p\|q)+H(p)\end{aligned}\]</li>
+<li>Can there be a (close to) optimal code for \(q\) that is better for \(p\)? HW</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step: the lower bound (“proved similarly”)</span>
+<div class="deriv">
+ <div class="dl"><div class="dm">\(\mathsf E_{i\leftarrow p}[\ell(i)]=\sum_ip_i\Big\lceil\log\frac1{q_i}\Big\rceil\ge\sum_ip_i\log\frac1{q_i}\)</div><div class="dw">\(\lceil z\rceil\ge z\).</div></div>
+ <div class="dl"><div class="dm">\(=\sum_ip_i\log\frac{p_i}{q_i}+\sum_ip_i\log\frac1{p_i}\)</div><div class="dw">Multiply and divide by \(p_i\) inside the log, as in the upper bound.</div></div>
+ <div class="dl key"><div class="dm">\(=D(p\|q)+H(p)\)</div><div class="dw">So the wrong code costs at least \(D(p\|q)\) bits more than the entropy of the true source.</div></div>
+</div>
+<div class="keyidea">🔑 The quantity \(\sum_ip_i\log\frac1{q_i}=H(p)+D(p\|q)\) is the <b>cross-entropy</b>. Since \(D\ge0\), it is minimized exactly at \(q=p\).</div>
+</div>
+
+<div class="box try"><span class="tag">🧪 Try it: the wrong-code penalty</span>
+<div class="widget" id="codeW">
+<p style="margin-top:0">The code is built for \(q\) with lengths \(\lceil\log\frac1{q_i}\rceil\); the data come from \(p\). (Points with \(q_i=0\) get no codeword, so if \(p\) uses them the expected length is infinite.)</p>
+<div class="row"><label>true p = <input id="codeP" size="26" value="1/4, 1/2, 1/4"></label></div>
+<div class="row"><label>model q = <input id="codeQ" size="26" value="1/2, 1/4, 1/4"></label></div>
+<div class="out" id="codeOut"></div>
+</div>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">Why does the theorem need \(p_i&gt;0\Rightarrow q_i&gt;0\)?</p>
+<details><summary>Show answer</summary>If \(q_i=0\), the code has no (finite) codeword for \(i\): \(\lceil\log\frac10\rceil=\infty\). Both sides are then infinite, consistent with \(D(p\|q)=\infty\).</details>
+</div>
+</section>
+
+<!-- ===================== SECTION 5 ===================== -->
+<section id="s5">
+<h2 class="sec">Section 5 · Conditional Relative Entropy</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 21–23</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>Entropy has a chain rule: \(H(X,Y)=H(X)+H(Y\mid X)\). Relative entropy has one too, and it is the single most useful property of \(D\). It lets us split the divergence between two complicated joint distributions (say, the transcripts of an algorithm in two different worlds, §8) into a sum of simple one-step divergences. To state it we need a conditional version of \(D\).</p>
+</div>
+
+<h3 id="s5-def">Definition 5</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 22</span>
+<p><b>Conditional relative entropy</b></p>
+<p>For dist. \(p\) over \(\mathcal X\times\mathcal Y\), let \(p_{\mathcal X}\) and \(p_{\mathcal Y|\mathcal X}\) be its marginal and conditional dist.</p>
+<div class="thm"><div class="th">Definition 5</div><div class="tb">For two distributions \(p\) and \(q\) over \(\mathcal X\times\mathcal Y\):
+\[D(p_{\mathcal Y|\mathcal X}\|q_{\mathcal Y|\mathcal X}):=\sum_{x\in\mathcal X}p_{\mathcal X}(x)\cdot\sum_{y\in\mathcal Y}p_{\mathcal Y|\mathcal X}(y|x)\log\frac{p_{\mathcal Y|\mathcal X}(y|x)}{q_{\mathcal Y|\mathcal X}(y|x)}\]</div></div>
+<ul class="sl">
+<li>\(D(p_{\mathcal Y|\mathcal X}\|q_{\mathcal Y|\mathcal X})=\mathsf E_{(X,Y)\sim p(x,y)}\left[\log\frac{p_{\mathcal Y|\mathcal X}(Y|X)}{q_{\mathcal Y|\mathcal X}(Y|X)}\right]\)</li>
+<li>Let \((X_p,Y_p)\sim p\) and \((X_q,Y_q)\sim q\), then<br>
+\(\qquad D(p_{\mathcal Y|\mathcal X}\|q_{\mathcal Y|\mathcal X})=\mathsf E_{x\leftarrow X_p}\big[D(Y_p|_{X_p=x}\|Y_q|_{X_q=x})\big]\)</li>
+<li>Numerical example: &nbsp;
+<span style="display:inline-block;vertical-align:middle">\(p=\)<table class="cov" style="display:inline-table;width:auto"><tr><th>\(X\backslash Y\)</th><th>0</th><th>1</th></tr><tr><td>0</td><td>\(\frac18\)</td><td>\(\frac18\)</td></tr><tr><td>1</td><td>\(\frac14\)</td><td>\(\frac12\)</td></tr></table></span>
+&nbsp;&nbsp;
+<span style="display:inline-block;vertical-align:middle">\(q=\)<table class="cov" style="display:inline-table;width:auto"><tr><th>\(X\backslash Y\)</th><th>0</th><th>1</th></tr><tr><td>0</td><td>\(\frac18\)</td><td>\(\frac14\)</td></tr><tr><td>1</td><td>\(\frac12\)</td><td>\(\frac18\)</td></tr></table></span>
+\[\begin{aligned}D(p_{\mathcal Y|\mathcal X}\|q_{\mathcal Y|\mathcal X})&=\frac14\cdot D\big((\tfrac12,\tfrac12)\|(\tfrac13,\tfrac23)\big)+\frac34\cdot D\big((\tfrac13,\tfrac23)\|(\tfrac45,\tfrac15)\big)\\&=\ldots\end{aligned}\]</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition, and finishing the “\(\ldots\)”</span>
+<p>For each value \(x\), compare the two conditional distributions of \(Y\) given \(X=x\). Then average over \(x\) <b>using \(p\)'s marginal</b>, because \(p\) is “the truth” that generates \(x\). The marginal of \(q\) plays no role here; it enters only through the term \(D(p_{\mathcal X}\|q_{\mathcal X})\) of the chain rule.</p>
+<p>In the example: \(p_{\mathcal X}=(\frac14,\frac34)\); \(p_{Y|X=0}=(\frac12,\frac12)\), \(p_{Y|X=1}=(\frac13,\frac23)\); \(q_{Y|X=0}=(\frac13,\frac23)\), \(q_{Y|X=1}=(\frac45,\frac15)\). Numerically,
+\[D\big((\tfrac12,\tfrac12)\|(\tfrac13,\tfrac23)\big)=\tfrac12\log\tfrac98\approx0.085,\qquad D\big((\tfrac13,\tfrac23)\|(\tfrac45,\tfrac15)\big)\approx0.737,\]
+so the total is \(\frac14\cdot0.085+\frac34\cdot0.737\approx0.574\) bits.</p>
+</div>
+
+<h3 id="s5-chain">Chain rule (Claim 6)</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 23</span>
+<p><b>Chain rule</b></p>
+<div class="thm"><div class="th">Claim 6</div><div class="tb">For any two distributions \(p\) and \(q\) over \(\mathcal X\times\mathcal Y\), it holds that \(D(p\|q)=D(p_{\mathcal X}\|q_{\mathcal X})+D(p_{\mathcal Y|\mathcal X}\|q_{\mathcal Y|\mathcal X})\)</div></div>
+<p><b>Proof.</b>
+\[\begin{aligned}D(p\|q)&=\sum_{(x,y)\in\mathcal X\times\mathcal Y}p(x,y)\log\frac{p(x,y)}{q(x,y)}\\&=\sum_{(x,y)\in\mathcal X\times\mathcal Y}p(x,y)\log\frac{p_{\mathcal X}(x)p_{\mathcal Y|\mathcal X}(y|x)}{q_{\mathcal X}(x)q_{\mathcal Y|\mathcal X}(y|x)}\\&=\sum_{(x,y)}p(x,y)\log\frac{p_{\mathcal X}(x)}{q_{\mathcal X}(x)}+\sum_{(x,y)}p(x,y)\log\frac{p_{\mathcal Y|\mathcal X}(y|x)}{q_{\mathcal Y|\mathcal X}(y|x)}\\&=D(p_{\mathcal X}\|q_{\mathcal X})+D(p_{\mathcal Y|\mathcal X}\|q_{\mathcal Y|\mathcal X})\ \square\end{aligned}\]</p>
+<p>Hence, for \((X,Y)\sim p\):
+\[\begin{aligned}I(X;Y)=D(p\|p_Xp_Y)&=D(p_X\|p_X)+\mathsf E_{x\leftarrow X}\big[D(p_{Y|_{X=x}}\|p_Y)\big]\\&=\mathsf E_{x\leftarrow X}\big[D(p_{Y|_{X=x}}\|p_Y)\big].\end{aligned}\]</p>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step: the chain rule</span>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">\(p(x,y)=p_{\mathcal X}(x)\,p_{\mathcal Y|\mathcal X}(y|x)\)</div><div class="dw">Definition of conditional probability, and the same for \(q\).</div></div>
+ <div class="dl"><div class="dm">\(\log\frac{ab}{cd}=\log\frac ac+\log\frac bd\)</div><div class="dw">Split the log of the ratio into a marginal part and a conditional part.</div></div>
+ <div class="dl"><div class="dm">\(\sum_{x,y}p(x,y)\log\frac{p_{\mathcal X}(x)}{q_{\mathcal X}(x)}=\sum_xp_{\mathcal X}(x)\log\frac{p_{\mathcal X}(x)}{q_{\mathcal X}(x)}\)</div><div class="dw">The summand does not depend on \(y\); summing \(p(x,y)\) over \(y\) gives \(p_{\mathcal X}(x)\). This is \(D(p_{\mathcal X}\|q_{\mathcal X})\).</div></div>
+ <div class="dl key"><div class="dm">\(\sum_{x,y}p(x,y)\log\frac{p_{\mathcal Y|\mathcal X}(y|x)}{q_{\mathcal Y|\mathcal X}(y|x)}=D(p_{\mathcal Y|\mathcal X}\|q_{\mathcal Y|\mathcal X})\)</div><div class="dw">This is the expectation form of Definition 5.</div></div>
+</div>
+<div class="keyidea">🔑 The “hence” is a third proof that \(I(X;Y)\) is an expected divergence: take \(q=p_Xp_Y\). Its marginal on \(X\) is exactly \(p_X\) (first term 0), and its conditional of \(Y\) given \(X=x\) is just \(p_Y\). This is Claim 2 with the roles of \(X\) and \(Y\) swapped.</div>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">1. Use the chain rule to show \(D(p_{\mathcal X}\|q_{\mathcal X})\le D(p\|q)\).</p>
+<details><summary>Show answer</summary>The second term of the chain rule is an average of divergences, hence \(\ge0\). So dropping a coordinate can only decrease divergence. This is a special case of data processing (§6), with \(f(x,y)=x\).</details>
+<p class="q">2. If \(p=p_1\otimes p_2\) and \(q=q_1\otimes q_2\) are both product distributions, what is \(D(p\|q)\)?</p>
+<details><summary>Show answer</summary>\(D(p_1\|q_1)+D(p_2\|q_2)\): the conditional of the second coordinate does not depend on \(x\). Divergence adds up over independent coordinates.</details>
+</div>
+</section>
+
+<!-- ===================== SECTION 6 ===================== -->
+<section id="s6">
+<h2 class="sec">Section 6 · Data-Processing Inequality</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 24–25</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>Processing cannot create information. If two random variables are hard to tell apart, then any function of them is at least as hard to tell apart. We saw this for statistical distance on slide 3; here it is for relative entropy. It is the key step in the proof of Pinsker's inequality: reduce any pair of distributions to a pair of coins.</p>
+</div>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 25</span>
+<p><b>Data-processing inequality</b></p>
+<div class="thm"><div class="th">Claim 7</div><div class="tb">For any rv's \(X\) and \(Y\) and function \(f\), it holds that \(D(f(X)\|f(Y))\le D(X\|Y)\).</div></div>
+<ul class="sl">
+<li>Analogous to \(H(X)\ge H(f(X))\)</li>
+<li class="mo"><b>Proof.</b></li>
+<li>\(D(X,f(X)\|Y,f(Y))=D(X\|Y)\) <span title="‘why?’ mark on the slide">(?)</span></li>
+<li>\(D(X,f(X)\|Y,f(Y))=D(f(X)\|f(Y))+\mathsf E_{z\leftarrow f(X)}\big[D(X|_{f(X)=z}\|Y|_{f(Y)=z})\big]\ge D(f(X)\|f(Y))\)</li>
+<li class="mo">Hence, \(D(f(X)\|f(Y))\le D(X\|Y)\).</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step, including the “why?” step</span>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">\(D\big((X,f(X))\|(Y,f(Y))\big)=D(X\|Y)+D\big(f(X)|X\,\big\|\,f(Y)|Y\big)\)</div><div class="dw"><b>Chain rule</b> with \(X\) (resp. \(Y\)) first.</div></div>
+ <div class="dl"><div class="dm">\(D\big(f(X)|X\,\big\|\,f(Y)|Y\big)=0\)</div><div class="dw">Given \(X=x\), \(f(X)\) is the point mass on \(f(x)\); given \(Y=x\), \(f(Y)\) is the <i>same</i> point mass. Equal distributions have divergence 0. This answers the slide's “why?”.</div></div>
+ <div class="dl"><div class="dm">\(D\big((X,f(X))\|(Y,f(Y))\big)=D(f(X)\|f(Y))+\mathsf E_z\big[D(X|_{f(X)=z}\|Y|_{f(Y)=z})\big]\)</div><div class="dw"><b>Chain rule</b> again, now with \(f(\cdot)\) first.</div></div>
+ <div class="dl key"><div class="dm">\(D(X\|Y)\ge D(f(X)\|f(Y))\)</div><div class="dw">Compare the two expressions; the expectation term is \(\ge0\) because each divergence is.</div></div>
+</div>
+<div class="keyidea">🔑 Writing the same joint divergence in two orders and comparing is the standard trick. Lecture 7 uses it with mutual information instead of divergence (Fact 13 there).</div>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">When is the data-processing inequality an equality?</p>
+<details><summary>Show answer</summary>When \(\mathsf E_z D(X|_{f(X)=z}\|Y|_{f(Y)=z})=0\), i.e. when, inside every level set \(\{f=z\}\) that \(X\) reaches, \(X\) and \(Y\) are distributed the same way. Then \(f(X)\) is a “sufficient statistic” for telling \(X\) from \(Y\). For example, if \(f\) is injective, nothing is lost.</details>
+</div>
+</section>
+
+<!-- ===================== SECTION 7 ===================== -->
+<section id="s7">
+<h2 class="sec">Section 7 · Relation to Statistical Distance</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 26–30</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>Statistical distance is what we usually <i>want</i> to bound (it controls every test), but it has no chain rule. Relative entropy has a chain rule but is not a distance. Pinsker's inequality is the bridge: bound \(D\) with the convenient algebra of §§3–6, then convert to \(\SD\). §8 and §9 both work exactly this way.</p>
+</div>
+
+<h3 id="s7-pinsker">Pinsker's inequality (Theorem 8)</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 27</span>
+<p><b>Relation to statistical distance</b></p>
+<ul class="sl">
+<li>\(D(p\|q)\) is used many times to measure the distance from \(p\) to \(q\)</li>
+<li>It is <span style="color:var(--wrn-bd)">not</span> a distance in the mathematical sense: \(D(p\|q)\ne D(q\|p)\) and no triangle inequality</li>
+<li>However,
+<div class="thm"><div class="th">Theorem 8 (Pinsker inequality)</div><div class="tb">\(\SD(p,q)\le\sqrt{\frac{\ln2}2\cdot D(p\|q)}\)</div></div></li>
+<li>Corollary: For rv \(X\) over \([m]\) with \(H(X)\ge\log m-\varepsilon\), it holds that<br>
+\(\SD(X,\sim[m])\le\sqrt{\frac{\ln2}2\cdot(\log m-H(X))}=\sqrt{\frac{\ln2}2\cdot\varepsilon}\)</li>
+<li>Other direction is incorrect: \(\SD(p,q)\) might be small but \(D(p\|q)=\infty\)</li>
+<li>Does \(\SD(p,\sim[m])\) being small imply \(D(p\|\sim[m])=\log m-H(p)\) is small? HW</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition</span>
+<p>Why the square root? Near \(p=q\), the divergence behaves like a squared distance: \(D\big((\frac12+\delta,\frac12-\delta)\|(\frac12,\frac12)\big)\approx\frac{2}{\ln2}\delta^2\), while \(\SD=\delta\). So a divergence of \(\varepsilon\) allows a distance of about \(\sqrt\varepsilon\). The corollary is Theorem 1 of slide 4, using \(\log m-H(X)=D(X\|\sim[m])\) from slide 9.</p>
+<p>“Other direction incorrect”: take \(p=(1-\delta,\delta)\), \(q=(1,0)\). Then \(\SD=\delta\) is tiny but \(D(p\|q)=\infty\).</p>
+</div>
+
+<div class="box try"><span class="tag">🧪 Try it: how tight is Pinsker?</span>
+<div class="widget" id="pinW">
+<p style="margin-top:0">Two coins: \(p=(\alpha,1-\alpha)\), \(q=(\beta,1-\beta)\).</p>
+<div class="row"><label>α = <span class="num" id="pinAv">0.60</span> <input type="range" id="pinA" min="0" max="100" value="60"></label>
+<label>β = <span class="num" id="pinBv">0.50</span> <input type="range" id="pinB" min="1" max="99" value="50"></label></div>
+<div class="out" id="pinOut"></div>
+</div>
+</div>
+
+<h3 id="s7-bool">Proof, Boolean case</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 28</span>
+<p><b>Proving Thm 8, Boolean case</b></p>
+<ul class="sl">
+<li>Let \(p=(\alpha,1-\alpha)\) and \(q=(\beta,1-\beta)\) and assume \(\alpha\ge\beta\)</li>
+<li>\(\SD(p,q)=\alpha-\beta\)</li>
+<li>We will show that \(D(p\|q)=\alpha\log\frac\alpha\beta+(1-\alpha)\log\frac{1-\alpha}{1-\beta}\ge\frac4{2\ln2}(\alpha-\beta)^2=\frac2{\ln2}\SD(p,q)^2\)</li>
+<li>Let \(g(x,y)=x\log\frac xy+(1-x)\log\frac{1-x}{1-y}-\frac4{2\ln2}(x-y)^2\)</li>
+<li class="mo">\[\begin{aligned}\frac{\partial g(x,y)}{\partial y}&=-\frac x{y\ln2}+\frac{1-x}{(1-y)\ln2}-\frac4{2\ln2}2(y-x)\\&=\frac{y-x}{y(1-y)\ln2}-\frac4{\ln2}(y-x)\\&=\frac{(y-x)}{\ln2}\Big(\frac1{y(1-y)}-4\Big)\end{aligned}\]</li>
+<li>Since \(y(1-y)\le\frac14\), \(\frac{\partial g(x,y)}{\partial y}\le0\) for \(y&lt;x\).</li>
+<li>Since \(g(x,x)=0\), \(g(x,y)\ge0\) for \(y&lt;x\). \(\square\)</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step: the calculus</span>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">\(\frac{\partial}{\partial y}\Big[x\log\frac xy\Big]=-\frac x{y\ln2}\)</div><div class="dw">\(\log\frac xy=\frac{\ln x-\ln y}{\ln2}\), and \(\frac{d}{dy}\ln y=\frac1y\).</div></div>
+ <div class="dl"><div class="dm">\(\frac{\partial}{\partial y}\Big[(1-x)\log\frac{1-x}{1-y}\Big]=\frac{1-x}{(1-y)\ln2}\)</div><div class="dw">Same, with \(\frac{d}{dy}[-\ln(1-y)]=\frac1{1-y}\).</div></div>
+ <div class="dl"><div class="dm">\(\frac{\partial}{\partial y}\Big[-\frac4{2\ln2}(x-y)^2\Big]=-\frac4{2\ln2}\cdot2(y-x)\)</div><div class="dw">\(\frac{d}{dy}(x-y)^2=2(y-x)\).</div></div>
+ <div class="dl"><div class="dm">\(-\frac xy+\frac{1-x}{1-y}=\frac{y-x}{y(1-y)}\)</div><div class="dw">Common denominator: \(-x(1-y)+(1-x)y=y-x\).</div></div>
+ <div class="dl"><div class="dm">\(\frac{\partial g}{\partial y}=\frac{y-x}{\ln2}\Big(\frac1{y(1-y)}-4\Big)\)</div><div class="dw">Factor out \(\frac{y-x}{\ln2}\).</div></div>
+ <div class="dl"><div class="dm">For \(y&lt;x\): \((y-x)&lt;0\) and \(\frac1{y(1-y)}-4\ge0\)</div><div class="dw">\(y(1-y)\le\frac14\) (maximum at \(y=\frac12\)). So the derivative is \(\le0\).</div></div>
+ <div class="dl key"><div class="dm">\(g(x,y)\ge g(x,x)=0\) for \(y\le x\)</div><div class="dw">As \(y\) decreases from \(x\), \(g\) can only grow, and it starts at 0. Taking \(x=\alpha\), \(y=\beta\) gives \(D(p\|q)\ge\frac2{\ln2}\SD(p,q)^2\), which rearranges to Pinsker.</div></div>
+</div>
+</div>
+
+<h3 id="s7-gen">Proof, general case</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 29</span>
+<p><b>Proving Thm 8, general case</b></p>
+<ul class="sl">
+<li>Let \(\mathcal U=\mathrm{Supp}(p)\cup\mathrm{Supp}(q)\)</li>
+<li>Let \(\mathcal S=\{u\in\mathcal U\colon p(u)&gt;q(u)\}\)</li>
+<li>\(\SD(p,q)=\Pr_p[\mathcal S]-\Pr_q[\mathcal S]\) &nbsp; (by homework)</li>
+<li>Let \(P\sim p\), and let the indicator \(\widehat P\) be \(1\) iff \(P\in\mathcal S\).</li>
+<li>Let \(Q\sim q\), and let the indicator \(\widehat Q\) be \(1\) iff \(Q\in\mathcal S\).</li>
+<li>\(\SD(\widehat P,\widehat Q)=\Pr[P\in\mathcal S]-\Pr[Q\in\mathcal S]=\SD(p,q)\)</li>
+<li class="mo">\[\begin{aligned}D(p\|q)&\ge D(\widehat P\|\widehat Q)&&\text{(data-processing inequality)}\\&\ge\frac2{\ln2}\cdot\SD(\widehat P,\widehat Q)^2&&\text{(the Boolean case)}\\&=\frac2{\ln2}\cdot\SD(p,q)^2.\ \square\end{aligned}\]</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition: compress to one bit without losing distance</span>
+<p>Apply the function \(f(u)=\mathbb 1[u\in\mathcal S]\), the optimal distinguisher from slide 3. Data processing says divergence can only drop. Statistical distance <i>does not drop at all</i>, because \(\mathcal S\) was chosen to witness it. So the general case reduces to two coins, which the calculus handled.</p>
+</div>
+
+<h3 id="s7-ext">Extreme events</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 30</span>
+<p><b>Extreme events</b></p>
+<ul class="sl">
+<li>Assume \(\SD(P,Q)\le\delta\), then \(\forall E\): \(\Pr_Q[E]\ge\Pr_P[E]-\delta\).</li>
+<li>Assume \(D(P\|Q)\le\delta\), then \(\Pr_Q[E]\ge\Pr_P[E]-\Theta(\sqrt\delta)\).</li>
+<li class="mo">but if \(\Pr_P[E]=1\), then \(\Pr_Q[E]\ge1-\Theta(\delta)\).</li>
+<li class="mo"><b>Proof</b> let \(\Pr_Q[E]=1-\varepsilon\), then
+\[\delta\ge D(1\|\Pr_Q[E])=D(1\|1-\varepsilon)=\log(1/1-\varepsilon)=\Theta(\log e^{\varepsilon})=\Theta(\varepsilon).\]</li>
+<li>Tight bounds</li>
+<li>KL divergence works “better” when bounding extreme events</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step: the extreme-event bound</span>
+<div class="deriv">
+ <div class="dl"><div class="dm">\(D(P\|Q)\ge D\big(\mathbb 1_E(P)\,\|\,\mathbb 1_E(Q)\big)\)</div><div class="dw"><b>Data processing</b> with the indicator of \(E\).</div></div>
+ <div class="dl"><div class="dm">\(=D\big((1,0)\,\|\,(1-\varepsilon,\varepsilon)\big)=1\cdot\log\frac1{1-\varepsilon}\)</div><div class="dw">\(\mathbb 1_E(P)\) is always 1; the term with \(p=0\) contributes 0. The slide writes \(D(1\|1-\varepsilon)\) for this.</div></div>
+ <div class="dl"><div class="dm">\(\log\frac1{1-\varepsilon}\ge\varepsilon\log e\)</div><div class="dw">\(\ln\frac1{1-\varepsilon}\ge\varepsilon\), because \(1-\varepsilon\le e^{-\varepsilon}\).</div></div>
+ <div class="dl key"><div class="dm">\(\varepsilon\le\delta\ln2\)</div><div class="dw">So \(\Pr_Q[E]\ge1-O(\delta)\): <b>linear</b> in \(\delta\), not \(\sqrt\delta\) as Pinsker alone would give.</div></div>
+</div>
+<div class="keyidea">🔑 Why “tight”: for \(\Pr_P[E]=\frac12\), the loss can really be of order \(\sqrt\delta\) (two coins with biases \(\frac12\) and \(\frac12-\sqrt\delta\) have divergence \(\Theta(\delta)\)). For certain events (\(\Pr_P[E]=1\)), the loss is only \(\Theta(\delta)\). Statistical distance cannot see this difference.</div>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">Two coins: \(p=(0.6,0.4)\), \(q=(0.5,0.5)\). Compute both sides of Pinsker.</p>
+<details><summary>Show answer</summary>\(\SD=0.1\). \(D(p\|q)=0.6\log1.2+0.4\log0.8\approx0.0290\), and \(\sqrt{0.3466\cdot0.0290}\approx0.100\). Pinsker is almost tight near the middle.</details>
+
+</div>
+</section>
+
+<!-- ===================== SECTION 8 ===================== -->
+<section id="s8">
+<h2 class="sec">Section 8 · Application: Finding a Biased Coin</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 31–34</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>A first real <b>lower bound</b> proved with relative entropy. There are \(m\) coins; one is slightly biased. How many flips do you need to find it? The answer \(\Theta(m/\varepsilon^2)\) (up to a \(\log m\) factor in the upper bound) is the prototype of many lower bounds in learning theory (e.g. “best-arm identification” in bandits) and the template for Lecture 7: define two “worlds”, measure with \(D\) how differently the algorithm behaves in them, split that divergence with the chain rule, and convert to statistical distance with Pinsker.</p>
+</div>
+
+<h3 id="s8-thm">The problem and Theorem 9</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 32</span>
+<p><b>Finding the biased coin</b></p>
+<ul class="sl">
+<li>\(m\) coins: all are fair, except for coin \(i\) that has \(\Pr[\text{head}]=\frac12+\varepsilon\)</li>
+<li>Algorithm \(\mathsf A\) flips \(t\) coins <b>adaptively</b> and outputs a guess for \(i\)</li>
+<li>In the following \(m\ge3\) and \(\varepsilon\le\frac14\)</li>
+</ul>
+<div class="thm"><div class="th">Theorem 9</div><div class="tb">If \(\Pr[\mathsf A=i]\ge2/3\) for every \(i\in[m]\), then \(t\in\Omega(m/\varepsilon^2)\).</div></div>
+<ul class="sl">
+<li>Upper bound: \(t\in O(\log(m)\cdot m/\varepsilon^2)\) &nbsp; (Chernoff)</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition for both bounds</span>
+<p><b>Why \(1/\varepsilon^2\) per coin.</b> To tell a fair coin from one with bias \(\frac12+\varepsilon\), you need about \(1/\varepsilon^2\) flips: the empirical frequency fluctuates by about \(1/\sqrt n\) after \(n\) flips, and this must drop below \(\varepsilon\). In information terms, each flip gives only \(D(\frac12\|\frac12+\varepsilon)=\Theta(\varepsilon^2)\) bits of evidence.</p>
+<p><b>Upper bound.</b> Flip every coin \(O(\log m/\varepsilon^2)\) times and output the one with the most heads. Chernoff plus a union bound over the \(m-1\) fair coins makes every fair coin's frequency stay below the biased coin's with probability \(\ge2/3\). The \(\log m\) pays for the union bound.</p>
+<p><b>Lower bound idea.</b> With \(t\) flips in total, a typical coin is flipped only about \(t/m\) times. If \(t\ll m/\varepsilon^2\), most coins are flipped far fewer than \(1/\varepsilon^2\) times, so the algorithm cannot reliably notice if <i>that</i> coin is the biased one. The proof makes “typical coin” precise by averaging over \(i\).</p>
+</div>
+
+<div class="box try"><span class="tag">🧪 Try it: the naive strategy</span>
+<div class="widget" id="coinW">
+<p style="margin-top:0">Flip each of the \(m\) coins \(T\) times and guess the coin with the most heads. We estimate the success probability from 400 random runs.</p>
+<div class="row"><label>m = <span class="num" id="coinMv">10</span> <input type="range" id="coinM" min="3" max="60" value="10"></label>
+<label>ε = <span class="num" id="coinEv">0.10</span> <input type="range" id="coinE" min="2" max="25" value="10"></label>
+<label>T per coin = <span class="num" id="coinTv">100</span> <input type="range" id="coinT" min="5" max="600" step="5" value="100"></label></div>
+<div class="row"><button class="pri" id="coinRun">Run 400 trials</button></div>
+<div class="out" id="coinOut"></div>
+</div>
+</div>
+
+<h3 id="s8-proof">Proving Theorem 9</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 33</span>
+<p><b>Proving Theorem 9</b></p>
+<ul class="sl">
+<li>\(Q\): the world where all coins are fair.</li>
+<li>\(P_i\): the world where coin \(i\) is biased</li>
+<li>\(\Pi^R\): \(\mathsf A\)'s transcript (randomness and coinflips outcomes) when the coins are distributed according to \(R\)</li>
+<li>\(N^R_i\): number of flips of coin \(i\) &nbsp; (\(\sum_{i\in[m]}\mathsf E[N_i^R]=t\).)</li>
+<li>Claim. \(D(\Pi^Q\|\Pi^{P^i})=\mathsf E[N_i^Q]\cdot D(\tfrac12\|\tfrac12+\varepsilon)\)</li>
+<li class="mo"><b>Proof</b>
+\[\begin{aligned}D(\Pi^Q\|\Pi^{P_i})&=\sum_{j=1}^t\mathsf E_{\pi\leftarrow\Pi^Q_{&lt;j}}\Big[D\big(\Pi^Q_j|_{\Pi^Q_{&lt;j}=\pi}\,\big\|\,\Pi^{P_i}_j|_{\Pi^{P_i}_{&lt;j}=\pi}\big)\Big]\\&=\mathsf E[N_i^Q]\cdot D(\tfrac12\|\tfrac12+\varepsilon)\end{aligned}\]</li>
+<li>Hence,
+\[\begin{aligned}\Pr_{P_i}[\mathsf A=i]&\le\Pr_Q[\mathsf A=i]+\SD(\Pi^Q,\Pi^{P_i})\\&\le\Pr_Q[\mathsf A=i]+\Theta(1)\cdot\sqrt{\mathsf E[N^Q_j]\cdot D(\tfrac12\|\tfrac12+\varepsilon)}\\&=\Pr_Q[\mathsf A=i]+\Theta(1)\cdot\varepsilon\cdot\sqrt{\mathsf E[N^Q_j]}\end{aligned}\]</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step: the claim and the “hence”</span>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">\(D(\Pi^Q\|\Pi^{P_i})=\sum_j\mathsf E_{\pi}\big[D(\text{step }j\text{ in }Q\,\|\,\text{step }j\text{ in }P_i\mid\text{history }\pi)\big]\)</div><div class="dw"><b>Chain rule</b> (Claim 6), applied \(t\) times: the transcript is revealed one entry at a time. (Put \(\mathsf A\)'s random coins as entry 0; they have the same distribution in both worlds, so they contribute 0.)</div></div>
+ <div class="dl"><div class="dm">Given the history, \(\mathsf A\)'s choice of the next coin is the same in both worlds</div><div class="dw">It is a function of \(\mathsf A\)'s randomness and the outcomes so far, which are fixed by \(\pi\).</div></div>
+ <div class="dl"><div class="dm">If that coin is \(\ne i\): its outcome is a fair flip in both worlds, term \(=0\)</div><div class="dw">Equal distributions.</div></div>
+ <div class="dl"><div class="dm">If that coin is \(i\): term \(=D(\tfrac12\|\tfrac12+\varepsilon)\)</div><div class="dw">Fair in \(Q\), biased in \(P_i\). (Here \(D(a\|b)\) is the divergence between the coins \((a,1-a)\) and \((b,1-b)\).)</div></div>
+ <div class="dl"><div class="dm">\(\sum_j\Pr_Q[\text{step }j\text{ flips coin }i]=\mathsf E[N_i^Q]\)</div><div class="dw">Linearity of expectation. This gives the claim.</div></div>
+ <div class="dl"><div class="dm">\(\Pr_{P_i}[\mathsf A=i]\le\Pr_Q[\mathsf A=i]+\SD(\Pi^Q,\Pi^{P_i})\)</div><div class="dw">“\(\mathsf A=i\)” is an event about the transcript. By slide 3, no event's probability changes by more than \(\SD\).</div></div>
+ <div class="dl"><div class="dm">\(\SD\le\sqrt{\tfrac{\ln2}2D(\Pi^Q\|\Pi^{P_i})}\)</div><div class="dw"><b>Pinsker</b>, then substitute the claim.</div></div>
+ <div class="dl key"><div class="dm">\(D(\tfrac12\|\tfrac12+\varepsilon)=\Theta(\varepsilon^2)\) for \(\varepsilon\le\frac14\)</div><div class="dw">E.g. \(\varepsilon=0.1\) gives \(\approx0.0294\) and \(\varepsilon=0.25\) gives \(\approx0.2075\). So the square root is \(\Theta(1)\cdot\varepsilon\sqrt{\mathsf E[N_i^Q]}\).</div></div>
+</div>
+<div class="keyidea">🔑 Note the direction: we compare to the <i>all-fair</i> world \(Q\). In \(Q\) the flips cannot depend on which coin is biased, so the numbers \(\mathsf E[N_i^Q]\) form one budget of \(t\) flips shared by all \(i\).</div>
+</div>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 34</span>
+<p><b>Proving Theorem 9, cont.</b></p>
+<ul class="sl">
+<li>Hence,
+\[\begin{aligned}\mathsf E_{i\leftarrow[m]}\big[\Pr_{P_i}[\mathsf A=i]\big]&\le\frac1m+\Theta(1)\cdot\varepsilon\cdot\mathsf E_{i\leftarrow[m]}\Big[\sqrt{\mathsf E[N_i^Q]}\Big]\\&\le\frac1m+\Theta(1)\cdot\varepsilon\cdot\sqrt{\mathsf E_{i\leftarrow[m]}\big[\mathsf E[N_i^Q]\big]}&&\text{(Jensen)}\\&=\frac1m+\Theta(1)\cdot\varepsilon\cdot\sqrt{t/m}\end{aligned}\]</li>
+<li>Since \(\Pr_{P_i}[\mathsf A=i]\ge2/3\) for every \(i\), we deduce that<br>
+\(\varepsilon\sqrt{t/m}\cdot\Theta(1)\ge\frac13\), and thus \(t\in\Omega(\frac m{\varepsilon^2})\) &nbsp; \(\square\)</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step: averaging over \(i\)</span>
+<div class="deriv">
+ <div class="dl"><div class="dm">\(\mathsf E_i\Pr_Q[\mathsf A=i]=\frac1m\)</div><div class="dw">In world \(Q\), \(\mathsf A\) outputs <i>some</i> coin: \(\sum_i\Pr_Q[\mathsf A=i]=1\).</div></div>
+ <div class="dl"><div class="dm">\(\mathsf E_i\sqrt{\mathsf E[N_i^Q]}\le\sqrt{\mathsf E_i\mathsf E[N_i^Q]}\)</div><div class="dw"><b>Jensen</b>: \(\sqrt\cdot\) is concave.</div></div>
+ <div class="dl"><div class="dm">\(\mathsf E_i\mathsf E[N_i^Q]=t/m\)</div><div class="dw">The budget: \(\sum_i\mathsf E[N_i^Q]=t\).</div></div>
+ <div class="dl key"><div class="dm">\(\frac23\le\frac1m+\Theta(1)\varepsilon\sqrt{t/m}\)</div><div class="dw">The left side averages numbers that are each \(\ge\frac23\). With \(m\ge3\), \(\frac1m\le\frac13\), so \(\Theta(1)\varepsilon\sqrt{t/m}\ge\frac13\), i.e. \(t\ge\Omega(m/\varepsilon^2)\).</div></div>
+</div>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">1. Where did the proof use \(m\ge3\)?</p>
+<details><summary>Show answer</summary>In the last step: we need \(\frac23-\frac1m\) to be bounded away from 0. With \(m=2\), \(\frac1m=\frac12\) still leaves \(\frac16\), so the argument works with a different constant; with \(m\ge3\) the gap is at least \(\frac13\), as on the slide.</details>
+<p class="q">2. Why does the argument not give \(\Omega(m\log m/\varepsilon^2)\)?</p>
+<details><summary>Show answer</summary>It only uses that the algorithm must beat a random guess on average, with constant advantage. Whether the \(\log m\) is needed is a different question: for success probability \(2/3\) there are smarter adaptive algorithms that use \(O(m/\varepsilon^2)\) flips (eliminate coins in rounds), so the lower bound here is tight up to constants.</details>
+</div>
+</section>
+
+<!-- ===================== SECTION 9 ===================== -->
+<section id="s9">
+<h2 class="sec">Section 9 · Divergence from Product Distributions</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 35–41</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>Take \(k\) independent random variables and condition on some event \(W\), perhaps a very unlikely one. How much can that change the individual variables? The answer: the total change is at most \(\log\frac1{\Pr[W]}\) bits, so on average each coordinate changes very little. This is a central tool in parallel repetition (Raz, Holenstein), in direct-product theorems, and in the “embedding” arguments of Lecture 7. The last two slides give a version with extra side information that is used in Holenstein's proof of the parallel repetition theorem.</p>
+</div>
+
+<h3 id="s9-t10">Theorem 10: marginals plus dependence</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 36</span>
+<p><b>Divergence from product: marginals + dependence</b></p>
+<div class="thm"><div class="th">Theorem 10</div><div class="tb">Let \(X_1,\ldots,X_k\) be <b>indp.</b> rvs over \(\mathcal U\), and let \(Y=(Y_1,\ldots,Y_k)\) be rv over \(\mathcal U^k\). Then
+\(D(Y\|(X_1,\ldots,X_k))=\sum_{j=1}^kD(Y_j\|X_j)+D(Y\|\bigotimes_{i=1}^kY_i)\ge\sum_{j=1}^kD(Y_j\|X_j)\).</div></div>
+<p>For rv \(Z\), let \(Z(z)=\Pr[Z=z]\).</p>
+<p>We prove for \(k=2\), general case follows similar lines. Let \(X=(X_1,X_2)\)
+\[\begin{aligned}D(Y\|X)&=\sum_{\mathbf y\in\mathcal U^2}Y(\mathbf y)\log\frac{Y(\mathbf y)}{X(\mathbf y)}=\sum_{\mathbf y=(y_1,y_2)}Y(\mathbf y)\log\frac{Y_1(y_1)}{X_1(y_1)}\frac{Y_2(y_2)}{X_2(y_2)}\frac{Y(\mathbf y)}{Y_1(y_1)Y_2(y_2)}\\&=\sum_{\mathbf y}Y(\mathbf y)\log\frac{Y_1(y_1)}{X_1(y_1)}+\sum_{\mathbf y}Y(\mathbf y)\log\frac{Y_2(y_2)}{X_2(y_2)}\\&\quad+\sum_{\mathbf y}Y(\mathbf y)\log\frac{Y(\mathbf y)}{Y_1(y_1)Y_2(y_2)}\\&=D(Y_1\|X_1)+D(Y_2\|X_2)+D(Y\|Y_1\otimes Y_2).\end{aligned}\]</p>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition</span>
+<p>Moving from the independent \(X=(X_1,\dots,X_k)\) to an arbitrary \(Y\) costs two kinds of information: changing each <b>marginal</b> (\(Y_j\) instead of \(X_j\)), and adding <b>dependence</b> between coordinates (\(Y\) instead of \(\bigotimes Y_i\)). The two costs simply add. The dependence term is a multi-variable mutual information (for \(k=2\) it is \(I(Y_1;Y_2)\) by Claim 3), and it is \(\ge0\), which gives the inequality.</p>
+<p>The key step multiplies and divides by \(Y_1(y_1)Y_2(y_2)\). In each of the first two sums the summand depends on only one coordinate, so summing out the other coordinate turns \(Y(\mathbf y)\) into the marginal \(Y_1(y_1)\) or \(Y_2(y_2)\).</p>
+</div>
+
+<h3 id="s9-t11">Theorem 11: conditioning a product distribution</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 37</span>
+<p><b>Conditioning product distributions</b></p>
+<div class="thm"><div class="th">Theorem 11</div><div class="tb">Let \(X_1,\ldots,X_k\) be independent rvs over \(\mathcal X\), let \(X=(X_1,\ldots,X_k)\) and let \(W\) be an event (i.e., Boolean rv). Then
+\(\sum_{j=1}^kD(X_j|_W\|X_j)\le D(X|_W\|X)\le\log\frac1{\Pr[W]}\).</div></div>
+\[\begin{aligned}\sum_{j=1}^kD(X_j|_W\|X_j)&\le D(X|_W\|X)&&\text{(Theorem 10)}\\&=\sum_{\mathbf x\in\mathcal X^k}X|_W(\mathbf x)\log\frac{X|_W(\mathbf x)}{X(\mathbf x)}\\&=\sum_{\mathbf x\in\mathcal X^k}X|_W(\mathbf x)\log\frac{\Pr[W|X=\mathbf x])}{\Pr[W]}&&\text{(Bayes)}\\&=\log\frac1{\Pr[W]}+\sum_{\mathbf x\in\mathcal X^k}X|_W(\mathbf x)\log\Pr[W|X=\mathbf x])\\&\le\log\frac1{\Pr[W]}\end{aligned}\]
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step</span>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">\(\sum_jD(X_j|_W\|X_j)\le D(X|_W\|X)\)</div><div class="dw"><b>Theorem 10</b> with \(Y=X|_W\). The \(X_j\) are independent, as Theorem 10 requires; \(X|_W\) need not be.</div></div>
+ <div class="dl"><div class="dm">\(\frac{X|_W(\mathbf x)}{X(\mathbf x)}=\frac{\Pr[X=\mathbf x\mid W]}{\Pr[X=\mathbf x]}=\frac{\Pr[W\mid X=\mathbf x]}{\Pr[W]}\)</div><div class="dw"><b>Bayes</b>.</div></div>
+ <div class="dl"><div class="dm">\(=\log\frac1{\Pr[W]}+\mathsf E_{\mathbf x\leftarrow X|_W}\log\Pr[W\mid X=\mathbf x]\)</div><div class="dw">Split the log; \(\sum_{\mathbf x}X|_W(\mathbf x)=1\).</div></div>
+ <div class="dl key"><div class="dm">\(\le\log\frac1{\Pr[W]}\)</div><div class="dw">A probability is \(\le1\), so its log is \(\le0\).</div></div>
+</div>
+<div class="keyidea">🔑 This is slide 13 again (“conditioning on an event of probability \(2^{-k}\) is worth at most \(k\) bits”), combined with Theorem 10, which distributes those bits over the coordinates.</div>
+</div>
+
+<h3 id="s9-t12">Theorem 12 and Corollary 13: the statistical-distance version</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 38</span>
+<p><b>Conditioning product distributions, SD case</b></p>
+<div class="thm"><div class="th">Theorem 12</div><div class="tb">Let \(X_1,\ldots,X_k\) be independent rvs over \(\mathcal X\) and let \(W\) be an event. Then \(\sum_{j=1}^k\SD(X_j|_W,X_j)^2\le\log\frac1{\Pr[W]}\).</div></div>
+<p><b>Proof</b> follows by Theorem 8, and Theorem 10. \(\square\)</p>
+<p>Using \((\sum_{j=1}^ka_j)^2\le k\cdot\sum_{j=1}^ka_j^2\), it follows that</p>
+<div class="thm"><div class="th">Corollary 13</div><div class="tb">\(\sum_{j=1}^k\SD(X_j|_W,X_j)\le\sqrt{k\log(\frac1{\Pr[W]})}\), and<br>
+\(\mathsf E_{j\leftarrow k}\SD(X_j|_W,X_j)\le\sqrt{\frac1k\log(\frac1{\Pr[W]})}\)</div></div>
+<p>Extraction</p>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step</span>
+<div class="deriv">
+ <div class="dl"><div class="dm">\(\SD(X_j|_W,X_j)^2\le\frac{\ln2}2D(X_j|_W\|X_j)\)</div><div class="dw"><b>Pinsker</b> (Theorem 8), squared.</div></div>
+ <div class="dl"><div class="dm">\(\sum_j\SD(X_j|_W,X_j)^2\le\frac{\ln2}2\log\frac1{\Pr[W]}\le\log\frac1{\Pr[W]}\)</div><div class="dw">Sum over \(j\) and use Theorems 10–11 (the slide cites Theorem 10; the bound \(\log\frac1{\Pr[W]}\) comes from Theorem 11). Since \(\frac{\ln2}2&lt;1\), the constant can be dropped.</div></div>
+ <div class="dl"><div class="dm">\(\big(\sum_ja_j\big)^2\le k\sum_ja_j^2\)</div><div class="dw"><b>Cauchy–Schwarz</b> (or Jensen for \(z^2\)).</div></div>
+ <div class="dl key"><div class="dm">\(\mathsf E_j\SD(X_j|_W,X_j)\le\sqrt{\frac1k\log\frac1{\Pr[W]}}\)</div><div class="dw">Take square roots and divide by \(k\).</div></div>
+</div>
+</div>
+
+<div class="box int"><span class="tag">💡 About the word “Extraction” on slide 38</span>
+<p>The slide only names the application. Our reading: Corollary 13 says that even after conditioning on an unlikely event, a <i>typical</i> coordinate of a product source is still close to its original distribution. This is the idea behind randomness extraction from “block sources”, and behind the fact that leaking a few bits about \(X=(X_1,\dots,X_k)\) leaves most \(X_j\) nearly uniform. The lecture does not develop it further, and neither do we.</p>
+</div>
+
+<h3 id="s9-num">Numerical example</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 39</span>
+<p><b>Numerical example</b></p>
+<ul class="sl">
+<li>Let \(X=(X_1,\ldots,X_{40})\leftarrow\{0,1\}^{40}\) and let \(f\colon\{0,1\}^{40}\mapsto\{0,1\}\) be such that \(\Pr[f(X)=0]=2^{-10}\).</li>
+<li>\(\mathsf E_{j\leftarrow[40]}\SD(X_j|_{f(X)=0},\sim\{0,1\})\le\sqrt{\frac1{40}\cdot10}=\frac12\)</li>
+<li>Typical bits are not too biased, even when conditioning on a very unlikely event.</li>
+</ul>
+</div>
+
+<div class="box try"><span class="tag">🧪 Try it: Corollary 13 calculator</span>
+<div class="widget" id="holW">
+<p style="margin-top:0">\(k\) independent coordinates, conditioned on an event of probability \(2^{-b}\).</p>
+<div class="row"><label>k = <span class="num" id="holKv">40</span> <input type="range" id="holK" min="1" max="400" value="40"></label>
+<label>b = <span class="num" id="holBv">10</span> <input type="range" id="holB" min="0" max="60" value="10"></label></div>
+<div class="out" id="holOut"></div>
+</div>
+</div>
+
+<div class="box int"><span class="tag">💡 A concrete event to compare with</span>
+<p>Let \(f(X)=0\) iff the first 10 bits are all 0. Then \(\Pr[W]=2^{-10}\), the first 10 bits become constant (\(\SD=\frac12\) each), and the other 30 are untouched (\(\SD=0\)). The average is \(\frac{10\cdot\frac12}{40}=\frac18\), comfortably below the bound \(\frac12\). An event can fix a few coordinates completely, but it cannot noticeably bias <i>most</i> of them.</p>
+</div>
+
+<h3 id="s9-t14">Theorem 14: an extension with side information</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 40</span>
+<p><b>Extension</b></p>
+<div class="thm"><div class="th">Theorem 14</div><div class="tb">Let \(X=(X_1,\ldots,X_k)\), \(T\) and \(V\) be rv's over \(\mathcal X^k\), \(\mathcal T\) and \(\mathcal V\) respectively. Let \(W\) be an event and assume that the \(X_i\)'s are independent conditioned on \(T\). Then
+\(\sum_{j=1}^kD((TVX_j)|_W\|(TV)|_WX'_j(T))\le\log\frac1{\Pr[W]}+\log|\mathrm{Supp}(V|_W)|\),<br>
+where \(X'_j(t)\) is distributed according to \(X_j|_{T=t}\).</div></div>
+<p>Interpretation.</p>
+</div>
+
+<div class="box int"><span class="tag">💡 Interpretation (our reading)</span>
+<p>Compared with Theorem 11 there are two new ingredients.</p>
+<ul>
+<li>\(T\) is a <b>common cause</b>: the coordinates are independent only <i>given</i> \(T\). The comparison distribution keeps the true joint law of \((T,V)\) given \(W\), but redraws \(X_j\) fresh from its conditional law given \(T\). That is what \(X'_j(T)\) means.</li>
+<li>\(V\) is <b>leaked side information</b> (for example, a few bits a prover sends). Knowing \(V\) can only add \(\log|\mathrm{Supp}(V|_W)|\) bits to the total change, as if we had conditioned on one more event of probability \(1/|\mathrm{Supp}|\).</li>
+</ul>
+<p>So: conditioning on \(W\) <i>and</i> revealing \(V\) changes the coordinates by at most \(\log\frac1{\Pr[W]}+(\text{number of bits of }V)\) in total.</p>
+</div>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 41</span>
+<p><b>Proving Thm 14</b></p>
+<p>Let \(X=(X_1,\ldots,X_k)\), \(T\) and \(V\) be rv's over \(\mathcal X^k\), \(\mathcal T\) and \(\mathcal V\) respectively, such that \(X_i\)'s are iid conditioned on \(T\). Let \(W\) be an event and let \(X'_j(t)\) be distributed according to the distribution of \(X_j|_{T=t}\).</p>
+<div class="mathblock">\[\begin{aligned}&\sum_{j=1}^kD((TVX_j)|_W\|(TV)|_WX'_j(T))\\&=\mathsf E_{(t,v)\leftarrow(TV)|_W}\Big[\sum_{j=1}^kD\big(X_j|_{W,V=v,T=t}\,\|\,X_j|_{T=t}\big)\Big]&&\text{(Chain rule)}\\&=\mathsf E_{(t,v)\leftarrow(TV)|_W}\Big[\sum D\big((X_j|_{T=t})|_{\underbrace{W,V=v}_{W'}}\,\|\,X_j|_{T=t}\big)\Big]\\&\le\mathsf E_{(t,v)\leftarrow(TV)|_W}\Big[\log\frac1{\Pr[W\land V=v\mid T=t]}\Big]&&\text{(Theorem 11)}\\&\le\log\mathsf E_{(t,v)\leftarrow(TV)|_W}\frac1{\Pr[W\land V=v\mid T=t]}&&\text{(Jensen's inequality)}\\&=\log\sum_{(t,v)\in\mathrm{Supp}((TV)|_W)}\frac{\Pr[T=t]}{\Pr[W]}\le\log\frac{||\mathrm{Supp}(V|_W)||}{\Pr[W]}.\ \square\end{aligned}\]</div>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step</span>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">\(D((TVX_j)|_W\|(TV)|_WX'_j(T))=\mathsf E_{(t,v)}D\big(X_j|_{W,V=v,T=t}\|X_j|_{T=t}\big)\)</div><div class="dw"><b>Chain rule</b> with \((T,V)\) first: the two sides have the same \((T,V)\)-marginal (term 0); given \((t,v)\), the left side has \(X_j|_{W,V=v,T=t}\) and the right side has \(X'_j(t)\sim X_j|_{T=t}\).</div></div>
+ <div class="dl"><div class="dm">\(X_j|_{W,V=v,T=t}=(X_j|_{T=t})|_{W'}\) with \(W'=\{W\land V=v\}\)</div><div class="dw">Conditioning step by step: first on \(T=t\), then on the event \(W'\).</div></div>
+ <div class="dl"><div class="dm">\(\sum_jD(\cdots)\le\log\frac1{\Pr[W'\mid T=t]}\)</div><div class="dw"><b>Theorem 11</b> in the world \(T=t\), where the \(X_j\) are independent.</div></div>
+ <div class="dl"><div class="dm">\(\mathsf E\log Z\le\log\mathsf EZ\)</div><div class="dw"><b>Jensen</b>: \(\log\) is concave.</div></div>
+ <div class="dl"><div class="dm">\(\mathsf E_{(t,v)\leftarrow(TV)|_W}\frac1{\Pr[W,V=v\mid T=t]}=\sum_{t,v}\frac{\Pr[T=t,V=v\mid W]\Pr[T=t]}{\Pr[W,V=v,T=t]}\)</div><div class="dw">Write the expectation as a sum and \(\Pr[\cdot\mid T=t]=\frac{\Pr[\cdot,T=t]}{\Pr[T=t]}\).</div></div>
+ <div class="dl"><div class="dm">\(=\sum_{(t,v)\in\mathrm{Supp}}\frac{\Pr[T=t]}{\Pr[W]}\)</div><div class="dw">\(\Pr[T=t,V=v\mid W]=\frac{\Pr[W,V=v,T=t]}{\Pr[W]}\); the joint probability cancels.</div></div>
+ <div class="dl key"><div class="dm">\(\le\frac{|\mathrm{Supp}(V|_W)|}{\Pr[W]}\)</div><div class="dw">For each fixed \(v\), \(\sum_t\Pr[T=t]\le1\); there are \(|\mathrm{Supp}(V|_W)|\) values of \(v\).</div></div>
+</div>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">1. In slide 39, what does Corollary 13 give if \(\Pr[f(X)=0]=2^{-40}\)?</p>
+<details><summary>Show answer</summary>\(\sqrt{\frac{40}{40}}=1\): no information, as expected. With probability \(2^{-40}\) the event can be “\(X=0^{40}\)”, which fixes every bit.</details>
+<p class="q">2. Show that Theorem 14 with constant \(T\) and constant \(V\) is Theorem 11 (its right inequality, summed over coordinates).</p>
+<details><summary>Show answer</summary>With \(T,V\) constant, \(X'_j\sim X_j\), \(|\mathrm{Supp}(V|_W)|=1\), and the left side is \(\sum_jD(X_j|_W\|X_j)\). The bound becomes \(\log\frac1{\Pr[W]}\).</details>
+</div>
+</section>
+
+<!-- ===================== BACK MATTER ===================== -->
+<h2 class="part" id="back">Back matter</h2>
+
+<section id="notes">
+<h2 class="sec">Notes on the slides: everything flagged on this page</h2>
+<p>Nothing on the slides has been silently changed. The blue boxes reproduce the slides as written, including the items below.</p>
+<table class="cov">
+<tr><th>Slide</th><th>Issue</th><th>Type</th></tr>
+<tr><td>3, 15, 40</td><td>“Interpretation” appears as a bare bullet; the content was given in class. Our readings are marked as additions.</td><td>Missing content</td></tr>
+<tr><td>8</td><td>“\(0\log0\)” stands for the term \(0\log\frac{0}{1/8}=0\).</td><td>Notation</td></tr>
+<tr><td>15</td><td>The proof says \(\alpha_iq_i=\frac1M\) but does not say how to choose \(M\) and \(k_i\) (take \(M\) a common denominator, \(k_i=Mq_i\)). “Symmetric (wrt each distribution)” means invariant under applying the same permutation to both arguments.</td><td>Gap</td></tr>
+<tr><td>22</td><td>The numerical example stops at “\(=\ldots\)”. The value is \(\approx0.574\) bits (computed here). In the expectation formula, the subscript \(q\) of \(X_q\) is set in green on the slide, apparently a leftover highlight.</td><td>Incomplete / typography</td></tr>
+<tr><td>25</td><td>The step \(D(X,f(X)\|Y,f(Y))=D(X\|Y)\) carries a “why?” mark. The reason is given here (chain rule; given \(X=x\) both sides have the point mass \(f(x)\)). The claim implicitly assumes \(X\) and \(Y\) take values in the same set.</td><td>Gap</td></tr>
+<tr><td>30</td><td>\(\Theta(\sqrt\delta)\) and \(\Theta(\delta)\) are upper bounds on a loss, so \(O(\cdot)\) is meant. “\(\log(1/1-\varepsilon)\)” should be \(\log\frac1{1-\varepsilon}\), and “\(\Theta(\log e^{\varepsilon})\)” is an unusual way to write \(\Theta(\varepsilon)\).</td><td>Notation</td></tr>
+<tr><td>33</td><td>The claim writes \(\Pi^{P^i}\) but the proof writes \(\Pi^{P_i}\). In the “Hence” derivation, \(N^Q_j\) should be \(N^Q_i\). “\(\Theta(1)\)” is used for “some constant”.</td><td>Typo</td></tr>
+<tr><td>38</td><td>The proof cites Theorems 8 and 10, but the bound \(\log\frac1{\Pr[W]}\) comes from Theorem 11 (which uses Theorem 10). In Corollary 13, \(\mathsf E_{j\leftarrow k}\) should be \(\mathsf E_{j\leftarrow[k]}\). “Extraction” names an application that is not developed.</td><td>Citation / typo</td></tr>
+<tr><td>37</td><td>A stray “)” appears twice: \(\log\frac{\Pr[W|X=\mathbf x])}{\Pr[W]}\) and \(\log\Pr[W|X=\mathbf x])\).</td><td>Typo</td></tr>
+<tr><td>40–41</td><td>Theorem 14 assumes the \(X_i\) are independent given \(T\); the proof slide says “iid conditioned on \(T\)”. Independence is all the proof uses. On slide 41 the last bound has doubled bars \(||\mathrm{Supp}(V|_W)||\).</td><td>Inconsistency / typo</td></tr>
+</table>
+</section>
+
+<section id="resources">
+<h2 class="sec">Further resources</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence" target="_blank" rel="noopener">Kullback–Leibler divergence (Wikipedia)</a>: definition, properties, chain rule, relation to mutual information and cross-entropy (§§1–5).</li>
+<li><a href="https://en.wikipedia.org/wiki/Total_variation_distance_of_probability_measures" target="_blank" rel="noopener">Total variation distance (Wikipedia)</a>: statistical distance and its characterization by events (Part I).</li>
+<li><a href="https://en.wikipedia.org/wiki/Pinsker%27s_inequality" target="_blank" rel="noopener">Pinsker's inequality (Wikipedia)</a>: statement, constant, and the reverse direction's failure (§7).</li>
+<li><a href="https://en.wikipedia.org/wiki/Data_processing_inequality" target="_blank" rel="noopener">Data processing inequality (Wikipedia)</a>: the mutual-information version; the divergence version of §6 is analogous.</li>
+<li><a href="https://theoryofcomputing.org/articles/v005a008/" target="_blank" rel="noopener">T. Holenstein, “Parallel Repetition: Simplification and the No-Signaling Case”, Theory of Computing 5 (2009)</a>: the source of the product-distribution lemmas of §9, including the version with side information (Theorem 14).</li>
+<li>T. Cover and J. Thomas, <i>Elements of Information Theory</i>, Chapter 2 (relative entropy, chain rule) and §11.6 (Pinsker's inequality). Not freely available online.</li>
+</ul>
+</section>
+
+<section id="coverage">
+<h2 class="sec">Slide-by-slide coverage</h2>
+<p>Every slide of the handout and where it appears on this page.</p>
+<table class="cov">
+<tr><th>Slide</th><th>Content</th><th>On this page</th></tr>
+<tr><td>1</td><td>Title: Lecture 6, Statistical Distance &amp; Relative Entropy</td><td>Page header</td></tr>
+<tr><td>2</td><td>Part I: Statistical Distance</td><td><a href="#part1">Part I heading</a></td></tr>
+<tr><td>3</td><td>Definition of \(\SD\), \(L_1\) norm, notation for rv's, max over sets (HW), distinguishers, “Interpretation”, data processing</td><td><a href="#sd-def">Statistical distance · definition</a></td></tr>
+<tr><td>4</td><td>\(H(X)\le\log m\), equality iff uniform; Theorem 1 (Soon)</td><td><a href="#sd-unif">Distance from uniform</a></td></tr>
+<tr><td>5</td><td>Part II: Relative Entropy</td><td><a href="#part2">Part II heading</a></td></tr>
+<tr><td>6</td><td>Section 1: Definition and Basic Facts</td><td><a href="#s1">§1 heading</a></td></tr>
+<tr><td>7</td><td>Definition of \(D(p\|q)\), conventions, rv's, names, interpretations</td><td><a href="#s1-def">§1 · Definition</a></td></tr>
+<tr><td>8</td><td>Numerical example: \(D(p\|q)=\frac12\), \(D(q\|p)=\infty\)</td><td><a href="#s1-num">§1 · Numerical example</a></td></tr>
+<tr><td>9</td><td>\(\log m-H(X)\) as information we have; \(X_1\oplus X_2\) example; \(\log m-H(p)=D(p\|\sim[m])\)</td><td><a href="#s1-interp">§1 · Supporting the interpretation</a></td></tr>
+<tr><td>10</td><td>\(D(p\|q)\ne H(q)-H(p)\); the \((0.01,0.99)\) example; negativity</td><td><a href="#s1-interp">§1 · Supporting the interpretation</a></td></tr>
+<tr><td>11</td><td>Changing distribution by conditioning; \(X\le2\) example; joint table example</td><td><a href="#s1-change">§1 · Changing distribution</a></td></tr>
+<tr><td>12</td><td>Infinite divergence and its justification; alternative definition; \(D\ge0\) (hw)</td><td><a href="#s1-props">§1 · Additional properties</a></td></tr>
+<tr><td>13</td><td>Conditioning on an event of probability \(2^{-k}\) gives \(k\) bits</td><td><a href="#s1-ex">§1 · Example</a></td></tr>
+<tr><td>14</td><td>Section 2: Axiomatic Derivation</td><td><a href="#s2">§2 heading</a></td></tr>
+<tr><td>15</td><td>Axioms 1–2, “Interpretation”, proof via splitting, continuity</td><td><a href="#s2">§2</a></td></tr>
+<tr><td>16</td><td>Section 3: Relation to Mutual Information</td><td><a href="#s3">§3 heading</a></td></tr>
+<tr><td>17</td><td>Claim 2 and its proof</td><td><a href="#s3-c2">§3 · Claim 2</a></td></tr>
+<tr><td>18</td><td>Claim 3, independence iff \(I=0\), proof</td><td><a href="#s3-c3">§3 · Claim 3</a></td></tr>
+<tr><td>19</td><td>Section 4: Relation to Data Compression</td><td><a href="#s4">§4 heading</a></td></tr>
+<tr><td>20</td><td>Theorem 4 (wrong code), recall, upper-bound proof, HW question</td><td><a href="#s4">§4</a></td></tr>
+<tr><td>21</td><td>Section 5: Conditional Relative Entropy</td><td><a href="#s5">§5 heading</a></td></tr>
+<tr><td>22</td><td>Definition 5, expectation forms, numerical example</td><td><a href="#s5-def">§5 · Definition 5</a></td></tr>
+<tr><td>23</td><td>Claim 6 (chain rule), proof, consequence for \(I(X;Y)\)</td><td><a href="#s5-chain">§5 · Chain rule</a></td></tr>
+<tr><td>24</td><td>Section 6: Data-processing inequality</td><td><a href="#s6">§6 heading</a></td></tr>
+<tr><td>25</td><td>Claim 7 and its proof</td><td><a href="#s6">§6</a></td></tr>
+<tr><td>26</td><td>Section 7: Relation to Statistical Distance</td><td><a href="#s7">§7 heading</a></td></tr>
+<tr><td>27</td><td>Not a metric; Theorem 8 (Pinsker); corollary; other direction fails; HW</td><td><a href="#s7-pinsker">§7 · Pinsker</a></td></tr>
+<tr><td>28</td><td>Boolean case via \(g(x,y)\) and its derivative</td><td><a href="#s7-bool">§7 · Boolean case</a></td></tr>
+<tr><td>29</td><td>General case via the set \(\mathcal S\) and data processing</td><td><a href="#s7-gen">§7 · General case</a></td></tr>
+<tr><td>30</td><td>Extreme events: \(\SD\) vs \(D\), the \(\Pr_P[E]=1\) case, tightness</td><td><a href="#s7-ext">§7 · Extreme events</a></td></tr>
+<tr><td>31</td><td>Section 8: Application: Finding a Biased Coin</td><td><a href="#s8">§8 heading</a></td></tr>
+<tr><td>32</td><td>The problem, Theorem 9, Chernoff upper bound</td><td><a href="#s8-thm">§8 · Theorem 9</a></td></tr>
+<tr><td>33</td><td>Worlds \(Q,P_i\), transcripts, the claim and its proof, the “hence”</td><td><a href="#s8-proof">§8 · Proof</a></td></tr>
+<tr><td>34</td><td>Averaging over \(i\), Jensen, conclusion</td><td><a href="#s8-proof">§8 · Proof</a></td></tr>
+<tr><td>35</td><td>Section 9: Divergence from Product Distributions</td><td><a href="#s9">§9 heading</a></td></tr>
+<tr><td>36</td><td>Theorem 10 and the \(k=2\) proof</td><td><a href="#s9-t10">§9 · Theorem 10</a></td></tr>
+<tr><td>37</td><td>Theorem 11 and its proof</td><td><a href="#s9-t11">§9 · Theorem 11</a></td></tr>
+<tr><td>38</td><td>Theorem 12, Corollary 13, “Extraction”</td><td><a href="#s9-t12">§9 · Theorem 12 &amp; Corollary 13</a></td></tr>
+<tr><td>39</td><td>Numerical example with 40 bits and an event of probability \(2^{-10}\)</td><td><a href="#s9-num">§9 · Numerical example</a></td></tr>
+<tr><td>40</td><td>Theorem 14 (extension), “Interpretation”</td><td><a href="#s9-t14">§9 · Theorem 14</a></td></tr>
+<tr><td>41</td><td>Proof of Theorem 14</td><td><a href="#s9-t14">§9 · Theorem 14</a></td></tr>
+</table>
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+/* ---------- KaTeX ---------- */
+document.addEventListener("DOMContentLoaded", function(){
+  const macros = {"\\SD":"\\operatorname{SD}"};
+  function doRender(){
+    if (window.renderMathInElement){
+      renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+        macros:macros, throwOnError:false, ignoredTags:["script","noscript","style","textarea","pre","code","svg"]});
+    } else setTimeout(doRender,50);
+  }
+  doRender();
+  initReveal(); initTOC(); initTheme();
+  initKL(); initCode(); initPin(); initCoins6(); initHol();
+});
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const log2 = x => Math.log(x)/Math.LN2;
+function fmt(x,d=3){ return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toString(); }
+function hbin(p){ return (p<=0||p>=1)?0:-(p*log2(p)+(1-p)*log2(1-p)); }
+function entropy(probs){ let h=0; for(const p of probs) if(p>0) h-=p*log2(p); return h; }
+
+/* ---------- step reveal ---------- */
+function initReveal(){
+  document.querySelectorAll(".reveal").forEach(box=>{
+    const steps=[...box.children];
+    let shown=1;
+    const ctl=document.createElement("div"); ctl.className="revctl";
+    const bNext=document.createElement("button"); bNext.className="pri"; bNext.textContent="Next step ▸";
+    const bAll=document.createElement("button"); bAll.textContent="Show all";
+    const bReset=document.createElement("button"); bReset.textContent="Reset";
+    const cnt=document.createElement("span"); cnt.style.cssText="font:13px Inter,sans-serif;color:var(--muted);align-self:center";
+    ctl.append(bNext,bAll,bReset,cnt); box.after(ctl);
+    function upd(){ steps.forEach((s,i)=>s.classList.toggle("hidden-step",i>=shown)); cnt.textContent=`step ${Math.min(shown,steps.length)} of ${steps.length}`; bNext.disabled=shown>=steps.length; }
+    bNext.onclick=()=>{shown=Math.min(steps.length,shown+1);upd();};
+    bAll.onclick=()=>{shown=steps.length;upd();};
+    bReset.onclick=()=>{shown=1;upd();};
+    upd();
+  });
+  window.addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
+}
+
+/* ---------- TOC highlight ---------- */
+function initTOC(){
+  const links=[...document.querySelectorAll("nav.side a")];
+  const map=new Map(); links.forEach(a=>{const id=a.getAttribute("href").slice(1); const el=$(id); if(el) map.set(el,a);});
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove("active")); const a=map.get(e.target); if(a){a.classList.add("active"); a.scrollIntoView({block:"nearest"});} } });
+  },{rootMargin:"0px 0px -75% 0px"});
+  map.forEach((a,el)=>obs.observe(el));
+}
+function initTheme(){
+  const b=$("themebtn"); if(!b) return;
+  b.onclick=()=>{
+    const r=document.documentElement; const cur=r.getAttribute("data-theme");
+    const sysDark=window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const isDark = cur ? cur==="dark" : sysDark;
+    r.setAttribute("data-theme", isDark?"light":"dark");
+  };
+}
+
+
+/* ---------- parsing ---------- */
+function parseDist(str){
+  const v=str.split(/[,\s]+/).filter(s=>s.length).map(s=>{ if(s.includes("/")){const [a,b]=s.split("/").map(Number); return a/b;} return Number(s); });
+  if(v.some(x=>!isFinite(x)||x<0)) return null;
+  const s=v.reduce((a,b)=>a+b,0); if(s<=0) return null;
+  return v.map(x=>x/s);
+}
+function KL(p,q){ let d=0; for(let i=0;i<p.length;i++){ if(p[i]>0){ if(q[i]<=0) return Infinity; d+=p[i]*log2(p[i]/q[i]); } } return d; }
+function SDist(p,q){ let s=0; for(let i=0;i<p.length;i++) s+=Math.abs(p[i]-q[i]); return s/2; }
+function fmtD(x){ return x===Infinity?"∞":fmt(x,4); }
+
+/* ---------- §1 KL calculator ---------- */
+function initKL(){
+  const P=$("klP"),Q=$("klQ"),out=$("klOut"); if(!P) return;
+  function upd(){
+    const p=parseDist(P.value), q=parseDist(Q.value);
+    if(!p||!q){ out.innerHTML='<span class="bad">Enter non-negative numbers (fractions like 1/8 are fine).</span>'; return; }
+    if(p.length!==q.length){ out.innerHTML='<span class="bad">p and q must have the same number of entries.</span>'; return; }
+    const dpq=KL(p,q), dqp=KL(q,p), sd=SDist(p,q), pin=Math.sqrt(Math.LN2/2*dpq);
+    let rows=p.map((pi,i)=>{ const t= pi===0?0:(q[i]===0?Infinity:pi*log2(pi/q[i])); return `<tr><td>${i+1}</td><td>${fmt(pi,4)}</td><td>${fmt(q[i],4)}</td><td>${t===Infinity?"∞":fmt(t,4)}</td></tr>`; }).join("");
+    out.innerHTML=`<table><tr><th>i</th><th>p<sub>i</sub></th><th>q<sub>i</sub></th><th>p<sub>i</sub> log(p<sub>i</sub>/q<sub>i</sub>)</th></tr>${rows}</table>`+
+      `<p style="margin:8px 0 0">D(p‖q) = <span class="num">${fmtD(dpq)}</span> &nbsp; D(q‖p) = <span class="num">${fmtD(dqp)}</span> &nbsp; SD(p,q) = <span class="num">${fmt(sd,4)}</span><br>`+
+      `H(p) = ${fmt(entropy(p),4)}, H(q) = ${fmt(entropy(q),4)}, H(q) − H(p) = ${fmt(entropy(q)-entropy(p),4)}<br>`+
+      `Pinsker: SD ≤ √(ln2/2 · D(p‖q)) = ${dpq===Infinity?"∞":fmt(pin,4)} ${dpq===Infinity||sd<=pin+1e-12?'<span class="good">✓</span>':'<span class="bad">✗</span>'}</p>`;
+  }
+  P.oninput=upd; Q.oninput=upd;
+  document.querySelectorAll("#klW [data-kl]").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.kl;
+    if(k==="ex8"){P.value="1/4, 1/2, 1/4, 0"; Q.value="1/2, 1/4, 1/8, 1/8";}
+    if(k==="flip"){P.value="0.99, 0.01"; Q.value="0.01, 0.99";}
+    if(k==="cond"){P.value="1/2, 1/2, 0, 0, 0, 0, 0, 0"; Q.value="1/8, 1/8, 1/8, 1/8, 1/8, 1/8, 1/8, 1/8";}
+    if(k==="near"){P.value="0.27, 0.25, 0.25, 0.23"; Q.value="1/4, 1/4, 1/4, 1/4";}
+    upd();
+  });
+  upd();
+}
+
+/* ---------- §4 wrong code ---------- */
+function initCode(){
+  const P=$("codeP"),Q=$("codeQ"),out=$("codeOut"); if(!P) return;
+  function upd(){
+    const p=parseDist(P.value), q=parseDist(Q.value);
+    if(!p||!q||p.length!==q.length){ out.innerHTML='<span class="bad">Enter two distributions with the same number of entries.</span>'; return; }
+    const L=q.map(x=>x>0?Math.ceil(log2(1/x)-1e-12):Infinity);
+    let EL=0; for(let i=0;i<p.length;i++) if(p[i]>0) EL+=p[i]*L[i];
+    let ELq=0; for(let i=0;i<q.length;i++) if(q[i]>0) ELq+=q[i]*L[i];
+    const H=entropy(p), D=KL(p,q);
+    out.innerHTML=`Code lengths ⌈log 1/q<sub>i</sub>⌉: <b>${L.map(x=>x===Infinity?"–":x).join(", ")}</b><br>`+
+      `Expected length under q: <span class="num">${fmt(ELq,4)}</span> (H(q) = ${fmt(entropy(q),4)})<br>`+
+      `Expected length under p: <span class="num">${EL===Infinity?"∞":fmt(EL,4)}</span><br>`+
+      `H(p) + D(p‖q) = ${fmt(H,4)} + ${fmtD(D)} = <span class="num">${D===Infinity?"∞":fmt(H+D,4)}</span> &nbsp; upper bound +1 = ${D===Infinity?"∞":fmt(H+D+1,4)}<br>`+
+      `Penalty vs. the best possible H(p): <span class="num">${EL===Infinity?"∞":fmt(EL-H,4)}</span> bits per symbol`;
+  }
+  P.oninput=upd; Q.oninput=upd; upd();
+}
+
+/* ---------- §7 Pinsker ---------- */
+function initPin(){
+  const A=$("pinA"),B=$("pinB"); if(!A) return;
+  function upd(){
+    const a=A.value/100, b=B.value/100; $("pinAv").textContent=a.toFixed(2); $("pinBv").textContent=b.toFixed(2);
+    const p=[a,1-a], q=[b,1-b], D=KL(p,q), sd=Math.abs(a-b), bound=Math.sqrt(Math.LN2/2*D);
+    const w=x=>Math.min(100,x*100);
+    $("pinOut").innerHTML=`SD = <span class="num">${fmt(sd,4)}</span> &nbsp; D(p‖q) = <span class="num">${fmtD(D)}</span> &nbsp; Pinsker bound √(ln2/2·D) = <span class="num">${D===Infinity?"∞":fmt(bound,4)}</span><br>`+
+      `<div class="barwrap"><span class="lbl">SD</span><span class="bar" style="width:${w(sd)*3}px;background:var(--bar1)"></span></div>`+
+      `<div class="barwrap"><span class="lbl">Pinsker bound</span><span class="bar" style="width:${D===Infinity?300:w(Math.min(bound,1))*3}px;background:var(--bar2)"></span></div>`+
+      (D===Infinity?'<span class="bad">q gives probability 0 to an outcome p can produce: D = ∞, the bound says nothing.</span>':`Ratio SD / bound = ${fmt(bound>0?sd/bound:1,3)} (1 means tight).`);
+  }
+  A.oninput=upd; B.oninput=upd; upd();
+}
+
+/* ---------- §8 biased coin ---------- */
+function initCoins6(){
+  const M=$("coinM"),E=$("coinE"),T=$("coinT"); if(!M) return;
+  function lab(){ $("coinMv").textContent=M.value; $("coinEv").textContent=(E.value/100).toFixed(2); $("coinTv").textContent=T.value;
+    const m=+M.value, e=E.value/100, d=KL([.5,.5],[.5+e,.5-e]);
+    $("coinOut").innerHTML=`Total flips t = m·T = <span class="num">${m*T.value}</span>. &nbsp; m/ε² = ${fmt(m/(e*e),1)}, &nbsp; m·log₂m/ε² = ${fmt(m*log2(m)/(e*e),1)}.<br>Evidence per flip of the biased coin: D(½‖½+ε) = ${fmt(d,4)} bits (≈ (2/ln2)·ε² = ${fmt(2/Math.LN2*e*e,4)}).<br><i>Press “Run” to simulate.</i>`; }
+  function run(){
+    const m=+M.value, e=E.value/100, Tn=+T.value, trials=400; let ok=0;
+    for(let r=0;r<trials;r++){
+      const bi=Math.floor(Math.random()*m); let best=-1, bestc=-1, ties=0;
+      for(let c=0;c<m;c++){ const pr=c===bi?0.5+e:0.5; let h=0; for(let k=0;k<Tn;k++) if(Math.random()<pr) h++;
+        if(h>best){best=h;bestc=c;ties=1;} else if(h===best){ ties++; if(Math.random()<1/ties) bestc=c; } }
+      if(bestc===bi) ok++;
+    }
+    lab(); $("coinOut").innerHTML+=`<br>Success rate over ${trials} trials: <span class="num ${ok/trials>=2/3?"good":"bad"}">${fmt(ok/trials,3)}</span> ${ok/trials>=2/3?"(≥ 2/3)":"(below 2/3)"}`;
+  }
+  [M,E,T].forEach(x=>x.oninput=lab); $("coinRun").onclick=run; lab();
+}
+
+/* ---------- §9 Corollary 13 ---------- */
+function initHol(){
+  const K=$("holK"),B=$("holB"); if(!K) return;
+  function upd(){ const k=+K.value,b=+B.value; $("holKv").textContent=k; $("holBv").textContent=b;
+    const avg=Math.sqrt(b/k), tot=Math.sqrt(k*b);
+    $("holOut").innerHTML=`Σ<sub>j</sub> SD² ≤ log(1/Pr[W]) = <span class="num">${b}</span><br>Σ<sub>j</sub> SD ≤ √(k·b) = <span class="num">${fmt(tot,3)}</span><br>Average SD over coordinates ≤ √(b/k) = <span class="num">${fmt(avg,3)}</span> ${avg>=1?'<span class="bad">(≥ 1: no information)</span>':""}<br>`+
+      `<div class="barwrap"><span class="lbl">average-SD bound</span><span class="bar" style="width:${Math.min(1,avg)*300}px"></span></div>`;
+  }
+  K.oninput=upd; B.oninput=upd; upd();
+}
+</script>
+</body>
+</html>

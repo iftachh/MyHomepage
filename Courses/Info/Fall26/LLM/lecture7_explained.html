@@ -1,0 +1,1394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 7 Explained</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --fg:#1d1d22; --muted:#5d6068; --line:#e3e1da;
+  --accent:#3b3fb6;
+  --orig-bg:#eef0fb; --orig-bd:#3b3fb6; --orig-h:#d9dcf6;
+  --mot-bg:#e9f3fb; --mot-bd:#1f78b4;
+  --int-bg:#fff6dd; --int-bd:#c98a00;
+  --stp-bg:#e7f6f2; --stp-bd:#138a72;
+  --try-bg:#f3eefc; --try-bd:#7b4fc9;
+  --chk-bg:#edf7ea; --chk-bd:#3a8a2f;
+  --wrn-bg:#fdeeea; --wrn-bd:#c2410c;
+  --code-bg:#f2f1ec;
+  --bar1:#3b3fb6; --bar2:#c98a00; --bar3:#138a72;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16171b; --panel:#1e2026; --fg:#e7e7ea; --muted:#a3a6ad; --line:#33363e;
+    --accent:#9ea2ff;
+    --orig-bg:#1f2238; --orig-bd:#8a8ef5; --orig-h:#2a2e4d;
+    --mot-bg:#17283a; --mot-bd:#5aa9e6;
+    --int-bg:#2e2715; --int-bd:#e0b040;
+    --stp-bg:#142c27; --stp-bd:#3cc3a3;
+    --try-bg:#261f36; --try-bd:#b08cf0;
+    --chk-bg:#1a2b18; --chk-bd:#7ccf6c;
+    --wrn-bg:#33201a; --wrn-bd:#f08a5d;
+    --code-bg:#2a2c33;
+    --bar1:#8a8ef5; --bar2:#e0b040; --bar3:#3cc3a3;
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#16171b; --panel:#1e2026; --fg:#e7e7ea; --muted:#a3a6ad; --line:#33363e;
+    --accent:#9ea2ff;
+    --orig-bg:#1f2238; --orig-bd:#8a8ef5; --orig-h:#2a2e4d;
+    --mot-bg:#17283a; --mot-bd:#5aa9e6;
+    --int-bg:#2e2715; --int-bd:#e0b040;
+    --stp-bg:#142c27; --stp-bd:#3cc3a3;
+    --try-bg:#261f36; --try-bd:#b08cf0;
+    --chk-bg:#1a2b18; --chk-bd:#7ccf6c;
+    --wrn-bg:#33201a; --wrn-bd:#f08a5d;
+    --code-bg:#2a2c33;
+    --bar1:#8a8ef5; --bar2:#e0b040; --bar3:#3cc3a3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:16px}
+body{margin:0; background:var(--bg); color:var(--fg);
+  font-family:"Source Serif 4", Georgia, "Times New Roman", serif; font-size:18px; line-height:1.62;}
+h1,h2,h3,h4,.ui,button,summary,.tag,.side,table,label,select,input{font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif}
+.layout{display:grid; grid-template-columns:280px minmax(0,1fr); gap:0; max-width:1240px; margin:0 auto}
+nav.side{position:sticky; top:0; align-self:start; height:100vh; overflow-y:auto; padding:22px 16px 40px 22px;
+  border-right:1px solid var(--line); font-size:14px; line-height:1.45}
+nav.side .brand{font-weight:700; font-size:15px; margin-bottom:4px}
+nav.side .sub{color:var(--muted); font-size:12.5px; margin-bottom:14px}
+nav.side a{color:var(--fg); text-decoration:none; display:block; padding:3px 8px; border-radius:6px}
+nav.side a:hover{background:var(--orig-bg)}
+nav.side a.active{background:var(--orig-h); color:var(--accent); font-weight:600}
+nav.side .part{margin:14px 0 4px; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:700}
+nav.side .l2{padding-left:22px; font-size:13px; color:var(--muted)}
+nav.side .l2.active{color:var(--accent)}
+.themebtn{margin-top:16px; font-size:12px; padding:5px 10px}
+main{padding:28px 32px 120px; min-width:0}
+.col{max-width:800px; margin:0 auto}
+header.top h1{font-size:34px; line-height:1.2; margin:0 0 6px; color:var(--accent)}
+header.top .meta{color:var(--muted); font-size:15px; font-family:Inter,sans-serif}
+h2.part{font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:70px 0 0; border-top:3px solid var(--accent); padding-top:10px}
+h2.sec{font-size:28px; margin:12px 0 10px; line-height:1.25}
+h3{font-size:21px; margin:38px 0 8px}
+h4{font-size:17px; margin:22px 0 6px}
+p{margin:10px 0}
+a{color:var(--accent)}
+.box{border-left:5px solid; border-radius:8px; padding:12px 18px 12px; margin:18px 0; background:var(--panel)}
+.box > .tag{display:inline-block; font-size:12.5px; font-weight:700; letter-spacing:.02em; margin-bottom:4px}
+.box.orig{background:var(--orig-bg); border-color:var(--orig-bd); box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.box.orig > .tag{color:var(--orig-bd)}
+.box.orig .slide{float:right; font-family:Inter,sans-serif; font-size:12px; color:var(--muted); background:var(--orig-h); padding:2px 8px; border-radius:20px}
+.box.mot{background:var(--mot-bg); border-color:var(--mot-bd)} .box.mot>.tag{color:var(--mot-bd)}
+.box.int{background:var(--int-bg); border-color:var(--int-bd)} .box.int>.tag{color:var(--int-bd)}
+.box.stp{background:var(--stp-bg); border-color:var(--stp-bd)} .box.stp>.tag{color:var(--stp-bd)}
+.box.try{background:var(--try-bg); border-color:var(--try-bd)} .box.try>.tag{color:var(--try-bd)}
+.box.chk{background:var(--chk-bg); border-color:var(--chk-bd)} .box.chk>.tag{color:var(--chk-bd)}
+.box.wrn{background:var(--wrn-bg); border-color:var(--wrn-bd)} .box.wrn>.tag{color:var(--wrn-bd)}
+.thm{background:var(--panel); border:1px solid var(--line); border-radius:8px; margin:10px 0; overflow:hidden}
+.thm .th{background:var(--orig-h); padding:5px 14px; font-family:Inter,sans-serif; font-weight:700; font-size:15px; color:var(--orig-bd)}
+.thm .tb{padding:8px 14px; font-style:italic}
+.thm.alg .th{background:#d7eedb; color:#2c7a3a}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .thm.alg .th{background:#1f3a24; color:#8fd89b} }
+:root[data-theme="dark"] .thm.alg .th{background:#1f3a24; color:#8fd89b}
+.thm.alg .tb{font-style:normal}
+ul.sl{padding-left:22px; margin:6px 0} ul.sl li{margin:4px 0}
+ul.sl li::marker{content:"▶  "; color:var(--orig-bd); font-size:.8em}
+.mathblock{overflow-x:auto; overflow-y:hidden; padding:2px 0}
+.katex{font-size:1.08em}
+.katex-display{margin:.6em 0}
+ul.sl li.mo::marker{content:""}
+.deriv{margin:10px 0; display:flex; flex-direction:column; gap:6px}
+.dl{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:14px; align-items:center;
+  background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 12px}
+.dl .dm{overflow-x:auto; overflow-y:hidden}
+.dl .dw{font-size:14.5px; color:var(--muted); font-family:Inter,sans-serif; line-height:1.4}
+.dl .dw b{color:var(--fg)}
+.dl.key{border:2px solid var(--int-bd)}
+.keyidea{font-family:Inter,sans-serif; font-size:14.5px; background:var(--int-bg); border:1px dashed var(--int-bd); border-radius:8px; padding:8px 12px; margin:10px 0}
+.revctl{display:flex; gap:8px; flex-wrap:wrap; margin-top:6px}
+button{font-size:13.5px; border:1px solid var(--line); background:var(--panel); color:var(--fg); padding:6px 12px; border-radius:7px; cursor:pointer}
+button:hover{border-color:var(--accent); color:var(--accent)}
+button.pri{background:var(--accent); color:#fff; border-color:var(--accent)}
+button.pri:hover{opacity:.9; color:#fff}
+.hidden-step{display:none !important}
+details{margin:8px 0; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 12px}
+details summary{cursor:pointer; font-weight:600; font-size:15px}
+details[open] summary{margin-bottom:6px}
+.q{margin:10px 0 4px; font-weight:600}
+.legend{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:14px 0}
+.legend .box{margin:0; padding:8px 12px; font-size:14.5px; font-family:Inter,sans-serif; line-height:1.4}
+figure{margin:14px 0; text-align:center}
+figure svg{max-width:100%; height:auto}
+figcaption{font-size:13.5px; color:var(--muted); font-family:Inter,sans-serif; margin-top:4px}
+.widget{font-family:Inter,sans-serif; font-size:14.5px}
+.widget .row{display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin:8px 0}
+.widget input[type=range]{width:180px; accent-color:var(--try-bd)}
+.widget .out{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin-top:8px}
+.widget table{border-collapse:collapse; width:100%; font-size:14px}
+.widget td,.widget th{border-bottom:1px solid var(--line); padding:4px 6px; text-align:left}
+.num{font-variant-numeric:tabular-nums; font-weight:600}
+.good{color:var(--chk-bd)} .bad{color:var(--wrn-bd)}
+.barwrap{display:flex; align-items:center; gap:8px; margin:4px 0}
+.barwrap .lbl{width:170px; flex:none}
+.barwrap .bar{height:16px; border-radius:4px; background:var(--bar1); transition:width .25s}
+.adj{border-collapse:collapse} .adj td,.adj th{border:1px solid var(--line); width:30px; height:28px; text-align:center; padding:0}
+.adj td.diag{background:var(--code-bg)}
+.trace{font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12.5px; background:var(--code-bg); border-radius:8px; padding:8px 10px; max-height:280px; overflow:auto; white-space:pre; line-height:1.35}
+code{font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.88em; background:var(--code-bg); padding:1px 5px; border-radius:4px}
+table.cov{border-collapse:collapse; width:100%; font-size:14px}
+table.cov th, table.cov td{border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top}
+table.cov th{background:var(--orig-h)}
+.pill{display:inline-block; font-family:Inter,sans-serif; font-size:11.5px; font-weight:700; padding:1px 8px; border-radius:20px; background:var(--wrn-bg); color:var(--wrn-bd); border:1px solid var(--wrn-bd); vertical-align:middle}
+.toc-mobile{display:none}
+@media (max-width: 1000px){
+  .layout{grid-template-columns:1fr}
+  nav.side{display:none}
+  .toc-mobile{display:block}
+  main{padding:18px 16px 80px}
+  .dl{grid-template-columns:1fr; gap:4px}
+  body{font-size:17px}
+}
+@media print{
+  nav.side,.toc-mobile,.revctl,.themebtn,.noprint{display:none !important}
+  .layout{display:block}
+  main{padding:0}
+  body{background:#fff; color:#000; font-size:11.5pt}
+  .hidden-step{display:grid !important}
+  .box,.thm,.dl,figure{break-inside:avoid}
+  h2.part{break-before:page}
+  details{border:none; padding:0}
+  details > *{display:block}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="toc">
+  <div class="brand">Lecture 7, explained</div>
+  <div class="sub">Information Complexity &amp; Communication Lower Bounds</div>
+  <a href="#howto">How to use this page</a>
+  <a href="#toolkit">Toolkit refresher</a>
+  <div class="part">Part I · Communication Complexity</div>
+  <a href="#s1">1 · Deterministic Protocols</a>
+  <a class="l2" href="#s1-proto">Two-party protocols</a>
+  <a class="l2" href="#s1-cc">Communication complexity</a>
+  <a class="l2" href="#s1-ex">Examples</a>
+  <a class="l2" href="#s1-rect">Rectangles</a>
+  <a class="l2" href="#s1-eq">Equality is hard</a>
+  <a href="#s2">2 · Randomized Protocols</a>
+  <a class="l2" href="#s2-def">Randomized protocols</a>
+  <a class="l2" href="#s2-rect">Rectangles, randomized</a>
+  <a class="l2" href="#s2-coins">Independence of coins</a>
+  <a class="l2" href="#s2-cc">R<sub>ε</sub> and R<sup>pub</sup><sub>ε</sub></a>
+  <a class="l2" href="#s2-eq">Equality, revisited</a>
+  <a class="l2" href="#s2-other">Other examples</a>
+  <div class="part">Part II · Information Complexity</div>
+  <a href="#ic">Information cost</a>
+  <a class="l2" href="#ic-def">Definition 11</a>
+  <a class="l2" href="#ic-cc">IC ≤ IC<sup>ext</sup> ≤ CC</a>
+  <a class="l2" href="#ic-fact">A useful fact</a>
+  <a class="l2" href="#ic-prod">Product distributions</a>
+  <a class="l2" href="#ic-fn">Information complexity</a>
+  <a href="#s3">3 · Equality</a>
+  <a class="l2" href="#s3-ext">External: n bits</a>
+  <a class="l2" href="#s3-int">Internal: O(1) bits</a>
+  <a href="#s4">4 · Information Cost of AND</a>
+  <a class="l2" href="#s4-bound">The bound</a>
+  <a class="l2" href="#s4-reduce">Reducing to D<sub>X</sub>, D<sub>Y</sub></a>
+  <a class="l2" href="#s4-good">Good transcripts</a>
+  <a class="l2" href="#s4-bad">Bad transcripts</a>
+  <a href="#s5">5 · Additivity</a>
+  <a class="l2" href="#s5-task">The task f<sup>n</sup></a>
+  <a class="l2" href="#s5-embed">Embedding one copy</a>
+  <a class="l2" href="#s5-proto">Protocol 20</a>
+  <a class="l2" href="#s5-ic">Claim 21</a>
+  <a class="l2" href="#s5-add">Corollary 22</a>
+  <a href="#s6">6 · Disjointness</a>
+  <div class="part">Back matter</div>
+  <a href="#notes">Notes on the slides</a>
+  <a href="#resources">Further resources</a>
+  <a href="#coverage">Slide-by-slide coverage</a>
+  <button class="themebtn" id="themebtn">Toggle dark / light</button>
+</nav>
+
+<main>
+<div class="col">
+
+<header class="top">
+  <h1>Lecture 7: Information Complexity and Communication Lower Bounds</h1>
+  <div class="meta">Application of Information Theory · Iftach Haitner (TAU) · December 14, 2026 · Based on lecture notes by Rotem Oshman · A self-study companion to the handout slides (42 slides)</div>
+</header>
+
+<details class="toc-mobile"><summary>Contents</summary>
+  <p class="ui" style="font-size:14px;line-height:1.8">
+  <a href="#howto">How to use</a> · <a href="#toolkit">Toolkit</a> · <a href="#s1">1 Deterministic</a> · <a href="#s2">2 Randomized</a> · <a href="#ic">Information cost</a> · <a href="#s3">3 Equality</a> · <a href="#s4">4 AND</a> · <a href="#s5">5 Additivity</a> · <a href="#s6">6 Disjointness</a> · <a href="#notes">Notes on the slides</a> · <a href="#resources">Resources</a> · <a href="#coverage">Coverage</a>
+  </p>
+</details>
+
+<section id="howto">
+<h3>How to use this page</h3>
+<p>Everything that appears on the slides is shown inside a <b>blue “📘 From the slides”</b> box, tagged with its slide number, using the slides' notation, so you can read along with the PDF. Everything else is added material, and each kind has its own colour:</p>
+<div class="legend">
+  <div class="box orig"><span class="tag">📘 From the slides</span><br>Original content, with its slide number. Statements are not changed.</div>
+  <div class="box mot"><span class="tag">🎯 Motivation</span><br>Why we care, before the formal content.</div>
+  <div class="box int"><span class="tag">💡 Intuition</span><br>Plain language, analogies, small examples with numbers.</div>
+  <div class="box stp"><span class="tag">🔍 Step-by-step</span><br>Each derivation one line at a time, with the reason for each step.</div>
+  <div class="box try"><span class="tag">🧪 Try it</span><br>Interactive widgets. Change the parameters and watch what happens.</div>
+  <div class="box chk"><span class="tag">✅ Check yourself</span><br>Short questions. Answers are hidden until you open them.</div>
+  <div class="box wrn"><span class="tag">⚠️ Note on the slides</span><br>Places where a slide is ambiguous, seems to have a typo, or leaves a question open.</div>
+</div>
+<p>Long proofs are revealed <b>one step at a time</b>. Click “Next step”, or “Show all” to see the whole proof. When you print the page, every step and every answer is shown.</p>
+<p>The handout's title slide calls this “Lecture 16” (see the <a href="#notes">notes</a>). It is the communication-complexity lecture, file L7_CC.</p>
+</section>
+
+<section id="toolkit">
+<div class="box int"><span class="tag">💡 Toolkit refresher (not on the slides): what you need from Lectures 2 and 6</span>
+<p>All logarithms are base 2.</p>
+<ol>
+<li><b>Conditional mutual information.</b> \(I(A;B\mid C)=H(A\mid C)-H(A\mid B,C)\ge0\), and \(I(A;B\mid C)=\mathsf E_{c\leftarrow C}\,I(A;B\mid C=c)\). It is 0 iff \(A\) and \(B\) are independent given \(C\).</li>
+<li><b>Chain rule for mutual information.</b> \(I(A;BC)=I(A;B)+I(A;C\mid B)\). Expanding the same quantity in two orders and comparing is the most common trick in this lecture (Fact 13, Claim 21).</li>
+<li><b>Functions don't add information.</b> If \(B=g(A,C)\), then \(I(B;D\mid A,C)=0\) for any \(D\).</li>
+<li><b>Bounds.</b> \(I(A;B)\le H(A)\le\log|\mathrm{Supp}(A)|\). For a prefix-free set of strings, \(H\le\) the expected length (Kraft).</li>
+<li><b>Mutual information as expected divergence</b> (Lecture 6, Claim 2): \(I(X;\Pi)=\mathsf E_{t\leftarrow\Pi}\,D\big(p_{X|\Pi=t}\,\|\,p_X\big)\): how far the posterior on \(X\) moves from the prior, on average. §4 is built on this.</li>
+</ol>
+<p>The plan of the lecture in one line: <i>communication \(\ge\) information</i>; information is easier to analyse (it has a chain rule and adds up over independent copies), so lower-bound information instead.</p>
+</div>
+</section>
+
+<!-- ===================== PART I ===================== -->
+<h2 class="part" id="part1">Part I · Communication Complexity <span style="float:right;font-weight:400">slide 2</span></h2>
+
+<section id="s1">
+<h2 class="sec">Section 1 · Deterministic Protocols</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 3–8</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>Data is often split between parties: two data centres, two halves of a streaming input, two processors. Communication complexity asks for the <b>minimum number of bits</b> they must exchange to compute a joint function, with unlimited local computation. It is one of the few models where we can prove strong, unconditional lower bounds, and those lower bounds transfer to streaming algorithms, circuit depth, data structures and more. This lecture shows how information theory proves such bounds.</p>
+</div>
+
+<h3 id="s1-proto">Two-party protocols</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 4</span>
+<p><b>(Deterministic) Two-party protocols</b></p>
+<ul class="sl">
+<li><b>Alice</b> (\(\mathsf A\)) holds an input \(x\in\mathcal X\), and <b>Bob</b> (\(\mathsf B\)) holds an input \(y\in\mathcal Y\)</li>
+<li>Want to compute \(f(x,y)\), for (deterministic) \(f\colon\mathcal X\times\mathcal Y\mapsto\mathcal Z\)</li>
+<li>They <b>communicate in turns</b>, following a deterministic <b>protocol</b> \(\pi\):
+<ul class="sl">
+<li>In round \(i\), the speaking party sends a <b>bit</b> \(m_i\) that is a function of its input and of the previous messages \(m_{&lt;i}=(m_1,\ldots,m_{i-1})\).</li>
+<li>The messages so far also determine whether the protocol ended.</li>
+<li>Convention: \(\mathsf A\) sends <b>odd</b> messages</li>
+</ul></li>
+<li><b>Transcript</b>: \(\Pi(x,y)=m_1m_2\ldots m_\ell\) &nbsp; (all messages sent on input \((x,y)\))</li>
+<li><b>Output</b> \(\pi(x,y)\): determined by the transcript &nbsp; (both parties know it)</li>
+<li>\(\pi\) <b>computes</b> \(f\) if \(\pi(x,y)=f(x,y)\) for every \((x,y)\in\mathcal X\times\mathcal Y\)</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition: a protocol is a binary tree</span>
+<p>Picture a binary tree. Each internal node is owned by Alice or Bob (alternating, by the convention) and has a rule “go left or right”, which depends only on the owner's input. The players start at the root and walk down; the path they take <i>is</i> the transcript, and each leaf is labelled with an output. Since the messages so far decide when to stop, the set of possible transcripts is <b>prefix-free</b> (no transcript is the beginning of another).</p>
+<p>Two small points: “Alice sends odd messages” costs nothing, since a party that wants to send two bits in a row can be given a dummy bit by the other side (at most doubling the length). And “both parties know the output” is free too: it is a function of the transcript, which both of them see.</p>
+</div>
+
+<h3 id="s1-cc">Communication complexity</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 5</span>
+<p><b>Communication complexity</b></p>
+<div class="thm"><div class="th">Definition 1 (Communication complexity)</div><div class="tb">
+<ul style="margin:0"><li>\(\CC(\pi):=\max_{(x,y)}|\Pi(x,y)|\)</li>
+<li>\(\Dcc(f):=\min\{\CC(\pi)\colon\pi\text{ is a deterministic protocol computing }f\}\)</li></ul></div></div>
+<p>The question: Determine \(\Dcc(f)\)</p>
+<ul class="sl">
+<li>Trivial protocol: \(\mathsf A\) sends \(x\), and \(\mathsf B\) replies with \(f(x,y)\)<br>
+\(\implies\) \(\Dcc(f)\le\lceil\log|\mathcal X|\rceil+\lceil\log|\mathcal Z|\rceil\) &nbsp; (\(=n+1\) for \(\mathcal X=\{0,1\}^n\) and Boolean \(f\))</li>
+<li>\(\pi\) has at most \(2^{\CC(\pi)}\) full transcripts</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Why at most \(2^{\CC(\pi)}\) transcripts</span>
+<p>Transcripts are the leaves of a binary tree of depth \(\le\CC(\pi)\), and such a tree has at most \(2^{\CC(\pi)}\) leaves. (Equivalently: a prefix-free set of binary strings of length \(\le C\) has at most \(2^C\) elements.) This simple counting fact is how every lower bound in Section 1 ends: show the protocol needs many distinct transcripts.</p>
+</div>
+
+<h3 id="s1-ex">Examples</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 6</span>
+<p><b>Examples</b></p>
+<p>Inputs \(x,y\in\{0,1\}^n\), viewed also as subsets of \([n]\).</p>
+<ul class="sl">
+<li>Parity: \(\textsc{Par}_n(x,y):=\bigoplus_ix_i\oplus\bigoplus_iy_i\)<br>
+\(\mathsf A\) sends \(\bigoplus_ix_i\), and \(\mathsf B\) replies with the output: \(\Dcc(\textsc{Par}_n)\le2\)</li>
+<li>Threshold: \(\textsc{Th}_n(x,y)=1\iff|x|+|y|\ge n\)<br>
+\(\mathsf A\) sends \(|x|\), and \(\mathsf B\) replies with the output: \(\Dcc(\textsc{Th}_n)\le\lceil\log(n+1)\rceil+1\)</li>
+<li>Equality: \(\EQ_n(x,y)=1\iff x=y\)<br>
+Trivial protocol: \(\Dcc(\EQ_n)\le n+1\). <b>Can we do better?</b></li>
+<li>Disjointness: \(\DISJ_n(x,y)=1\iff x\cap y=\emptyset\)<br>
+Trivial protocol: \(\Dcc(\DISJ_n)\le n+1\). <b>Can we do better?</b></li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 What makes Parity and Threshold cheap</span>
+<p>Both functions depend on \(x\) only through a short <b>summary</b>: one bit for Parity, the number \(|x|\in\{0,\dots,n\}\) for Threshold. Alice sends the summary. Equality and Disjointness have no short summary: every bit of \(x\) matters. The next two slides turn this intuition into a proof for deterministic protocols. (Here \(|x|\) is the number of ones in \(x\), i.e. the size of the set.)</p>
+</div>
+
+<h3 id="s1-rect">Rectangles</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 7</span>
+<p><b>Rectangles</b></p>
+<div class="thm"><div class="th">Claim 2</div><div class="tb">Let \(\pi\) be a deterministic protocol. For every transcript \(t\), the set \(\{(x,y)\colon\Pi(x,y)=t\}\) is a <b>rectangle</b> \(\mathcal A_t\times\mathcal B_t\).</div></div>
+<ul class="sl">
+<li>\(\mathcal A_t\) — the inputs \(x\) for which \(\mathsf A\)'s messages in \(t\) are consistent with \(x\):<br>for every odd \(i\), \(\mathsf A\) sends \(m_i\) on input \(x\) and history \(m_{&lt;i}\)</li>
+<li>\(\mathcal B_t\) — defined analogously for \(\mathsf B\)</li>
+<li>Holds also for partial transcripts</li>
+<li><b>Proof</b> By induction on the rounds: \(\Pi(x,y)=t\iff x\in\mathcal A_t\text{ and }y\in\mathcal B_t\) &nbsp; \(\square\)</li>
+<li>Hence, \(\Pi(x,y)=\Pi(x',y')=t\implies\Pi(x,y')=\Pi(x',y)=t\)</li>
+<li>\(\implies\) \(f\) is <b>constant</b> on each such rectangle</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step: the induction</span>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">Claim for prefixes: \(\Pi_{\le r}(x,y)=m_{\le r}\iff x\in\mathcal A_{m_{\le r}}\wedge y\in\mathcal B_{m_{\le r}}\)</div><div class="dw">We prove the stronger statement for every prefix (“holds also for partial transcripts”).</div></div>
+ <div class="dl"><div class="dm">\(r=0\): the empty prefix; \(\mathcal A=\mathcal X\), \(\mathcal B=\mathcal Y\)</div><div class="dw">Base case.</div></div>
+ <div class="dl"><div class="dm">Round \(r\) odd: \(m_r\) is a function of \((x,m_{&lt;r})\)</div><div class="dw">Alice speaks. Given that the history so far is \(m_{&lt;r}\), the next bit equals \(m_r\) iff \(x\) passes one more test. So \(\mathcal A\) shrinks, \(\mathcal B\) stays.</div></div>
+ <div class="dl"><div class="dm">Round \(r\) even: symmetric</div><div class="dw">Bob speaks; only \(\mathcal B\) shrinks.</div></div>
+ <div class="dl key"><div class="dm">Rectangle ⇒ “cross pairs” share the transcript</div><div class="dw">If \(x,x'\in\mathcal A_t\) and \(y,y'\in\mathcal B_t\), then \((x,y')\) and \((x',y)\) are in \(\mathcal A_t\times\mathcal B_t\) too. The output is a function of \(t\), and \(\pi\) is correct, so \(f\) takes one value on the whole rectangle.</div></div>
+</div>
+</div>
+
+<h3 id="s1-eq">Equality is hard</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 8</span>
+<p><b>Equality is hard</b></p>
+<div class="thm"><div class="th">Theorem 3</div><div class="tb">\(\Dcc(\EQ_n)=n+1\).</div></div>
+<ul class="sl">
+<li>Let \(\pi\) compute \(\EQ_n\), and assume \(\Pi(x,x)=\Pi(x',x')=t\) for some \(x\ne x'\)</li>
+<li>By Claim 2, \(\Pi(x,x')=t\), and thus \(\pi(x,x')=\pi(x,x)=1\). A contradiction!</li>
+<li>Hence, the \(2^n\) inputs \((x,x)\) yield <b>distinct</b> transcripts, all with output \(1\)</li>
+<li>At least one more transcript has output \(0\)</li>
+<li>\(\implies\) \(2^n+1\le\#\text{transcripts}\le2^{\CC(\pi)}\), and thus \(\CC(\pi)\ge n+1\) &nbsp; \(\square\)</li>
+<li>The same (“fooling set”) argument gives \(\Dcc(\DISJ_n)=n+1\) &nbsp; (use the pairs \((x,\overline x)\))</li>
+</ul>
+</div>
+
+<div class="box try"><span class="tag">🧪 Try it: fooling sets in the input matrix</span>
+<div class="widget" id="foolW">
+<p style="margin-top:0">The matrix has a row for each \(x\) and a column for each \(y\) (\(n=3\)). Green cells are 1-inputs. Highlighted cells form the fooling set. Click two highlighted cells: the “cross” cells \((x,y')\) and \((x',y)\) appear, and at least one of them has the wrong value, so the two highlighted cells cannot share a transcript.</p>
+<div class="row"><button data-fool="eq" class="pri">Equality</button><button data-fool="disj">Disjointness</button></div>
+<div id="foolGrid" style="overflow-x:auto"></div>
+<div class="out" id="foolOut"></div>
+</div>
+</div>
+
+<div class="box int"><span class="tag">💡 The Disjointness fooling set</span>
+<p>Take the pairs \((x,\overline x)\), where \(\overline x\) is the complement set. Each is disjoint, so \(\DISJ_n=1\). For two different sets \(x\ne x'\), some element is in one and not the other, say \(i\in x\setminus x'\). Then \(i\in\overline{x'}\), so the cross pair \((x,\overline{x'})\) intersects and \(\DISJ_n=0\). The same argument as for Equality now gives \(2^n+1\) transcripts.</p>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">1. Why does the proof need “at least one more transcript has output 0”, and why does that give \(n+1\) rather than \(n\)?</p>
+<details><summary>Show answer</summary>The \(2^n\) diagonal transcripts all output 1, but \(\EQ_n\) also takes the value 0, so some other transcript exists. With \(2^n+1\) transcripts, \(2^{\CC}\ge2^n+1\) forces \(\CC\ge n+1\) (since \(\CC\) is an integer).</details>
+<p class="q">2. Find a large fooling set for \(\textsc{Th}_n\). What lower bound does it give?</p>
+<details><summary>Show answer</summary>Take \(x_k=1^k0^{n-k}\) and \(y_k=1^{n-k}0^k\), for \(k=0,\dots,n\): \(|x_k|+|y_k|=n\), so the value is 1. For \(k&lt;k'\), \(|x_k|+|y_{k'}|=n-(k'-k)&lt;n\), so a cross pair has value 0. That gives \(n+1\) distinct 1-transcripts, so \(\Dcc(\textsc{Th}_n)\ge\log(n+1)\): the protocol of slide 6 is essentially optimal.</details>
+</div>
+</section>
+
+<!-- ===================== SECTION 2 ===================== -->
+<section id="s2">
+<h2 class="sec">Section 2 · Randomized Protocols</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 9–15</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>If the parties may flip coins and err with small probability, some problems become dramatically cheaper. Equality drops from \(n+1\) bits to a constant. But the rectangle argument of Section 1 then breaks: a transcript no longer determines the answer. We need a new tool to show that Disjointness stays hard, and that tool is information.</p>
+</div>
+
+<h3 id="s2-def">Randomized protocols</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 10</span>
+<p><b>Randomized protocols</b></p>
+<ol>
+<li>The parties may also use random coins:
+<ul><li><b>Private</b> coins: \(r_{\mathsf A}\) (\(\mathsf A\)'s) and \(r_{\mathsf B}\) (\(\mathsf B\)'s)</li>
+<li><b>Public</b> coins: \(r\) (seen by both parties)</li></ul></li>
+<li>They are sampled <b>independently</b>, we let \(R_{\mathsf A}\), \(R_{\mathsf B}\) and \(R\) denote their value</li>
+<li>Message \(m_i\) is a function of the speaker's input, its private coins, the public coins, and \(m_{&lt;i}\)</li>
+<li>The transcript \(\Pi=\Pi(x,y)\) is a <b>random variable</b>, a function of \((x,y,R_{\mathsf A},R_{\mathsf B},R)\)</li>
+<li>The output \(\pi(x,y)\) is a random variable as well (determined by \(\Pi(x,y)\))</li>
+<li>\(\pi\) computes \(f\) with <b>(worst-case) error</b> \(\varepsilon\):<br>\(\Pr[\pi(x,y)\ne f(x,y)]\le\varepsilon\) for <b>every</b> \((x,y)\)</li>
+<li>\(\CC(\pi)\): The maximal transcript length, over all inputs <b>and</b> all coin values</li>
+</ol>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition</span>
+<p>Fix the coins, and you get a deterministic protocol. So a randomized protocol is a <i>random choice among deterministic protocols</i>. Private coins mean each party has its own source of randomness; public coins mean they share a random string for free (for example, a common seed agreed in advance). “Worst-case error” is important: the guarantee must hold for every input pair, and the probability is only over the coins. Later (Definition 15, Theorem 18) this is exactly what lets us use inputs that have probability 0 under the input distribution.</p>
+</div>
+
+<h3 id="s2-rect">Rectangles for randomized protocols</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 11</span>
+<p><b>Rectangles</b></p>
+<div class="thm"><div class="th">Claim 4</div><div class="tb">Let \(\pi\) be randomized protocol with <b>no</b> public coins.<br>
+\(\Pi^{xy}(t=m_1m_2\ldots m_\ell):=\Pr[\Pi(x,y)=t]=a_x(t)\cdot b_y(t)\)
+<ul style="margin:0;list-style:none;padding-left:10px"><li>\(a_x(t):=\prod_{i\text{ odd}}\Pr[\mathsf A(x)\text{ sends }m_i\mid m_{&lt;i}]\)</li>
+<li>\(b_y(t):=\prod_{i\text{ even}}\Pr[\mathsf B(y)\text{ sends }m_i\mid m_{&lt;i}]\)</li></ul></div></div>
+<ul class="sl">
+<li>Generalizes Claim 2: for deterministic protocols, \(a_x(t),b_y(t)\in\{0,1\}\)</li>
+<li>If \(\Pi^{x,y}(t)&gt;0\) and \(\Pi^{x',y'}(t)&gt;0\), then \(\Pi^{x,y'}(t)&gt;0\) and \(\Pi^{x',y}(t)&gt;0\)</li>
+<li class="mo"><div class="thm"><div class="th">Corollary 5</div><div class="tb">If \((X,Y)\) are drawn from a <b>product</b> distribution \(\mu=\mu_X\times\mu_Y\), then \(X\) and \(Y\) are <b>independent</b> given any partial transcript.</div></div></li>
+<li><b>Proof</b> \(\Pr[X=x,Y=y\mid\Pi_{\le j}=t]=\frac{\mu_X(x)a_x(t)}{\alpha(t)}\cdot\frac{\mu_Y(y)b_y(t)}{\beta(t)}\),<br>
+for \(\alpha(t):=\sum_{x'}\mu_X(x')a_{x'}(t)\) and \(\beta(t):=\sum_{y'}\mu_Y(y')b_{y'}(t)\) &nbsp; \(\square\)</li>
+<li>Applicable to protocols with <b>fixed</b> public coins</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step: why the probability factors</span>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">\(\Pr[\Pi=t]=\prod_{i=1}^\ell\Pr[m_i\text{ sent}\mid m_{&lt;i}]\)</div><div class="dw">Chain rule of probability, round by round.</div></div>
+ <div class="dl"><div class="dm">odd \(i\): the factor depends only on \(x\) (and \(m_{&lt;i}\))</div><div class="dw">Alice's message uses her input and her private coins. Private coins are independent of Bob's, so given the history the factor is a function of \(x\) alone.</div></div>
+ <div class="dl"><div class="dm">even \(i\): the factor depends only on \(y\)</div><div class="dw">Symmetric.</div></div>
+ <div class="dl"><div class="dm">\(\Pi^{x,y}(t)=a_x(t)\cdot b_y(t)\)</div><div class="dw">Group the odd and even factors.</div></div>
+ <div class="dl key"><div class="dm">\(\Pr[X=x,Y=y\mid\Pi_{\le j}=t]\propto\mu_X(x)a_x(t)\cdot\mu_Y(y)b_y(t)\)</div><div class="dw">Bayes with a product prior. The posterior is a product of a function of \(x\) and a function of \(y\), i.e. \(X\) and \(Y\) stay independent (Corollary 5).</div></div>
+</div>
+<div class="keyidea">🔑 Here \(a_x(t)\) measures how much Alice “likes” transcript \(t\) on input \(x\). It is <b>not</b> a probability distribution over transcripts by itself; only the product \(a_x(t)b_y(t)\) is.</div>
+</div>
+
+<h3 id="s2-coins">Independence of random coins</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 12</span>
+<p><b>Independence of random coins</b></p>
+<div class="thm"><div class="th">Claim 6</div><div class="tb">For any private-coin protocol \(\pi\) and \((X,Y)\) over \(\mathcal X\times\mathcal Y\)<br>
+\(I(R_{\mathsf A};YR_{\mathsf B}\mid X\Pi)=0\text{ and }I(R_{\mathsf B};XR_{\mathsf A}\mid Y\Pi)=0.\)</div></div>
+<p><b>Proof</b> HW</p>
+<div class="thm"><div class="th">Corollary 7</div><div class="tb">Assume \(\mathsf A\) speaks at round \(\ell\), then \(I(\Pi_\ell;Y\mid X\Pi_{&lt;\ell})=0\).</div></div>
+<p><b>Proof</b> \(\Pi_\ell\) is function of \((X,\Pi_{&lt;\ell},R_{\mathsf A})\), and by Claim 6 a randomized function of \((X,\Pi_{&lt;\ell})\). \(\square\)</p>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition</span>
+<p>Claim 6 says: once you know Alice's input and everything that was said, Alice's private coins tell you nothing more about Bob's side. This holds for <i>any</i> input distribution, even correlated inputs.</p>
+<p><b>Corollary 7</b> is the form used later: when Alice speaks, her message carries <i>no</i> information about \(Y\) beyond what \(X\) and the history already say.</p>
+</div>
+
+<h3 id="s2-cc">Randomized communication complexity</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 13</span>
+<p><b>Communication complexity</b></p>
+<div class="thm"><div class="th">Definition 8 (Randomized communication complexity)</div><div class="tb">
+<ul style="margin:0"><li>\(\R_\varepsilon(f):=\min\{\CC(\pi)\colon\pi\text{ computes }f\text{ with error }\varepsilon\text{, using private coins}\}\)</li>
+<li>\(\R^{\mathrm{pub}}_\varepsilon(f)\): the same, when public coins are allowed</li></ul></div></div>
+<ul class="sl">
+<li>If \(\varepsilon\) is omitted, then \(\varepsilon=1/3\).</li>
+<li>\(\R^{\mathrm{pub}}_\varepsilon(f)\le\R_\varepsilon(f)\le\Dcc(f)\)</li>
+<li>Fact: \(\R_{\varepsilon+\delta}(f)\le\R^{\mathrm{pub}}_\varepsilon(f)+O(\log n+\log1/\delta)\) &nbsp; (for \(\mathcal X=\mathcal Y=\{0,1\}^n\))</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 The Fact is Newman's theorem: a two-sentence proof</span>
+<p>Fix \(N=O(n/\delta^2)\) public strings \(r_1,\dots,r_N\) sampled independently. For each input \((x,y)\), a Chernoff bound shows that \(\pi\) errs on more than an \(\varepsilon+\delta\) fraction of them with probability \(&lt;2^{-2n}\); a union bound over all \(2^{2n}\) inputs shows that some choice is good for every input at once. Hard-wire that choice: Alice privately picks \(j\in[N]\) uniformly, sends it with \(\log N=O(\log n+\log1/\delta)\) bits, and both run \(\pi\) with \(r_j\).</p>
+<p>Why \(\varepsilon=1/3\) is a safe default: repeating a protocol \(k\) times and taking the majority answer reduces the error to \(2^{-\Omega(k)}\), so any constant below \(\frac12\) gives the same complexity up to a constant factor.</p>
+</div>
+
+<h3 id="s2-eq">Equality, revisited</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 14</span>
+<p><b>Equality, revisited</b></p>
+<div class="thm"><div class="th">Claim 9</div><div class="tb">\(\R^{\mathrm{pub}}_\varepsilon(\EQ_n)\le\lceil\log(1/\varepsilon)\rceil+1\).</div></div>
+<ol>
+<li>Using public coins, sample \(r_1,\ldots,r_k\leftarrow\{0,1\}^n\), for \(k=\lceil\log(1/\varepsilon)\rceil\)</li>
+<li>\(\mathsf A\) sends \(\langle r_1,x\rangle,\ldots,\langle r_k,x\rangle\) &nbsp; (over \(\mathrm{GF}_2\))</li>
+<li>\(\mathsf B\) replies with \(1\) iff \(\langle r_i,x\rangle=\langle r_i,y\rangle\) for every \(i\)</li>
+</ol>
+<ul class="sl">
+<li>\(x=y\): the protocol never errs</li>
+<li>\(x\ne y\): \(\langle r_i,x\rangle=\langle r_i,y\rangle\iff\langle r_i,x-y\rangle=0\), which happens w.p. \(\frac12\)</li>
+<li class="mo">\(\implies\) error \(2^{-k}\le\varepsilon\) &nbsp; \(\square\)</li>
+<li>Private coins: \(\R(\EQ_n)=O(\log n)\) &nbsp; (Newman, or send a random prime \(p\le n^2\) and \(x\bmod p\))</li>
+<li>An <b>exponential gap</b>: \(\Dcc(\EQ_n)=n+1\), but \(\R(\EQ_n)=O(1)\)</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step: why “w.p. \(\frac12\)”</span>
+<div class="deriv">
+ <div class="dl"><div class="dm">\(\langle r,x\rangle=\sum_jr_jx_j\bmod2\)</div><div class="dw">Inner product over \(\mathrm{GF}_2\): the parity of the bits of \(x\) selected by \(r\).</div></div>
+ <div class="dl"><div class="dm">\(\langle r,x\rangle-\langle r,y\rangle=\langle r,x-y\rangle\)</div><div class="dw">Linearity. Let \(z=x-y=x\oplus y\ne0\).</div></div>
+ <div class="dl"><div class="dm">Pick \(j\) with \(z_j=1\); flipping \(r_j\) flips \(\langle r,z\rangle\)</div><div class="dw">This pairs up the \(r\)'s with \(\langle r,z\rangle=0\) and those with \(\langle r,z\rangle=1\). So for uniform \(r\), each value has probability exactly \(\frac12\).</div></div>
+ <div class="dl key"><div class="dm">\(\Pr[\text{all }k\text{ tests pass}]=2^{-k}\)</div><div class="dw">The \(r_i\) are independent. Communication: \(k\) bits from Alice and 1 answer bit from Bob.</div></div>
+</div>
+</div>
+
+<div class="box try"><span class="tag">🧪 Try it: the random-parity test</span>
+<div class="widget" id="eqW">
+<p style="margin-top:0">Pick \(n\), the number of tests \(k\), and how many bits \(x\) and \(y\) differ in. We run the protocol 3000 times with fresh public coins.</p>
+<div class="row"><label>n = <span class="num" id="eqNv">32</span> <input type="range" id="eqN" min="2" max="256" value="32"></label>
+<label>k = <span class="num" id="eqKv">3</span> <input type="range" id="eqK" min="1" max="12" value="3"></label>
+<label>Hamming distance d(x,y) = <span class="num" id="eqDv">1</span> <input type="range" id="eqD" min="0" max="32" value="1"></label></div>
+<div class="row"><button class="pri" id="eqRun">Run 3000 times</button></div>
+<div class="out" id="eqOut"></div>
+</div>
+</div>
+
+<div class="box wrn"><span class="tag">⚠️ Note on slide 14</span>
+<p>The last bullet says \(\R(\EQ_n)=O(1)\), but \(\R\) without “pub” is the private-coin complexity, which the previous bullet says is \(O(\log n)\) (and it is known to be \(\Theta(\log n)\)). The exponential gap \(n+1\) vs \(O(1)\) is for \(\R^{\mathrm{pub}}(\EQ_n)\); with private coins the gap is \(n+1\) vs \(O(\log n)\), still exponential.</p>
+</div>
+
+<h3 id="s2-other">The other examples, revisited</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 15</span>
+<p><b>The other examples, revisited</b></p>
+<ul class="sl">
+<li>\(\textsc{Par}_n\) and \(\textsc{Th}_n\): cheap already deterministically</li>
+<li>Disjointness: randomness does <b>not</b> help
+<div class="thm"><div class="th">Theorem 10 (Kalyanasundaram–Schnitger '92, Razborov '92)</div><div class="tb">\(\R(\DISJ_n)=\Omega(n)\).</div></div></li>
+<li>Lower bounds for randomized protocols are harder: transcripts no longer determine the output, so the rectangles are no longer monochromatic</li>
+<li>This lecture: <b>information-theoretic</b> tools for such lower bounds</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Why Disjointness matters so much</span>
+<p>Disjointness is the “complete problem” of communication lower bounds: a lower bound for it implies lower bounds for streaming (estimating frequency moments), for data structures, for proof complexity and for circuits. The original proofs were combinatorial. The information-theoretic proof that this lecture builds up to (Theorem 23, following Bar-Yossef, Jayram, Kumar and Sivakumar, 2004) has a clean three-part structure: a tiny problem (AND) costs constant information, information adds up over coordinates, and communication is at least information.</p>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">1. Why does Claim 4 require no public coins?</p>
+<details><summary>Show answer</summary>With public coins \(R\), a message depends on \(R\), which both parties share, so the odd-round factors are no longer functions of \(x\) alone. The fix (last bullet) is to fix \(R=r\): for each fixed \(r\) the protocol has only private coins and the claim applies.</details>
+<p class="q">2. With \(k=3\) tests in the Equality protocol, what is the error on inputs that differ in all \(n\) bits?</p>
+<details><summary>Show answer</summary>Still \(2^{-3}=\frac18\). The probability \(\frac12\) per test holds for every nonzero \(x-y\), whatever its weight. Try \(d=n\) in the widget.</details>
+</div>
+</section>
+
+<!-- ===================== PART II ===================== -->
+<h2 class="part" id="part2">Part II · Information Complexity <span style="float:right;font-weight:400">slide 16</span></h2>
+
+<section id="ic">
+<h2 class="sec">Information cost</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 17–22. From slide 18 on, many slides carry a small reminder box in the top-right corner with the definitions of \(\ICext_\mu(\pi)\) and \(\IC_\mu(\pi)\).</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>Instead of counting the bits a protocol sends, count how much <b>information</b> those bits carry about the inputs. A transcript of length \(C\) can reveal at most \(C\) bits of information, so <i>information lower bounds imply communication lower bounds</i> (Claim 12). Information is the better quantity to work with: it has a chain rule, it adds up exactly over independent copies (§5), and it can be bounded transcript by transcript (§4).</p>
+</div>
+
+<h3 id="ic-def">Definition 11: external and internal information cost</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 17</span>
+<p><b>Information cost</b></p>
+<div class="thm"><div class="th">Definition 11 (Information cost)</div><div class="tb">For private-coin protocol \(\pi\) and distribution \(\mu\)
+<ul style="margin:4px 0"><li><b>External</b>: \(\ICext_\mu(\pi):=I(\Pi;XY)\)</li>
+<li><b>Internal</b>: \(\IC_\mu(\pi):=I(\Pi;X|Y)+I(\Pi;Y|X)\)</li></ul>
+where \((X,Y)\leftarrow\mu\) and \(\Pi=\Pi(X,Y)\)</div></div>
+<ul class="sl">
+<li>External: what an <b>observer</b> learns about the inputs</li>
+<li>Internal: what the <b>parties</b> learn about each other's input</li>
+<li>Consider private randomness would not matter:<br>
+\(I(\Pi;X|YR_{\mathsf B})+I(\Pi;Y|XR_{\mathsf A})=I(\Pi;X|Y)+I(\Pi;Y|X)\) &nbsp; (HW)</li>
+<li>For public-coin \(\pi\), the definitions adds \(R\) to the transcript.</li>
+<li>The resulting quantities are the <b>same</b> as in the variant in which \(\mathsf A\) samples \(R\) and sends it as the first message,</li>
+<li>Hence, suffices to consider the private-coin version</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition: who is learning?</span>
+<p><b>External</b> cost: an eavesdropper who knows neither input watches the transcript. How much does she learn about the pair \((X,Y)\)?</p>
+<p><b>Internal</b> cost: Bob already knows \(Y\). How much does the transcript teach <i>him</i> about \(X\)? That is \(I(\Pi;X\mid Y)\). Add the same for Alice. The parties already know a lot, so they learn less than an outsider: \(\IC\le\ICext\) (Claim 12).</p>
+<p><b>The HW line</b> (our reading of “Consider private randomness would not matter”): Bob's own coins are something he knows, so one might define his learning as \(I(\Pi;X\mid YR_{\mathsf B})\). The HW says this changes nothing.</p>
+<p><b>Public coins.</b> Count \(R\) as part of the transcript, so the cost is \(I(R\Pi;XY)\), etc. This is exactly what you get if Alice samples \(R\) privately and sends it first. Since \(R\) is independent of \((X,Y)\), sending it costs no information (\(I(R\Pi;XY)=I(\Pi;XY\mid R)\)), though it does cost communication. That is why private-coin protocols are enough when we only care about information.</p>
+</div>
+
+<h3 id="ic-cc">Claim 12: \(\IC\le\ICext\le\CC\)</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 18</span>
+<p><b>Information vs. communication</b></p>
+<p>What is larger \(\IC_\mu(\pi),\ICext_\mu(\pi),\CC(\pi)\)?</p>
+<div class="thm"><div class="th">Claim 12</div><div class="tb">\(\IC_\mu(\pi)\le\ICext_\mu(\pi)\le\CC(\pi)\).</div></div>
+<p>Proving \(\ICext_\mu(\pi)\le\CC(\pi)\):
+\[\ICext_\mu(\pi)=I(\Pi;XY)\le H(\Pi)\le\CC(\pi)\]</p>
+</div>
+
+<div class="box int"><span class="tag">💡 The two inequalities</span>
+<p>\(I(\Pi;XY)\le H(\Pi)\): you cannot learn more about the inputs than the entropy of what you saw. \(H(\Pi)\le\CC(\pi)\): \(\Pi\) takes at most \(2^{\CC(\pi)}\) values (slide 5), and entropy is at most the log of the support size.</p>
+</div>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 19</span>
+<p><b>Proving \(\IC_\mu(\pi)\le\ICext_\mu(\pi)\)</b></p>
+<p><b>Proof</b> By induction on the number of rounds \(\ell\).</p>
+<ol>
+<li>Base case is trivial.</li>
+<li>Assume \(I(\Pi_{&lt;\ell};XY)\ge I(\Pi_{&lt;\ell};X|Y)+I(\Pi_{&lt;\ell};Y|X)\)</li>
+<li>By chain rule
+\[\begin{aligned}I(\Pi_{\le\ell};XY)&=I(\Pi_{&lt;\ell};XY)+I(\Pi_\ell;XY|\Pi_{&lt;\ell})\\I(\Pi_{\le\ell};X|Y)&=I(\Pi_{&lt;\ell};X|Y)+I(\Pi_\ell;X|Y\Pi_{&lt;\ell})\\I(\Pi_{\le\ell};Y|X)&=I(\Pi_{&lt;\ell};Y|X)+I(\Pi_\ell;Y|X\Pi_{&lt;\ell})\end{aligned}\]</li>
+<li>Hence, it suffices to show
+\[I(\Pi_\ell;XY|\Pi_{&lt;\ell})\ge I(\Pi_\ell;X|Y\Pi_{&lt;\ell})+I(\Pi_\ell;Y|X\Pi_{&lt;\ell})\]</li>
+<li>Assume \(\mathsf A\) speaks in round \(\ell\).
+<ol type="a"><li>\(I(\Pi_\ell;Y|X\Pi_{&lt;\ell})=0\). &nbsp; (Corollary 7.)</li>
+<li>\(I(\Pi_\ell;X|Y\Pi_{&lt;\ell})\le I(\Pi_\ell;XY|\Pi_{&lt;\ell})\)<br>
+(Chain rule: \(I(\Pi_\ell;XY|\Pi_{&lt;\ell})=I(\Pi_\ell;Y|\Pi_{&lt;\ell})+I(\Pi_\ell;X|Y\Pi_{&lt;\ell})\))</li></ol></li>
+</ol>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition for the round-by-round step</span>
+<p>Look at one bit sent by Alice. To Bob it is informative about \(X\) (term (b)); to Alice it is not informative about \(Y\) at all (term (a), Corollary 7: she only uses \(X\) and her own coins). An outside observer learns at least what Bob learns, since \(I(\Pi_\ell;XY|\cdot)\) counts the information about both inputs. Summing over rounds gives \(\IC\le\ICext\). The case where Bob speaks is symmetric.</p>
+</div>
+
+<h3 id="ic-fact">A useful fact (Fact 13)</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 20</span>
+<p><b>A useful fact</b></p>
+<div class="thm"><div class="th">Fact 13</div><div class="tb">
+<ol style="margin:0"><li>If \(A\) and \(B\) are independent, then \(I(A;C|B)\ge I(A;C)\).</li>
+<li>If \(A\) and \(B\) are independent given \(C\), then \(I(A;C|B)\le I(A;C)\).</li>
+<li>If \(B\) is independent of \((A,C)\), then \(I(A;C|B)=I(A;C)\).</li></ol></div></div>
+<p><b>Proof</b> By chain rule, \(I(A;B)+I(A;C|B)=I(A;BC)=I(A;C)+I(A;B|C)\).</p>
+<ol><li>\(I(A;B)=0\)</li><li>\(I(A;B|C)=0\)</li><li>Both conditions of (1) and (2) hold.</li></ol>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step: what each proof line means</span>
+<div class="deriv">
+ <div class="dl"><div class="dm">\(I(A;B)+I(A;C|B)=I(A;C)+I(A;B|C)\)</div><div class="dw">The chain rule for \(I(A;BC)\), expanded with \(B\) first and with \(C\) first.</div></div>
+ <div class="dl"><div class="dm">(1) \(I(A;B)=0\Rightarrow I(A;C|B)=I(A;C)+I(A;B|C)\ge I(A;C)\)</div><div class="dw">The dropped term \(I(A;B|C)\) is \(\ge0\).</div></div>
+ <div class="dl"><div class="dm">(2) \(I(A;B|C)=0\Rightarrow I(A;C|B)=I(A;C)-I(A;B)\le I(A;C)\)</div><div class="dw">The subtracted term \(I(A;B)\) is \(\ge0\).</div></div>
+ <div class="dl key"><div class="dm">(3) \(B\perp(A,C)\Rightarrow\) both</div><div class="dw">\(B\perp(A,C)\) implies \(B\perp A\) and \(B\perp A\mid C\), so (1) and (2) give \(\ge\) and \(\le\).</div></div>
+</div>
+<div class="keyidea">🔑 Conditioning can go either way. Conditioning on something <i>independent</i> of \(A\) can only increase information (example: \(C=A\oplus B\) with \(A,B\) independent bits: \(I(A;C)=0\) but \(I(A;C|B)=1\)). Conditioning on something that is irrelevant once \(C\) is known can only decrease it.</div>
+</div>
+
+<h3 id="ic-prod">Product distributions</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 21</span>
+<p><b>Product distributions</b></p>
+<div class="thm"><div class="th">Claim 14</div><div class="tb">If \(\mu\) is a <b>product</b> distribution, then \(\IC_\mu(\pi)=\ICext_\mu(\pi)\).</div></div>
+<p><b>Proof</b> HW</p>
+</div>
+
+<h3 id="ic-fn">Information complexity of a function</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 22</span>
+<p><b>Information complexity</b></p>
+<div class="thm"><div class="th">Definition 15 (Information complexity)</div><div class="tb">\(\IC_\mu(f,\varepsilon):=\inf_\pi\IC_\mu(\pi)\), where the infimum is over all protocols computing \(f\) with <b>worst-case</b> error \(\varepsilon\).<br>\(\ICext_\mu(f,\varepsilon)\) is defined analogously.</div></div>
+<ul class="sl">
+<li>\(\Pr[\pi(x,y)\ne f(x,y)]\le\varepsilon\) for <b>every</b> \((x,y)\) &nbsp; (not over \(\mu\))</li>
+<li>If \(\varepsilon\) is omitted, then \(\varepsilon=1/3\)</li>
+<li>Infimum (rather than min): the number of rounds is unbounded</li>
+<li>By Claim 12: \(\IC_\mu(f,\varepsilon)\le\ICext_\mu(f,\varepsilon)\le\R_\varepsilon(f)\)</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Two subtleties</span>
+<p><b>Error vs. cost use different distributions.</b> Information is measured under \(\mu\), but correctness is required on <i>every</i> input, including inputs with \(\mu\)-probability 0. This is essential in §4: \(\mu\) there never produces \((1,1)\), yet the protocol must still answer correctly on \((1,1)\), and that is what forces it to reveal information.</p>
+<p><b>Why infimum.</b> With unboundedly many rounds, a protocol can leak less and less information (at the price of more and more communication), so there may be no single protocol achieving the best value.</p>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">1. A protocol where Alice sends her whole input \(x\in\{0,1\}^n\): compute \(\ICext\) and \(\IC\) when \(X=Y\) uniform.</p>
+<details><summary>Show answer</summary>\(\ICext=I(X;XY)=H(X)=n\). \(\IC=I(\Pi;X|Y)+I(\Pi;Y|X)=0+0=0\): Bob already knew \(X\). Correlated inputs can make the internal cost far smaller than the external one.</details>
+<p class="q">2. Why does Claim 12 give \(\IC_\mu(f,\varepsilon)\le\R_\varepsilon(f)\) and not \(\le\R^{\mathrm{pub}}_\varepsilon(f)\) directly?</p>
+<details><summary>Show answer</summary>Information cost is defined for private-coin protocols. Turning a public-coin protocol into a private-coin one (Alice sends \(R\)) keeps the information but lengthens the transcript. (With the public-coin definition, \(I(R\Pi;XY)=I(\Pi;XY|R)\le H(\Pi|R)\le\CC\) gives the public-coin bound too.)</details>
+</div>
+</section>
+
+<!-- ===================== SECTION 3 ===================== -->
+<section id="s3">
+<h2 class="sec">Section 3 · Equality</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 23–26</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>A concrete example where the two notions of information cost are wildly different: for Equality, an outside observer must learn \(n\) bits, but the parties themselves need to learn only \(O(1)\) bits about each other. Internal information is the right measure of “how much the players really had to tell each other”.</p>
+</div>
+
+<h3 id="s3-ext">External information of \(\EQ\)</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 24</span>
+<p><b>External information of \(\EQ\)</b></p>
+<div class="thm"><div class="th">Claim 16</div><div class="tb">There exists \(\mu\) such that \(\ICext_\mu(\EQ_n,0)=n\).</div></div>
+<ul class="sl">
+<li>Let \(\mu\) be uniform over the pairs \(\{(x,x)\colon x\in\{0,1\}^n\}\), and let \(\pi\) be a zero-error protocol</li>
+<li>For \(x\ne x'\) and transcript \(t\):
+\[\Pi^{x,x}(t)&gt;0\implies\Pi^{x',x'}(t)=0\]</li>
+<li>Otherwise, \(\Pi^{x,x'}(t)=a_x(t)b_{x'}(t)&gt;0\), and \(\pi\) errs on \((x,x')\)</li>
+<li>Hence, the transcript determines the input: \(H(XY|\Pi)=0\)</li>
+<li>\(\ICext_\mu(\pi)=I(\Pi;XY)=H(XY)-H(XY|\Pi)=H(XY)=n\) &nbsp; \(\square\)</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition</span>
+<p>This is the fooling-set argument of slide 8, now for randomized zero-error protocols, via the rectangle property of Claim 4. If a transcript \(t\) can occur on both \((x,x)\) and \((x',x')\), then \(a_x(t),b_x(t),a_{x'}(t),b_{x'}(t)\) are all positive, so \(t\) can also occur on \((x,x')\), where its output (1) would be wrong. So each diagonal input has its own transcripts, and the observer can read \(x\) off the transcript. Under \(\mu\), \(x\) is uniform: \(n\) bits.</p>
+</div>
+
+<h3 id="s3-int">Internal information of \(\EQ\)</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 25</span>
+<p><b>Internal information of \(\EQ\)</b></p>
+<div class="thm"><div class="th">Claim 17</div><div class="tb">\(\IC_\mu(\EQ_n,0)\in O(1)\), for every \(\mu\).</div></div>
+<p>Protocol:</p>
+<ol>
+<li>\(\mathsf A\) sends invertible \(M\leftarrow\mathrm{GF}_2^{n\times n}\)</li>
+<li>For \(i=1,\ldots,n\): parties exchange \(M_i\cdot x\) and \(M_i\cdot y\). Stop and output \(0\) if they differ.</li>
+<li>Output \(1\)</li>
+</ol>
+<ul class="sl">
+<li>Correctness: \(x=y\iff x-y=0\iff M(x-y)=0\)</li>
+<li>Intuition for \(\IC_\mu(\EQ_n,0)=O(1)\):
+<ul class="sl"><li>If \(X=Y\), the parties learn only this fact: at most one bit</li>
+<li>If \(X\ne Y\), the protocol stops after \(O(1)\) rounds in expectation</li></ul></li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition: the same bits, different listeners</span>
+<p>\(M_i\) is the \(i\)'th row of \(M\), so \(M_i\cdot x\) is one random parity of \(x\). Since \(M\) is invertible, the \(n\) parities together determine \(x\); this is why the protocol has zero error. Sending \(M\) is expensive in communication (\(n^2\) bits) but free in information: \(M\) is independent of the inputs.</p>
+<p>When \(x=y\), all \(n\) parities are exchanged. An outsider learns \(x\) completely (\(n\) bits), but <b>Bob already knew it</b>: to him the parities say only “equal”. When \(x\ne y\), the vector \(M(x-y)\) is a uniformly random nonzero vector, so its first 1 appears after about 2 rounds on average, and only a constant number of bits about \(x\) were exchanged.</p>
+</div>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 26</span>
+<p><b>Internal information of \(\EQ\), cont.</b></p>
+<ul class="sl">
+<li>Let \(E\) be the indicator for \(X=Y\), and let \(p=\Pr[E=1]\)</li>
+<li class="mo">\[\begin{aligned}I(\Pi;X|Y)&\le I(\Pi E;X|Y)\\&=I(\Pi;X|YE)+I(E;X|Y)\\&\le I(\Pi;X|YE)+H(E)\\&\le p\cdot I(\Pi;X|Y,E=1)+(1-p)\cdot I(\Pi;X|Y,E=0)+1\end{aligned}\]</li>
+<li>\(I(\Pi;X|Y,E=1)=0\) &nbsp; (?)</li>
+<li>\(I(\Pi;X|Y,E=0)\le H(\Pi|E=0)\in O(1)\)</li>
+<li>Hence \(I(\Pi;X|Y)\in O(1)\)</li>
+<li>The same bound holds for \(I(\Pi;Y|X)\) &nbsp; \(\square\)</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step</span>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">\(I(\Pi;X|Y)\le I(\Pi E;X|Y)\)</div><div class="dw">Adding a variable to one side can only increase mutual information (chain rule, the extra term is \(\ge0\)).</div></div>
+ <div class="dl"><div class="dm">\(=I(\Pi;X|YE)+I(E;X|Y)\)</div><div class="dw"><b>Chain rule</b>, with \(E\) first.</div></div>
+ <div class="dl"><div class="dm">\(I(E;X|Y)\le H(E)\le1\)</div><div class="dw">\(E\) is one bit: “the inputs are equal” is worth at most 1 bit.</div></div>
+ <div class="dl"><div class="dm">\(I(\Pi;X|YE)=p\,I(\Pi;X|Y,E{=}1)+(1-p)\,I(\Pi;X|Y,E{=}0)\)</div><div class="dw">Conditional MI is an average over the values of the conditioning variable.</div></div>
+ <div class="dl"><div class="dm">\(I(\Pi;X|Y,E=1)=0\)</div><div class="dw">The slide's “why?”: given \(Y\) and \(E=1\), we know \(X=Y\) exactly, so \(H(X|Y,E=1)=0\) and there is nothing left to learn.</div></div>
+ <div class="dl"><div class="dm">\(I(\Pi;X|Y,E=0)=I(\Pi;X|Y,M,E=0)\le H(\Pi'\mid M,E=0)\)</div><div class="dw">\(\Pi=(M,\Pi')\), where \(\Pi'\) is the exchanged parities. \(M\) is independent of the inputs (and of \(E\)), so it reveals nothing. See the note below.</div></div>
+ <div class="dl key"><div class="dm">\(H(\Pi'\mid M,E=0)\le\mathsf E|\Pi'|=O(1)\)</div><div class="dw">Given \(M\), the transcripts \(\Pi'\) form a prefix-free set, so entropy \(\le\) expected length. Given \(x\ne y\), each round finds a difference with probability about \(\frac12\), so the expected number of rounds (2 bits each) is \(O(1)\).</div></div>
+</div>
+</div>
+
+<div class="box wrn"><span class="tag">⚠️ Note on slide 26</span>
+<p>As written, \(H(\Pi\mid E=0)\) is not \(O(1)\): the transcript includes the random invertible matrix \(M\), which has about \(n^2\) bits of entropy. The bound should be applied to the rest of the transcript given \(M\): \(I(\Pi;X|Y,E=0)=I(\Pi';X|Y,M,E=0)\le H(\Pi'\mid M,E=0)=O(1)\), using that \(M\) is independent of \((X,Y)\).</p>
+</div>
+
+<div class="box try"><span class="tag">🧪 Try it: how many rounds until a difference shows?</span>
+<div class="widget" id="eqrW">
+<p style="margin-top:0">For a fixed pair \(x\ne y\), \(M(x-y)\) is a uniformly random nonzero vector in \(\mathrm{GF}_2^n\). The protocol stops at the first coordinate equal to 1.</p>
+<div class="row"><label>n = <span class="num" id="eqrNv">16</span> <input type="range" id="eqrN" min="1" max="40" value="16"></label></div>
+<div class="out" id="eqrOut"></div>
+</div>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">Under the \(\mu\) of Claim 16 (uniform on the diagonal), what are \(\ICext\) and \(\IC\) of the protocol of Claim 17?</p>
+<details><summary>Show answer</summary>\(\ICext=n\) (Claim 16 applies to every zero-error protocol). \(\IC=0\): under that \(\mu\), \(X=Y\) always, so each party already knows the other's input. The general \(O(1)\) bound covers the worst \(\mu\).</details>
+</div>
+</section>
+
+<!-- ===================== SECTION 4 ===================== -->
+<section id="s4">
+<h2 class="sec">Section 4 · Lower Bound on the Information Cost of AND</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 27–31</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>The smallest possible function: one bit each, compute \(x\wedge y\). Communication-wise it costs 2 bits. The surprise is about information: even under a distribution where the answer is <i>always</i> 0, any correct protocol must reveal a constant amount of information. In §6 this tiny fact, multiplied by \(n\) through additivity (§5), becomes \(\R(\DISJ_n)=\Omega(n)\).</p>
+</div>
+
+<h3 id="s4-bound">The bound (Theorem 18)</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 28</span>
+<p><b>The bound</b></p>
+<ul class="sl">
+<li>\(\AND(x,y):=x\wedge y\) &nbsp; (\(x,y\in\{0,1\}\))</li>
+<li>Let \(\mu\) be uniform over \(\{(0,0),(0,1),(1,0)\}\) &nbsp; (note: \(\AND\equiv0\) on \(\mathrm{Supp}(\mu)\))</li>
+<li class="mo"><div class="thm"><div class="th">Theorem 18</div><div class="tb">Let \(\pi\) compute \(\AND\) with worst-case error \(\varepsilon\). Then \(\IC_\mu(\pi)\ge\Omega(1-5\varepsilon)\).</div></div></li>
+<li>What do we need to prove?</li>
+<li>\(I(\Pi;X|Y)=\frac23I(\Pi;X|Y=0)+\frac13I(\Pi;X|Y=1)=\frac23I(\Pi;X|Y=0)\)</li>
+<li>Similarly, \(I(\Pi;Y|X)=\frac23I(\Pi;Y|X=0)\)</li>
+<li>\(\implies\) We need to lower-bound \(I(\Pi;X|Y=0)+I(\Pi;Y|X=0)\)</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition: why must the protocol leak, if the answer is always 0?</span>
+<p>Under \(\mu\), \(\Pr[Y=0]=\frac23\), and given \(Y=1\) we know \(X=0\) (so \(I(\Pi;X|Y=1)=0\)). That is the first computation on the slide.</p>
+<p>The real point: Alice does not <b>know</b> that \(Y=0\). When her input is 1, she must say something that would let the pair tell \((1,1)\) from \((1,0)\), because on \((1,1)\) the answer is 1 and the protocol must be correct there (worst-case error!). Whatever she says differs, at least a bit, from what she says on input 0. So when \(Y=0\), Bob's posterior about \(X\) moves. The proof makes this quantitative, transcript by transcript.</p>
+</div>
+
+<h3 id="s4-reduce">Reducing to the divergences \(D_X(t)\) and \(D_Y(t)\)</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 29</span>
+<p><b>Lower bounding \(I(\Pi;X|Y=0)+I(\Pi;Y|X=0)\)</b></p>
+<ul class="sl">
+<li>\(\Pi^{x,y}\): transcript distribution on input \((x,y)\)</li>
+<li class="mo">\[\begin{aligned}I(\Pi;X|Y=0)&=\mathsf E_{t\leftarrow\Pi|_{Y=0}}\Big[D\big(p_{X|Y=0,\Pi=t}\,\|\,p_{X|Y=0}\big)\Big]\\&\ge\Pr[X=0|Y=0]\cdot\mathsf E_{t\leftarrow\Pi^{0,0}}\Big[D\big(p_{X|Y=0,\Pi=t}\,\|\,p_{X|Y=0}\big)\Big]\\&=\frac12\cdot\mathsf E_{t\leftarrow\Pi^{0,0}}\Big[\underbrace{D(p_{X|Y=0,\Pi=t}\|p_{X|Y=0})}_{D_X(t)}\Big]\end{aligned}\]</li>
+<li>Similarly, \(I(\Pi;Y|X=0)\ge\frac12\cdot\mathsf E_{t\leftarrow\Pi^{0,0}}\Big[\underbrace{D((p_{Y|X=0,\Pi=t}\|p_{Y|X=0})}_{D_Y(t)}\Big]\)</li>
+<li>Hence, \(I(\Pi;X|Y=0)+I(\Pi;Y|X=0)\ge\frac12\cdot\mathsf E_{t\leftarrow\Pi^{0,0}}\big[D_X(t)+D_Y(t)\big]\)</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step</span>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">\(I(\Pi;X|Y=0)=\mathsf E_{t\leftarrow\Pi|_{Y=0}}D\big(p_{X|Y=0,\Pi=t}\|p_{X|Y=0}\big)\)</div><div class="dw"><b>Lecture 6, Claim 2</b>, in the world where \(Y=0\): mutual information is the expected distance of the posterior on \(X\) from its prior.</div></div>
+ <div class="dl"><div class="dm">\(\Pi|_{Y=0}=\tfrac12\Pi^{0,0}+\tfrac12\Pi^{1,0}\)</div><div class="dw">Given \(Y=0\), \(X\) is a fair bit under \(\mu\).</div></div>
+ <div class="dl"><div class="dm">\(\mathsf E_{t\leftarrow\Pi|_{Y=0}}[\cdot]\ge\tfrac12\,\mathsf E_{t\leftarrow\Pi^{0,0}}[\cdot]\)</div><div class="dw">Drop the \(\Pi^{1,0}\) half; the terms are divergences, so \(\ge0\).</div></div>
+ <div class="dl key"><div class="dm">Sum: \(\ge\tfrac12\mathsf E_{t\leftarrow\Pi^{0,0}}[D_X(t)+D_Y(t)]\)</div><div class="dw">The same for \(I(\Pi;Y|X=0)\), also with transcripts drawn on input \((0,0)\). Now everything is measured on the single input \((0,0)\).</div></div>
+</div>
+<div class="keyidea">🔑 Why focus on input \((0,0)\)? It is the one input that lies in both “worlds” (\(Y=0\) and \(X=0\)), so one distribution of transcripts serves both terms.</div>
+</div>
+
+<h3 id="s4-good">Good transcripts reveal information</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 30</span>
+<p><b>Good transcripts reveal information</b> &nbsp; <span class="ui" style="font-size:13px;color:var(--muted)">(reminder box: \(D_X(t)=D(p_{X|Y=0,\Pi=t}\|p_{X|Y=0})\), \(D_Y(t)=D(p_{Y|X=0,\Pi=t}\|p_{Y|X=0})\))</span></p>
+<p>Recall: \(\Pi^{x,y}(t)=a_x(t)\cdot b_y(t)\), where \(a_x(t)=\prod_{i\text{ odd}}\Pr[\mathsf A(x)\text{ sends }m_i\mid m_{&lt;i}]\)<br>
+and \(b_y(t)=\prod_{i\text{ even}}\Pr[\mathsf B(y)\text{ sends }m_i\mid m_{&lt;i}]\)</p>
+<div class="thm"><div class="th">Claim 19</div><div class="tb">For every transcript \(t\): \(\Pr[X=0\mid\Pi=t,Y=0]=\frac1{1+a_1(t)/a_0(t)}\).</div></div>
+<p><b>Proof</b>
+\[\begin{aligned}\Pr[X=0|\Pi=t,Y=0]&=\frac{\Pr[X=0,\Pi=t|Y=0]}{\Pr[\Pi=t|Y=0]}\\&=\frac{a_0(t)b_0(t)}{a_0(t)b_0(t)+a_1(t)b_0(t)}=\frac1{1+\frac{a_1(t)}{a_0(t)}}\ \square\end{aligned}\]</p>
+<ol>
+<li>\(\tfrac{a_1(t)}{a_0(t)}\le\tfrac12\) &nbsp;<span class="pill" style="background:var(--chk-bg);color:var(--chk-bd);border-color:var(--chk-bd)">Good transcript</span>&nbsp; \(\quad\implies\Pr[X=0|\Pi=t,Y=0]\ge\tfrac23\)</li>
+<li style="list-style:none">\(\quad\implies\) \(D_X(t)\ge c:=D(\mathrm{Bern}(\tfrac23)\|\mathrm{Bern}(\tfrac12))&gt;0\)</li>
+<li>\(\frac{b_1(t)}{b_0(t)}\le\frac12\implies D_Y(t)\ge c\)</li>
+</ol>
+</div>
+
+<div class="box int"><span class="tag">💡 Intuition</span>
+<p>The ratio \(a_1(t)/a_0(t)\) says how much more (or less) likely Alice's part of \(t\) is when \(x=1\) than when \(x=0\). Bob's factor \(b_0(t)\) cancels because \(Y=0\) is fixed. If the ratio is at most \(\frac12\), then seeing \(t\) makes \(X=0\) at least twice as likely as \(X=1\): the posterior is \(\ge\frac23\), far from the prior \(\frac12\). That distance is a fixed constant:
+\[c=D\big(\mathrm{Bern}(\tfrac23)\|\mathrm{Bern}(\tfrac12)\big)=\tfrac23\log\tfrac43+\tfrac13\log\tfrac23\approx0.0817\text{ bits}.\]
+(A posterior further from \(\frac12\) gives a larger divergence, so “\(\ge\frac23\)” gives “\(\ge c\)”.) A transcript is <b>good</b> if Alice's ratio or Bob's ratio is \(\le\frac12\).</p>
+</div>
+
+<div class="box try"><span class="tag">🧪 Try it: from Alice's likelihood ratio to information</span>
+<div class="widget" id="andW">
+<p style="margin-top:0">Slide the ratio \(a_1(t)/a_0(t)\) and see Bob's posterior on \(X\) (given \(Y=0\)) and the divergence \(D_X(t)\).</p>
+<div class="row"><label>a₁(t)/a₀(t) = <span class="num" id="andRv">0.50</span> <input type="range" id="andR" min="0" max="400" value="50"></label></div>
+<div class="row"><label>error ε = <span class="num" id="andEv">0.05</span> <input type="range" id="andE" min="0" max="20" value="5"></label></div>
+<div class="out" id="andOut"></div>
+</div>
+</div>
+
+<h3 id="s4-bad">Bad transcripts are unlikely</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 31</span>
+<p><b>Bad transcripts are unlikely</b></p>
+<ul class="sl">
+<li>Let \(\mathcal B\) be transcripts \(t\) with \(\frac{a_1(t)}{a_0(t)}&gt;\frac12\) <b>and</b> \(\frac{b_1(t)}{b_0(t)}&gt;\frac12\)</li>
+<li>Let \(\mathcal B_b\): bad transcripts with output \(b\)</li>
+<li>\(\Pi^{0,0}(\mathcal B_1)\le\varepsilon\) &nbsp; (?)</li>
+<li>\(\Pi^{1,1}(\mathcal B_0)=\sum_{t\in\mathcal B_0}a_1(t)b_1(t)\ge\frac14\sum_{t\in\mathcal B_0}a_0(t)b_0(t)=\frac14\Pi^{0,0}(\mathcal B_0)\)</li>
+<li>\(\implies\) \(\Pi^{0,0}(\mathcal B_0)\le4\varepsilon\)</li>
+</ul>
+<p>Putting it all together
+\[\begin{aligned}I(\Pi;X|Y=0)+I(\Pi;Y|X=0)&\ge\frac12\cdot\mathsf E_{t\leftarrow\Pi^{0,0}}\big[D_X(t)+D_Y(t)\big]\\&\ge\frac12\cdot\Pr_{t\leftarrow\Pi^{0,0}}[t\notin\mathcal B]\cdot c\ge\frac c2\cdot(1-5\varepsilon)\end{aligned}\]
+Hence, \(\IC_\mu(\pi)\ge\frac23\cdot\frac c2\cdot(1-5\varepsilon)\) &nbsp; \(\square\)</p>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step: where correctness is used</span>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">\(\Pi^{0,0}(\mathcal B_1)\le\varepsilon\)</div><div class="dw">The slide's “why?”: \(\AND(0,0)=0\), so a transcript with output 1 is an error on input \((0,0)\), which happens with probability \(\le\varepsilon\).</div></div>
+ <div class="dl"><div class="dm">On \(\mathcal B\): \(a_1(t)b_1(t)&gt;\tfrac12a_0(t)\cdot\tfrac12b_0(t)\)</div><div class="dw">Multiply the two “bad” inequalities. This is the rectangle property at work: the factors for \((1,1)\) are Alice's \(x=1\) factor and Bob's \(y=1\) factor.</div></div>
+ <div class="dl"><div class="dm">\(\Pi^{1,1}(\mathcal B_0)\ge\tfrac14\Pi^{0,0}(\mathcal B_0)\)</div><div class="dw">Sum over \(t\in\mathcal B_0\).</div></div>
+ <div class="dl"><div class="dm">\(\Pi^{1,1}(\mathcal B_0)\le\varepsilon\Rightarrow\Pi^{0,0}(\mathcal B_0)\le4\varepsilon\)</div><div class="dw">\(\AND(1,1)=1\), so output 0 on \((1,1)\) is an error. Input \((1,1)\) has probability 0 under \(\mu\); this is where <b>worst-case</b> error is essential.</div></div>
+ <div class="dl"><div class="dm">\(\Pr_{t\leftarrow\Pi^{0,0}}[t\notin\mathcal B]\ge1-5\varepsilon\)</div><div class="dw">\(\mathcal B=\mathcal B_0\cup\mathcal B_1\), total mass \(\le\varepsilon+4\varepsilon\).</div></div>
+ <div class="dl"><div class="dm">\(t\notin\mathcal B\Rightarrow D_X(t)+D_Y(t)\ge c\)</div><div class="dw">A good transcript has at least one good ratio (slide 30).</div></div>
+ <div class="dl key"><div class="dm">\(\IC_\mu(\pi)\ge\tfrac23\cdot\tfrac c2(1-5\varepsilon)=\tfrac c3(1-5\varepsilon)\)</div><div class="dw">Combine with slides 28–29. For \(\varepsilon&lt;\frac15\) this is a positive constant.</div></div>
+</div>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">1. Why can't the proof use error over \(\mu\) instead of worst-case error?</p>
+<details><summary>Show answer</summary>Under \(\mu\) the answer is always 0, so the protocol “output 0” has zero error over \(\mu\) and reveals nothing. The step \(\Pi^{1,1}(\mathcal B_0)\le\varepsilon\) needs correctness on \((1,1)\), which \(\mu\) never samples.</details>
+<p class="q">2. Why does \(\Pi^{0,0}(\mathcal B_0)\le4\varepsilon\) and not \(\le\varepsilon\)?</p>
+<details><summary>Show answer</summary>On bad transcripts we only know \(\Pi^{1,1}(t)\ge\frac14\Pi^{0,0}(t)\). So an error mass \(\le\varepsilon\) on \((1,1)\) allows up to \(4\varepsilon\) on \((0,0)\). Adding \(\mathcal B_1\)'s \(\varepsilon\) gives the 5 in \(1-5\varepsilon\).</details>
+</div>
+</section>
+
+<!-- ===================== SECTION 5 ===================== -->
+<section id="s5">
+<h2 class="sec">Section 5 · Additivity of Information Cost</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 32–39. Several slides carry a reminder box: \(\IC_\mu(\pi)=I(\Pi;X|Y)+I(\Pi;Y|X)\).</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>Solving \(n\) independent copies of a problem should cost \(n\) times as much. For communication this “direct sum” question is subtle. For internal information it is <b>exactly true</b>, and the proof is a beautiful simulation argument: given a protocol for \(n\) copies, build a protocol for one copy that leaks only a \(\frac1n\) fraction of the information. In §6 the same simulation turns a Disjointness protocol into an AND protocol.</p>
+</div>
+
+<h3 id="s5-task">The task \(f^n\)</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 33</span>
+<p><b>The task \(f^n\)</b></p>
+<ul class="sl">
+<li>Fix a function \(f\colon\mathcal X\times\mathcal Y\mapsto\mathcal Z\)</li>
+<li>Let \(f^n\) be the task:
+<ul class="sl"><li>Solve \(n\) copies of \(f\): given \(x=(x_1,\ldots,x_n)\) and \(y=(y_1,\ldots,y_n)\), output \((f(x_1,y_1),\ldots,f(x_n,y_n))\)</li>
+<li><b>Marginal</b> error: each coordinate is wrong w.p. at most \(\varepsilon\)</li></ul></li>
+<li>Question: how does \(\IC_{\mu^n}(f^n,\varepsilon)\) compare to \(n\cdot\IC_\mu(f,\varepsilon)\)?</li>
+<li class="mo">(\(\IC_{\mu^n}(f^n,\varepsilon)\) is an abuse of notation: <b>not</b> all copies together should be correct with probability \(1-\varepsilon\))</li>
+<li>Easy: \(\IC_{\mu^n}(f^n,\varepsilon)\le n\cdot\IC_\mu(f,\varepsilon)\) for every \(\mu\).</li>
+<li class="mo">HW</li>
+<li>Hard: \(\IC_{\mu^n}(f^n,\varepsilon)\ge n\cdot\IC_\mu(f,\varepsilon)\) for every \(\mu\).</li>
+<li class="mo">Proof plan: <b>embed</b> a copy of \(f\) in a protocol for \(n\) copies, paying only \(1/n\) of its information</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Why marginal error</span>
+<p>Running \(n\) independent protocols, each with error \(\varepsilon\), makes each coordinate correct with probability \(1-\varepsilon\), but all of them together only with probability about \((1-\varepsilon)^n\). Requiring “all correct w.p. \(1-\varepsilon\)” would break the easy direction. The marginal version is also all that the embedding needs.</p>
+</div>
+
+<h3 id="s5-embed">Embedding one copy</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 34</span>
+<p><b>Embedding one copy</b></p>
+<ul class="sl">
+<li>Fix \(\pi\) that solves \(f^n\) under \(\mu^n\)</li>
+<li>How to solve a single copy \(f(U,V)\)?</li>
+<li class="mo"><figure>
+<svg viewBox="-40 -20 560 150" width="520" aria-label="Twelve coordinates for X (top) and Y (bottom); coordinate j holds U and V">
+<g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
+<text x="-30" y="32">X</text><text x="-30" y="100">Y</text>
+<g stroke="currentColor" fill="none">
+<rect x="0" y="12" width="480" height="32"/><rect x="0" y="80" width="480" height="32"/></g>
+<g stroke="currentColor"><line x1="40" y1="12" x2="40" y2="44"/><line x1="80" y1="12" x2="80" y2="44"/><line x1="120" y1="12" x2="120" y2="44"/><line x1="160" y1="12" x2="160" y2="44"/><line x1="200" y1="12" x2="200" y2="44"/><line x1="240" y1="12" x2="240" y2="44"/><line x1="280" y1="12" x2="280" y2="44"/><line x1="320" y1="12" x2="320" y2="44"/><line x1="360" y1="12" x2="360" y2="44"/><line x1="400" y1="12" x2="400" y2="44"/><line x1="440" y1="12" x2="440" y2="44"/>
+<line x1="40" y1="80" x2="40" y2="112"/><line x1="80" y1="80" x2="80" y2="112"/><line x1="120" y1="80" x2="120" y2="112"/><line x1="160" y1="80" x2="160" y2="112"/><line x1="200" y1="80" x2="200" y2="112"/><line x1="240" y1="80" x2="240" y2="112"/><line x1="280" y1="80" x2="280" y2="112"/><line x1="320" y1="80" x2="320" y2="112"/><line x1="360" y1="80" x2="360" y2="112"/><line x1="400" y1="80" x2="400" y2="112"/><line x1="440" y1="80" x2="440" y2="112"/></g>
+<rect x="160" y="12" width="40" height="32" fill="#7f86e6" opacity=".6"/><rect x="160" y="80" width="40" height="32" fill="#7f86e6" opacity=".6"/>
+<text x="173" y="33">U</text><text x="173" y="101">V</text>
+<rect x="156" y="6" width="48" height="112" fill="none" stroke="#d33" stroke-width="2" rx="5"/>
+<text x="176" y="-4">j</text>
+</g></svg>
+<figcaption>The handout's picture: \(n\) coordinates, with the embedded copy \((U,V)\) at coordinate \(j\) (red frame).</figcaption></figure></li>
+<li>Sample \(j\leftarrow[n]\), and embed \((U,V)\) in the \(j\)'th coordinate</li>
+<li>“Make up” values for \(X_{-j},Y_{-j}\) according to \(\mu\)</li>
+</ul>
+</div>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 35</span>
+<p><b>First attempt</b></p>
+<ul class="sl">
+<li>Sample \(X_{-j},Y_{-j}\) publicly (one party samples and sends to the other)</li>
+<li class="mo"><span class="ui" style="font-size:14px;color:var(--muted)">[Picture: all coordinates except \(j\) shaded, in both rows.]</span></li>
+<li>Suppose in \(\pi\), \(\mathsf A\) sends \(X_1\oplus\ldots\oplus X_n\) &nbsp; (\(X_j\)'s are uniform bits)</li>
+<li>Originally \(I(\Pi;X\mid Y)=I(\Pi;X)=1\), so we need \(I(\Pi';U\mid V)\le1/n\)</li>
+<li>But \(I(\Pi'=(X_1\oplus\ldots\oplus X_n,X_{-j});X_j)=1\)</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Why the first attempt fails</span>
+<p>The \(n\)-copy protocol \(\pi\) leaks only 1 bit about all of \(X\) (the parity), so a good one-copy protocol should leak only about \(\frac1n\) bit about \(U\). But if the other coordinates \(X_{-j}\) are public, they are part of the new transcript \(\Pi'\), and together with the parity they reveal \(X_j=U\) completely. Making up a coordinate publicly hands the other party a key to decode the embedded one.</p>
+</div>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 36</span>
+<p><b>The solution</b></p>
+<ul class="sl">
+<li>Publicly sample about half the coordinates from \(X_{-j}\) and the rest from \(Y_{-j}\)</li>
+<li class="mo"><span class="ui" style="font-size:14px;color:var(--muted)">[Picture: alternating coordinates shaded, some in the \(X\) row, the others in the \(Y\) row.]</span></li>
+<li>Technically convenient solution: publicly sample \(X_{&gt;j}\) and \(Y_{&gt;j}\)</li>
+<li class="mo"><span class="ui" style="font-size:14px;color:var(--muted)">[Picture: the \(X\) row shaded <b>left</b> of \(j\), the \(Y\) row shaded <b>right</b> of \(j\).]</span></li>
+<li>\(\mathsf A\) samples \(X_{&gt;j}\) given \(Y_{&gt;j}\), \(\mathsf B\) samples \(Y_{&gt;j}\) given \(X_{&gt;j}\) &nbsp; (private randomness)</li>
+</ul>
+</div>
+
+<div class="box wrn"><span class="tag">⚠️ Note on slide 36</span>
+<p>The text says “publicly sample \(X_{&gt;j}\) and \(Y_{&gt;j}\)” and “\(\mathsf B\) samples \(Y_{&gt;j}\) given \(X_{&gt;j}\)”. The picture on the same slide, Protocol 20 on the next slide, and the proof of Claim 21 all use <b>\(X_{&lt;j}\) and \(Y_{&gt;j}\)</b>: publicly sample \(X_{&lt;j}\) and \(Y_{&gt;j}\); Alice samples \(X_{&gt;j}\) given \(Y_{&gt;j}\); Bob samples \(Y_{&lt;j}\) given \(X_{&lt;j}\). This is probably a leftover from renaming the index.</p>
+</div>
+
+<div class="box try"><span class="tag">🧪 Try it: who knows what in the embedding</span>
+<div class="widget" id="embW">
+<p style="margin-top:0">Coordinates of \(X\) (top) and \(Y\) (bottom). Blue: the embedded inputs \(u,v\). Red: publicly sampled. Orange: sampled privately by Alice; teal: sampled privately by Bob.</p>
+<div class="row"><label>n = <span class="num" id="embNv">12</span> <input type="range" id="embN" min="2" max="20" value="12"></label>
+<label>j = <span class="num" id="embJv">5</span> <input type="range" id="embJ" min="1" max="12" value="5"></label>
+<button id="embMode">Show: the solution</button></div>
+<svg id="embSvg" viewBox="0 0 640 150" width="100%"></svg>
+<div class="out" id="embOut"></div>
+</div>
+</div>
+
+<div class="box int"><span class="tag">💡 Why the solution works</span>
+<p>Alice's private coordinates \(X_{&gt;j}\) never appear in the transcript, and nor do Bob's \(Y_{&lt;j}\). For every coordinate \(k\ne j\), exactly one of \(X_k,Y_k\) is public, and the other is sampled privately by its owner conditioned on it, so the pair \((X_k,Y_k)\) still has the right distribution \(\mu\). Public \(X\)-coordinates (left of \(j\)) protect Bob's secrets there, and public \(Y\)-coordinates (right of \(j\)) protect Alice's. Bob's information about \(u\) is then the information \(\pi\) leaks about \(X_j\) given \(Y\) and \(X_{&lt;j}\), which is the \(j\)'th term of the chain rule for \(I(\Pi;X|Y)\).</p>
+</div>
+
+<h3 id="s5-proto">The embedding protocol (Protocol 20)</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 37</span>
+<p><b>The embedding protocol \(\pi'\)</b></p>
+<div class="thm alg"><div class="th">Protocol 20 (\(\pi'\))</div><div class="tb">Given: a protocol \(\pi\) on \(\mathcal X^n\times\mathcal Y^n\) and \(\mu\). Inputs: \(\mathsf A\) holds \(u\), \(\mathsf B\) holds \(v\).
+<ol style="margin:4px 0"><li>Publicly sample \(j\leftarrow[n]\), \(\mathbf x_{&lt;j}\leftarrow\mu_X^{j-1}\) and \(\mathbf y_{&gt;j}\leftarrow\mu_Y^{n-j}\)</li>
+<li>\(\mathsf A\) sets \(\mathbf x_j=u\) and privately samples \(\mathbf x_k\leftarrow\mu_{X|Y=Y_k}\) for \(k&gt;j\)</li>
+<li>\(\mathsf B\) sets \(\mathbf y_j=v\) and privately samples \(\mathbf y_k\leftarrow\mu_{Y|X=X_k}\) for \(k&lt;j\)</li>
+<li>Run \(\pi(\mathbf x,\mathbf y)\).</li></ol></div></div>
+<ul class="sl">
+<li>Let \((X,Y,J)\) be the value of \((\mathbf x,\mathbf y,j)\) in a random execution of \(\pi'\) on input according to \((u,v)\sim\mu\)</li>
+<li>The transcript of \(\pi'\) is \(\Pi'=(J,X_{&lt;J},Y_{&gt;J},\Pi)\)</li>
+<li>\((X,Y)\sim\mu^n\) and \((X_J,Y_J)=(u,v)\)</li>
+<li>If \(\pi\) solves \(f^n\) with (marginal) error \(\varepsilon\), then a post-processing of \(\pi'\) computes \(f\) with (worst-case) error \(\varepsilon\)</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Reading the protocol</span>
+<p>\(\mu_X\) and \(\mu_Y\) are the marginals of \(\mu\); \(\mu_{X|Y=y}\) is the conditional. Public coins are fine here: by the remark after Definition 11, Alice can sample \((j,\mathbf x_{&lt;j},\mathbf y_{&gt;j})\) herself and send it, which costs no information because it is independent of \((u,v)\). That is why the public part appears in the transcript \(\Pi'\).</p>
+<p><b>Correctness.</b> For <i>any fixed</i> \((u,v)\), the input \((\mathbf x,\mathbf y)\) given to \(\pi\) has \(j\)'th coordinate \((u,v)\). Since \(\pi\) is correct on each coordinate with probability \(1-\varepsilon\) for every input, outputting the \(j\)'th output (“post-processing”) is correct with probability \(1-\varepsilon\). For information we use the statement “\((X,Y)\sim\mu^n\)”, which holds when \((u,v)\sim\mu\).</p>
+</div>
+
+<h3 id="s5-ic">Claim 21: the embedding leaks a \(\frac1n\) fraction</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 38</span>
+<p><b>Information cost of \(\pi'\)</b></p>
+<div class="thm"><div class="th">Claim 21 (Embedding)</div><div class="tb">For <b>every</b> distribution \(\mu\) on \(\mathcal X\times\mathcal Y\) and protocol \(\pi\) on \(\mathcal X^n\times\mathcal Y^n\): \(\IC_\mu(\pi')\le\frac1n\cdot\IC_{\mu^n}(\pi)\).</div></div>
+<p>We bound \(I(\Pi';U|V)\); the bound on \(I(\Pi';V|U)\) is analogous.
+\[\begin{aligned}I(\Pi';U|V)&=I(JX_{&lt;J}Y_{&gt;J}\Pi;X_J|Y_J)\\&=I(JX_{&lt;J}Y_{&gt;J};X_J|Y_J)+I(\Pi;X_J|Y_J\,J\,X_{&lt;J}\,Y_{&gt;J})\\&=I(\Pi;X_J|Y_J\,J\,X_{&lt;J}\,Y_{&gt;J})\\&\le I(\Pi;X_J|Y\,J\,X_{&lt;J}).\end{aligned}\]
+Ineq. by Fact 13.1 (\(X_J\) and \(Y_{&lt;J}\) are independent given \((Y_{\ge J},J,X_{&lt;J})\)).</p>
+<p>And,
+\[I(\Pi;X_J|Y\,J\,X_{&lt;J})=\frac1n\sum_{j=1}^nI(\Pi;X_j|YX_{&lt;j})=\frac1nI(\Pi;X|Y).\ \square\]</p>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step</span>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">\(I(\Pi';U|V)=I(JX_{&lt;J}Y_{&gt;J}\Pi;X_J|Y_J)\)</div><div class="dw">\(U=X_J\), \(V=Y_J\), and \(\Pi'=(J,X_{&lt;J},Y_{&gt;J},\Pi)\).</div></div>
+ <div class="dl"><div class="dm">\(=I(JX_{&lt;J}Y_{&gt;J};X_J|Y_J)+I(\Pi;X_J|Y_J\,J\,X_{&lt;J}Y_{&gt;J})\)</div><div class="dw"><b>Chain rule</b>, public part first.</div></div>
+ <div class="dl"><div class="dm">\(I(JX_{&lt;J}Y_{&gt;J};X_J|Y_J)=0\)</div><div class="dw">The public part is sampled independently of \((u,v)\): \(J\) is uniform and the other coordinates are i.i.d. from \(\mu\), independent of coordinate \(J\).</div></div>
+ <div class="dl"><div class="dm">\(\le I(\Pi;X_J|Y\,J\,X_{&lt;J})\)</div><div class="dw">Add \(Y_{&lt;J}\) to the conditioning. <b>Fact 13(1)</b> with \(A=X_J\), \(B=Y_{&lt;J}\), \(C=\Pi\), all conditioned on \((Y_{\ge J},J,X_{&lt;J})\): coordinates are independent under \(\mu^n\), so \(Y_{&lt;J}\) (which depends only on \(X_{&lt;J}\) and private coins) is independent of \(X_J\).</div></div>
+ <div class="dl"><div class="dm">\(=\frac1n\sum_jI(\Pi;X_j|Y X_{&lt;j})\)</div><div class="dw">\(J\) is uniform on \([n]\) and independent of \((X,Y)\) and of how \(\pi\) runs on them, so conditioning on \(J\) averages over \(j\).</div></div>
+ <div class="dl key"><div class="dm">\(=\frac1nI(\Pi;X|Y)\)</div><div class="dw"><b>Chain rule</b>: \(I(\Pi;X|Y)=\sum_jI(\Pi;X_j|Y X_{&lt;j})\). The same argument with the roles reversed gives \(I(\Pi';V|U)\le\frac1nI(\Pi;Y|X)\); add them.</div></div>
+</div>
+<div class="keyidea">🔑 The proof never uses that \(\pi\) is <i>correct</i>. Claim 21 holds for every protocol on \(n\)-tuples, which is exactly why it can be applied to Disjointness in §6.</div>
+</div>
+
+<h3 id="s5-add">Corollary 22: additivity</h3>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 39</span>
+<p><b>Additivity</b></p>
+<div class="thm"><div class="th">Corollary 22 (Additivity)</div><div class="tb">For <b>every</b> distribution \(\mu\): \(\IC_{\mu^n}(f^n,\varepsilon)=n\cdot\IC_\mu(f,\varepsilon)\).</div></div>
+<p><b>Proof</b> “\(\le\)”: HW. For “\(\ge\)”:</p>
+<ul class="sl">
+<li>Let \(\pi''\) be the protocol that outputs the \(j\)'th output of \(\pi'\)</li>
+<li>\(\IC_\mu(\pi')=\IC_\mu(\pi'')\) for every \(\mu\)</li>
+<li>Assume \(\pi\) computes \(f^n\) over \(\mu^n\) with error \(\varepsilon\)</li>
+<li class="mo">\(\implies\) \(\pi''\) computes \(f\) over \(\mu\) with error \(\varepsilon\).</li>
+<li class="mo">\(\implies\) \(\IC_\mu(f,\varepsilon)\le\IC_\mu(\pi')\le\IC_{\mu^n}(\pi)/n\) &nbsp; (Claim 21)</li>
+<li>Take the infimum over \(\pi\) &nbsp; \(\square\)</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Two comments</span>
+<p><b>\(\IC(\pi')=\IC(\pi'')\).</b> \(\pi''\) has the same transcript as \(\pi'\); only the output rule differs, and information cost depends only on the transcript.</p>
+<p><b>“Over \(\mu^n\)” / “over \(\mu\)”.</b> Error here is worst-case (marginal) error, as in Definition 15 and slide 33; the distributions only indicate where information is measured. Information is <b>exactly additive</b>; for communication the analogous statement is a much harder question.</p>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">1. In the first attempt (slide 35), what is \(I(\Pi';U\mid V)\) for the parity protocol, and what does the solution give?</p>
+<details><summary>Show answer</summary>First attempt: 1 bit. Solution: if \(j&lt;n\), the coordinate \(X_n\) is private to Alice and uniform, so the parity is independent of \(X_j\) given everything public: 0 bits. If \(j=n\), all of \(X_{&lt;n}\) is public and the parity reveals \(X_n\): 1 bit. Averaging over \(j\): \(\frac1n\), exactly \(\frac1nI(\Pi;X|Y)\).</details>
+<p class="q">2. Why does Bob sample \(Y_k\) for \(k&lt;j\) from \(\mu_{Y|X=X_k}\) rather than from \(\mu_Y\)?</p>
+<details><summary>Show answer</summary>So that \((X_k,Y_k)\sim\mu\) even when \(\mu\) is not a product distribution. Otherwise the input to \(\pi\) would not be distributed as \(\mu^n\), and both the correctness and the information analysis would fail.</details>
+</div>
+</section>
+
+<!-- ===================== SECTION 6 ===================== -->
+<section id="s6">
+<h2 class="sec">Section 6 · Lower Bound for Disjointness</h2>
+<p class="ui" style="color:var(--muted);font-size:14px">Slides 40–42</p>
+
+<div class="box mot"><span class="tag">🎯 Motivation</span>
+<p>Everything comes together. \(\DISJ_n(x,y)=\neg\bigvee_i\AND(x_i,y_i)\): disjointness asks whether <i>some</i> coordinate has \(x_i=y_i=1\). Embed one AND into a Disjointness instance whose other coordinates never have \((1,1)\); then Disjointness of the whole instance is just \(\neg\AND\) of the embedded pair. By Claim 21 the AND protocol costs \(\frac1n\) of the Disjointness protocol; by Theorem 18 it costs \(\Omega(1)\). So Disjointness costs \(\Omega(n)\).</p>
+</div>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 41</span>
+<p><b>Disjointness is hard</b></p>
+<div class="thm"><div class="th">Theorem 23</div><div class="tb">For every \(n\) exists \(\eta\) with \(\IC_{\eta,\varepsilon}(\DISJ_n)\in\Omega\big(n(1-5\varepsilon)\big)\) for every \(\varepsilon&lt;1/5\).</div></div>
+<ul class="sl">
+<li>By Claim 12, \(\R_\varepsilon(\DISJ_n)\in\Omega\big(n(1-5\varepsilon)\big)\) for every \(\varepsilon&lt;1/5\).</li>
+<li>For \(\varepsilon=1/3\), reduce the error to \(&lt;1/5\) by \(O(1)\) repetitions (and take majority).</li>
+<li class="mo">\(\implies\) \(\R(\DISJ_n)=\Omega(n)\)</li>
+</ul>
+</div>
+
+<div class="box int"><span class="tag">💡 Reading Theorem 23</span>
+<p>\(\IC_{\eta,\varepsilon}(\DISJ_n)\) means \(\IC_\eta(\DISJ_n,\varepsilon)\) in the notation of Definition 15. The distribution is \(\eta=\mu^n\), where \(\mu\) is the AND distribution of §4 (uniform on \(\{00,01,10\}\)). Under \(\eta\) the sets are <i>always disjoint</i>, yet a correct protocol must reveal \(\Omega(n)\) bits about them, again because it must also be correct on intersecting inputs.</p>
+<p>Repetition: running the protocol \(k=O(1)\) times with fresh coins and taking the majority drives the error from \(\frac13\) below \(\frac15\), multiplying the communication by a constant. So \(\R(\DISJ_n)=\R_{1/3}(\DISJ_n)=\Omega(n)\), the Kalyanasundaram–Schnitger / Razborov theorem of slide 15.</p>
+</div>
+
+<div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 42</span>
+<p><b>Proving Theorem 23</b></p>
+<ul class="sl">
+<li>Let \(\pi\) compute \(\DISJ_n\) with error \(\varepsilon\), and let \(\mu\) be uniform over \(\{(0,0),(0,1),(1,0)\}\).</li>
+<li>Let \(\pi'\) be Protocol 20 (w.r.t. \(\pi\) and \(\mu\)), and let \(\pi''\) output the <b>negation</b> of \(\pi'\)'s output</li>
+<li>By Claim 21, \(\IC_\mu(\pi'')\le\IC_{\mu^n}(\pi)/n\).</li>
+<li>Claim: \(\pi''\) computes \(\AND\) with error \(\varepsilon\)</li>
+<li class="mo"><b>Proof</b> The emulated coordinates in \((\mathbf x,\mathbf y)\) are never \((1,1)\) \(\implies\) \(\DISJ_n(X,Y)=\neg\AND(u,v)\)</li>
+<li>Hence, by Theorem 18: \(\IC_\mu(\pi'')\in\Omega(1-5\varepsilon)\)</li>
+<li>Conclude that \(\IC_{\mu^n}(\pi)\in\Omega(n(1-5\varepsilon))\) &nbsp; \(\square\)</li>
+</ul>
+</div>
+
+<div class="box stp"><span class="tag">🔍 Step-by-step: the whole lower bound in one chain</span>
+<div class="deriv reveal">
+ <div class="dl"><div class="dm">\(\pi''\) computes \(\AND\) with worst-case error \(\varepsilon\)</div><div class="dw">For any fixed \((u,v)\): the made-up coordinates come from \(\mu\), which never produces \((1,1)\), so \(\DISJ_n(\mathbf x,\mathbf y)=\neg\AND(u,v)\). \(\pi\) is correct on \((\mathbf x,\mathbf y)\) w.p. \(\ge1-\varepsilon\), and \(\pi''\) negates.</div></div>
+ <div class="dl"><div class="dm">\(\IC_\mu(\pi'')\ge\frac c3(1-5\varepsilon)\)</div><div class="dw"><b>Theorem 18</b>.</div></div>
+ <div class="dl"><div class="dm">\(\IC_\mu(\pi'')=\IC_\mu(\pi')\le\frac1n\IC_{\mu^n}(\pi)\)</div><div class="dw"><b>Claim 21</b>, which holds for every \(\pi\), correct for \(f^n\) or not.</div></div>
+ <div class="dl"><div class="dm">\(\IC_{\mu^n}(\pi)\ge\frac{c}{3}\,n(1-5\varepsilon)\)</div><div class="dw">Combine. Theorem 23 with \(\eta=\mu^n\).</div></div>
+ <div class="dl key"><div class="dm">\(\CC(\pi)\ge\IC_{\mu^n}(\pi)=\Omega(n(1-5\varepsilon))\)</div><div class="dw"><b>Claim 12</b>.</div></div>
+</div>
+<div class="keyidea">🔑 Why not just apply Corollary 22? A Disjointness protocol outputs a <i>single</i> bit, not the \(n\) values of \(\AND^n\), so it does not solve \(\AND^n\). Claim 21 is the right tool because it holds for every protocol.</div>
+</div>
+
+<div class="box chk"><span class="tag">✅ Check yourself</span>
+<p class="q">1. What goes wrong if \(\mu\) could produce \((1,1)\)?</p>
+<details><summary>Show answer</summary>A made-up coordinate could be \((1,1)\); then \(\DISJ_n(\mathbf x,\mathbf y)=0\) regardless of \((u,v)\), and \(\pi''\) would learn nothing about \(\AND(u,v)\) from \(\pi\)'s output.</details>
+<p class="q">2. Plug in numbers: with \(c\approx0.0817\) and \(\varepsilon=0.1\), what lower bound on \(\CC(\pi)\) does the chain give for \(n=1000\)?</p>
+<details><summary>Show answer</summary>\(\frac c3\cdot n\cdot(1-5\varepsilon)\approx0.0272\cdot1000\cdot0.5\approx13.6\) bits. The constants are small, but the bound grows linearly in \(n\), which is the point.</details>
+</div>
+</section>
+
+<!-- ===================== BACK MATTER ===================== -->
+<h2 class="part" id="back">Back matter</h2>
+
+<section id="notes">
+<h2 class="sec">Notes on the slides: everything flagged on this page</h2>
+<p>Nothing on the slides has been silently changed. The blue boxes reproduce the slides as written, including the items below.</p>
+<table class="cov">
+<tr><th>Slide</th><th>Issue</th><th>Type</th></tr>
+<tr><td>1</td><td>The title (and the running footer) says “Lecture 16”; in the course this is the communication-complexity lecture, file L7_CC.</td><td>Title</td></tr>
+<tr><td>11</td><td>The claim writes \(\Pi^{xy}\); everywhere else the notation is \(\Pi^{x,y}\).</td><td>Notation</td></tr>
+<tr><td>14</td><td><b>“\(\Dcc(\EQ_n)=n+1\), but \(\R(\EQ_n)=O(1)\)”</b>: \(\R\) is the private-coin complexity, which is \(\Theta(\log n)\) (the bullet above says \(O(\log n)\)). The \(O(1)\) bound is for \(\R^{\mathrm{pub}}(\EQ_n)\).</td><td><b>Likely error</b></td></tr>
+<tr><td>17</td><td>“Consider private randomness would not matter” is garbled; it presumably means “private randomness does not matter”. “The definitions adds” should be “the definitions add”.</td><td>Wording</td></tr>
+<tr><td>26</td><td><b>\(I(\Pi;X|Y,E=0)\le H(\Pi|E=0)\in O(1)\)</b>: the transcript contains the random matrix \(M\) (about \(n^2\) bits), so \(H(\Pi|E=0)\) is not \(O(1)\). The bound should condition on \(M\): \(I(\Pi;X|Y,E=0)\le H(\Pi'\mid M,E=0)=O(1)\). The step \(I(\Pi;X|Y,E=1)=0\) carries a “why?” mark; the reason is given here.</td><td><b>Gap</b></td></tr>
+<tr><td>29</td><td>An extra parenthesis in \(D((p_{Y|X=0,\Pi=t}\|p_{Y|X=0})\).</td><td>Typo</td></tr>
+<tr><td>31</td><td>\(\Pi^{0,0}(\mathcal B_1)\le\varepsilon\) carries a “why?” mark; the reason (output 1 on \((0,0)\) is an error) is given here.</td><td>Gap (intended)</td></tr>
+<tr><td>35</td><td>“Originally \(I(\Pi;X|Y)=I(\Pi;X)=1\)” assumes the \(X_j\) are uniform and independent of \(Y\) (a product \(\mu\)); this is implicit.</td><td>Implicit assumption</td></tr>
+<tr><td>36</td><td><b>“publicly sample \(X_{&gt;j}\) and \(Y_{&gt;j}\)” and “\(\mathsf B\) samples \(Y_{&gt;j}\) given \(X_{&gt;j}\)”</b>: the picture, Protocol 20 and Claim 21 use \(X_{&lt;j}\) (public) and \(Y_{&lt;j}\) (Bob's private). Probably left over from renaming the index.</td><td><b>Likely error</b></td></tr>
+<tr><td>39</td><td>“Computes \(f^n\) over \(\mu^n\) with error \(\varepsilon\)” could be read as error averaged over \(\mu^n\); the definitions (slides 22, 33) require worst-case (marginal) error.</td><td>Ambiguity</td></tr>
+<tr><td>41</td><td>\(\IC_{\eta,\varepsilon}(\DISJ_n)\) is not the notation of Definition 15 (\(\IC_\eta(\DISJ_n,\varepsilon)\)), and \(\eta\) is not specified in the statement (the proof uses \(\eta=\mu^n\)).</td><td>Notation</td></tr>
+</table>
+</section>
+
+<section id="resources">
+<h2 class="sec">Further resources</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Communication_complexity" target="_blank" rel="noopener">Communication complexity (Wikipedia)</a>: the model, Equality, randomized protocols, Newman's theorem (§§1–2).</li>
+<li><a href="https://dblp.org/rec/journals/jcss/Bar-YossefJKS04.html" target="_blank" rel="noopener">Z. Bar-Yossef, T. S. Jayram, R. Kumar, D. Sivakumar, “An information statistics approach to data stream and communication complexity”, JCSS 68(4), 2004</a>: the paper behind §§4–6 (information cost of AND, direct sum, Disjointness).</li>
+<li><a href="https://eccc.weizmann.ac.il/report/2011/123/" target="_blank" rel="noopener">M. Braverman, “Interactive information complexity”, ECCC TR11-123</a>: internal information complexity in general, including exact additivity.</li>
+<li><a href="https://www.cambridge.org/universitypress/subjects/computer-science/algorithmics-complexity-computer-algebra-and-computational-g/communication-complexity-and-applications" target="_blank" rel="noopener">A. Rao and A. Yehudayoff, <i>Communication Complexity and Applications</i> (Cambridge, 2020)</a>: a textbook covering deterministic and randomized protocols, information, the randomized complexity of Disjointness, and compression.</li>
+<li>The slides credit lecture notes by Rotem Oshman.</li>
+</ul>
+</section>
+
+<section id="coverage">
+<h2 class="sec">Slide-by-slide coverage</h2>
+<p>Every slide of the handout and where it appears on this page.</p>
+<table class="cov">
+<tr><th>Slide</th><th>Content</th><th>On this page</th></tr>
+<tr><td>1</td><td>Title (Lecture 16 on the slide), footnote crediting Rotem Oshman's notes</td><td>Page header</td></tr>
+<tr><td>2</td><td>Part I: Communication Complexity</td><td><a href="#part1">Part I heading</a></td></tr>
+<tr><td>3</td><td>Section 1: Deterministic Protocols</td><td><a href="#s1">§1 heading</a></td></tr>
+<tr><td>4</td><td>Two-party protocols: inputs, rounds, bits, ending, odd messages, transcript, output, computing \(f\)</td><td><a href="#s1-proto">§1 · Two-party protocols</a></td></tr>
+<tr><td>5</td><td>Definition 1 (\(\CC\), \(\Dcc\)), the question, trivial protocol, \(2^{\CC}\) transcripts</td><td><a href="#s1-cc">§1 · Communication complexity</a></td></tr>
+<tr><td>6</td><td>Examples: Parity, Threshold, Equality, Disjointness</td><td><a href="#s1-ex">§1 · Examples</a></td></tr>
+<tr><td>7</td><td>Claim 2 (rectangles), \(\mathcal A_t,\mathcal B_t\), partial transcripts, proof, consequences</td><td><a href="#s1-rect">§1 · Rectangles</a></td></tr>
+<tr><td>8</td><td>Theorem 3 (\(\Dcc(\EQ_n)=n+1\)), proof, fooling set for Disjointness</td><td><a href="#s1-eq">§1 · Equality is hard</a></td></tr>
+<tr><td>9</td><td>Section 2: Randomized Protocols</td><td><a href="#s2">§2 heading</a></td></tr>
+<tr><td>10</td><td>Private/public coins, independence, messages, transcript and output as rv's, worst-case error, \(\CC\)</td><td><a href="#s2-def">§2 · Randomized protocols</a></td></tr>
+<tr><td>11</td><td>Claim 4 (\(a_x(t)b_y(t)\)), generalization, cross pairs, Corollary 5 and proof, fixed public coins</td><td><a href="#s2-rect">§2 · Rectangles, randomized</a></td></tr>
+<tr><td>12</td><td>Claim 6 (HW), Corollary 7 and proof</td><td><a href="#s2-coins">§2 · Independence of coins</a></td></tr>
+<tr><td>13</td><td>Definition 8 (\(\R_\varepsilon\), \(\R^{\mathrm{pub}}_\varepsilon\)), default \(\varepsilon\), ordering, Newman's Fact</td><td><a href="#s2-cc">§2 · Randomized CC</a></td></tr>
+<tr><td>14</td><td>Claim 9 (public-coin Equality), protocol, analysis, private coins, exponential gap</td><td><a href="#s2-eq">§2 · Equality, revisited</a></td></tr>
+<tr><td>15</td><td>Par/Th cheap; Theorem 10 (KS, Razborov); why randomized bounds are harder; this lecture's plan</td><td><a href="#s2-other">§2 · Other examples</a></td></tr>
+<tr><td>16</td><td>Part II: Information Complexity</td><td><a href="#part2">Part II heading</a></td></tr>
+<tr><td>17</td><td>Definition 11 (external/internal cost), interpretations, private randomness (HW), public coins</td><td><a href="#ic-def">Information cost · Definition 11</a></td></tr>
+<tr><td>18</td><td>Which is larger; Claim 12; proof of \(\ICext\le\CC\)</td><td><a href="#ic-cc">Information cost · Claim 12</a></td></tr>
+<tr><td>19</td><td>Proof of \(\IC\le\ICext\) by induction on rounds</td><td><a href="#ic-cc">Information cost · Claim 12</a></td></tr>
+<tr><td>20</td><td>Fact 13 (three parts) and proof</td><td><a href="#ic-fact">Information cost · A useful fact</a></td></tr>
+<tr><td>21</td><td>Claim 14 (product distributions), proof HW</td><td><a href="#ic-prod">Information cost · Product distributions</a></td></tr>
+<tr><td>22</td><td>Definition 15 (\(\IC_\mu(f,\varepsilon)\)), worst-case error, default \(\varepsilon\), infimum, \(\IC\le\ICext\le\R_\varepsilon\)</td><td><a href="#ic-fn">Information cost · Information complexity</a></td></tr>
+<tr><td>23</td><td>Section 3: Equality</td><td><a href="#s3">§3 heading</a></td></tr>
+<tr><td>24</td><td>Claim 16 (\(\ICext=n\)) and proof</td><td><a href="#s3-ext">§3 · External</a></td></tr>
+<tr><td>25</td><td>Claim 17 (\(\IC=O(1)\)), protocol with invertible \(M\), correctness, intuition</td><td><a href="#s3-int">§3 · Internal</a></td></tr>
+<tr><td>26</td><td>Proof of Claim 17 via the indicator \(E\)</td><td><a href="#s3-int">§3 · Internal</a></td></tr>
+<tr><td>27</td><td>Section 4: Lower Bound on the Information Cost of AND</td><td><a href="#s4">§4 heading</a></td></tr>
+<tr><td>28</td><td>\(\AND\), \(\mu\), Theorem 18, reduction to \(Y=0\) / \(X=0\)</td><td><a href="#s4-bound">§4 · The bound</a></td></tr>
+<tr><td>29</td><td>\(\Pi^{x,y}\); lower bound via \(D_X(t),D_Y(t)\) on input \((0,0)\)</td><td><a href="#s4-reduce">§4 · Reducing to \(D_X,D_Y\)</a></td></tr>
+<tr><td>30</td><td>Recall \(a_x,b_y\); Claim 19 and proof; good transcripts (with the “Good transcript” balloon); constant \(c\)</td><td><a href="#s4-good">§4 · Good transcripts</a></td></tr>
+<tr><td>31</td><td>Bad transcripts \(\mathcal B,\mathcal B_b\); mass \(\le5\varepsilon\); putting it together</td><td><a href="#s4-bad">§4 · Bad transcripts</a></td></tr>
+<tr><td>32</td><td>Section 5: Additivity of Information Cost</td><td><a href="#s5">§5 heading</a></td></tr>
+<tr><td>33</td><td>The task \(f^n\), marginal error, question, abuse of notation, easy (HW) and hard directions, proof plan</td><td><a href="#s5-task">§5 · The task \(f^n\)</a></td></tr>
+<tr><td>34</td><td>Embedding one copy: picture, random \(j\), made-up coordinates</td><td><a href="#s5-embed">§5 · Embedding one copy</a></td></tr>
+<tr><td>35</td><td>First attempt: public \(X_{-j},Y_{-j}\), picture, parity counterexample</td><td><a href="#s5-embed">§5 · Embedding one copy</a></td></tr>
+<tr><td>36</td><td>The solution: split public coordinates, pictures, private sampling</td><td><a href="#s5-embed">§5 · Embedding one copy</a></td></tr>
+<tr><td>37</td><td>Protocol 20; random execution \((X,Y,J)\); transcript \(\Pi'\); distribution; correctness via post-processing</td><td><a href="#s5-proto">§5 · Protocol 20</a></td></tr>
+<tr><td>38</td><td>Claim 21 and proof</td><td><a href="#s5-ic">§5 · Claim 21</a></td></tr>
+<tr><td>39</td><td>Corollary 22 (additivity) and proof via \(\pi''\)</td><td><a href="#s5-add">§5 · Corollary 22</a></td></tr>
+<tr><td>40</td><td>Section 6: Lower Bound for Disjointness</td><td><a href="#s6">§6 heading</a></td></tr>
+<tr><td>41</td><td>Theorem 23; consequence for \(\R_\varepsilon\); error reduction; \(\R(\DISJ_n)=\Omega(n)\)</td><td><a href="#s6">§6</a></td></tr>
+<tr><td>42</td><td>Proof of Theorem 23</td><td><a href="#s6">§6</a></td></tr>
+</table>
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+/* ---------- KaTeX ---------- */
+document.addEventListener("DOMContentLoaded", function(){
+  const macros = {"\\CC":"\\operatorname{CC}","\\Dcc":"\\operatorname{D}","\\R":"\\operatorname{R}","\\IC":"\\operatorname{IC}","\\ICext":"\\operatorname{IC}^{\\mathrm{ext}}","\\EQ":"\\textsc{Eq}","\\DISJ":"\\textsc{Disj}","\\AND":"\\textsc{And}"};
+  function doRender(){
+    if (window.renderMathInElement){
+      renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+        macros:macros, throwOnError:false, ignoredTags:["script","noscript","style","textarea","pre","code","svg"]});
+    } else setTimeout(doRender,50);
+  }
+  doRender();
+  initReveal(); initTOC(); initTheme();
+  initFool(); initEqSim(); initEqRounds(); initAND(); initEmb();
+});
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const log2 = x => Math.log(x)/Math.LN2;
+function fmt(x,d=3){ return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toString(); }
+function hbin(p){ return (p<=0||p>=1)?0:-(p*log2(p)+(1-p)*log2(1-p)); }
+function entropy(probs){ let h=0; for(const p of probs) if(p>0) h-=p*log2(p); return h; }
+
+/* ---------- step reveal ---------- */
+function initReveal(){
+  document.querySelectorAll(".reveal").forEach(box=>{
+    const steps=[...box.children];
+    let shown=1;
+    const ctl=document.createElement("div"); ctl.className="revctl";
+    const bNext=document.createElement("button"); bNext.className="pri"; bNext.textContent="Next step ▸";
+    const bAll=document.createElement("button"); bAll.textContent="Show all";
+    const bReset=document.createElement("button"); bReset.textContent="Reset";
+    const cnt=document.createElement("span"); cnt.style.cssText="font:13px Inter,sans-serif;color:var(--muted);align-self:center";
+    ctl.append(bNext,bAll,bReset,cnt); box.after(ctl);
+    function upd(){ steps.forEach((s,i)=>s.classList.toggle("hidden-step",i>=shown)); cnt.textContent=`step ${Math.min(shown,steps.length)} of ${steps.length}`; bNext.disabled=shown>=steps.length; }
+    bNext.onclick=()=>{shown=Math.min(steps.length,shown+1);upd();};
+    bAll.onclick=()=>{shown=steps.length;upd();};
+    bReset.onclick=()=>{shown=1;upd();};
+    upd();
+  });
+  window.addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
+}
+
+/* ---------- TOC highlight ---------- */
+function initTOC(){
+  const links=[...document.querySelectorAll("nav.side a")];
+  const map=new Map(); links.forEach(a=>{const id=a.getAttribute("href").slice(1); const el=$(id); if(el) map.set(el,a);});
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove("active")); const a=map.get(e.target); if(a){a.classList.add("active"); a.scrollIntoView({block:"nearest"});} } });
+  },{rootMargin:"0px 0px -75% 0px"});
+  map.forEach((a,el)=>obs.observe(el));
+}
+function initTheme(){
+  const b=$("themebtn"); if(!b) return;
+  b.onclick=()=>{
+    const r=document.documentElement; const cur=r.getAttribute("data-theme");
+    const sysDark=window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const isDark = cur ? cur==="dark" : sysDark;
+    r.setAttribute("data-theme", isDark?"light":"dark");
+  };
+}
+
+
+/* ---------- §1 fooling sets ---------- */
+function initFool(){
+  const grid=$("foolGrid"); if(!grid) return;
+  const n=3, N=1<<n; let mode="eq", sel=[];
+  const bits=v=>v.toString(2).padStart(n,"0");
+  const f=(x,y)=> mode==="eq" ? (x===y?1:0) : ((x&y)===0?1:0);
+  const inF=(x,y)=> mode==="eq" ? x===y : y===((N-1)^x);
+  function draw(){
+    let h='<table class="adj" style="font-size:11px"><tr><th>x\\y</th>'+[...Array(N)].map((_,y)=>`<th>${bits(y)}</th>`).join("")+"</tr>";
+    for(let x=0;x<N;x++){ h+=`<tr><th>${bits(x)}</th>`;
+      for(let y=0;y<N;y++){
+        const v=f(x,y), fs=inF(x,y);
+        let style=`background:${v?"var(--chk-bg)":"var(--panel)"};cursor:${fs?"pointer":"default"};`;
+        if(fs) style+="outline:2px solid var(--accent);outline-offset:-3px;font-weight:700;";
+        if(sel.length===2){ const [a,b]=sel; if((x===a[0]&&y===b[1])||(x===b[0]&&y===a[1])) style+=`background:${v?"var(--chk-bd)":"var(--wrn-bd)"};color:#fff;`; }
+        if(sel.some(s=>s[0]===x&&s[1]===y)) style+="box-shadow:inset 0 0 0 3px var(--int-bd);";
+        h+=`<td style="${style}" data-x="${x}" data-y="${y}">${v}</td>`; }
+      h+="</tr>"; }
+    grid.innerHTML=h+"</table>";
+    grid.querySelectorAll("td").forEach(td=>td.onclick=()=>{ const x=+td.dataset.x,y=+td.dataset.y; if(!inF(x,y)) return;
+      if(sel.length>=2) sel=[]; if(!sel.some(s=>s[0]===x)) sel.push([x,y]); draw(); });
+    let msg=`Fooling set: ${N} cells, all with value 1. `;
+    if(sel.length===2){ const [a,b]=sel; const c1=f(a[0],b[1]), c2=f(b[0],a[1]);
+      msg+=`Cross cells (${bits(a[0])},${bits(b[1])}) = <b>${c1}</b> and (${bits(b[0])},${bits(a[1])}) = <b>${c2}</b>. `+
+        (c1===0||c2===0?'<span class="good">At least one cross cell is 0, so these two inputs cannot share a transcript (it would be a rectangle containing a 0).</span>':'');
+    } else msg+="Click two highlighted cells.";
+    msg+=`<br>So any deterministic protocol needs ≥ ${N} transcripts with output 1, plus one with output 0: CC ≥ ⌈log₂(${N+1})⌉ = ${Math.ceil(log2(N+1))} = n+1.`;
+    $("foolOut").innerHTML=msg;
+  }
+  document.querySelectorAll("#foolW [data-fool]").forEach(b=>b.onclick=()=>{ mode=b.dataset.fool; sel=[];
+    document.querySelectorAll("#foolW [data-fool]").forEach(c=>c.classList.toggle("pri",c===b)); draw(); });
+  draw();
+}
+
+/* ---------- §2 Equality simulation ---------- */
+function initEqSim(){
+  const N=$("eqN"),K=$("eqK"),D=$("eqD"); if(!N) return;
+  function lab(){ D.max=N.value; if(+D.value>+N.value) D.value=N.value;
+    $("eqNv").textContent=N.value; $("eqKv").textContent=K.value; $("eqDv").textContent=D.value;
+    const k=+K.value;
+    $("eqOut").innerHTML=`Communication: k + 1 = <span class="num">${k+1}</span> bits (vs. n + 1 = ${+N.value+1} deterministically).<br>Predicted error when x ≠ y: 2<sup>−k</sup> = <span class="num">${fmt(Math.pow(2,-k),5)}</span>. <i>Press “Run”.</i>`; }
+  function run(){
+    const n=+N.value,k=+K.value,d=+D.value,T=3000;
+    const x=[...Array(n)].map(()=>Math.random()<.5?1:0); const y=x.slice();
+    const idx=[...Array(n).keys()].sort(()=>Math.random()-.5).slice(0,d); idx.forEach(i=>y[i]^=1);
+    let wrong=0;
+    for(let t=0;t<T;t++){ let eq=true;
+      for(let r=0;r<k&&eq;r++){ let a=0,b=0; for(let i=0;i<n;i++){ if(Math.random()<.5){a^=x[i];b^=y[i];} } if(a!==b) eq=false; }
+      const out=eq?1:0, truth=d===0?1:0; if(out!==truth) wrong++; }
+    lab(); $("eqOut").innerHTML+=`<br>${d===0?"x = y: ":"x ≠ y: "}observed error <span class="num">${fmt(wrong/T,4)}</span> over ${T} runs${d===0?" (the protocol never errs when x = y)":""}.`;
+  }
+  [N,K,D].forEach(e=>e.oninput=lab); $("eqRun").onclick=run; lab();
+}
+
+/* ---------- §3 rounds until difference ---------- */
+function initEqRounds(){
+  const N=$("eqrN"); if(!N) return;
+  function upd(){ const n=+N.value; $("eqrNv").textContent=n;
+    const tot=Math.pow(2,n)-1; let E=0, rows="";
+    for(let i=1;i<=n;i++){ const p=Math.pow(2,n-i)/tot; E+=i*p;
+      if(i<=8) rows+=`<div class="barwrap"><span class="lbl">stop at round ${i}</span><span class="bar" style="width:${p*300}px"></span><span>${fmt(p,4)}</span></div>`; }
+    $("eqrOut").innerHTML=rows+(n>8?`<div style="color:var(--muted)">… (rounds 9–${n} have total probability ${fmt(1-[...Array(8)].reduce((s,_,i)=>s+Math.pow(2,n-i-1)/tot,0),5)})</div>`:"")+
+      `Expected number of rounds: <span class="num">${fmt(E,4)}</span> (→ 2 as n grows). Each round exchanges 2 bits, so given M the rest of the transcript has expected length ≈ ${fmt(2*E,3)} bits, whatever n is.`;
+  }
+  N.oninput=upd; upd();
+}
+
+/* ---------- §4 AND: ratio to information ---------- */
+function initAND(){
+  const R=$("andR"),E=$("andE"); if(!R) return;
+  const c=1-hbin(2/3);
+  function upd(){ const r=R.value/100, e=E.value/100; $("andRv").textContent=r.toFixed(2); $("andEv").textContent=e.toFixed(2);
+    const post=1/(1+r), DX=1-hbin(post), good=r<=0.5;
+    const lb=Math.max(0,c/3*(1-5*e));
+    $("andOut").innerHTML=`Bob's posterior Pr[X=0 | Π=t, Y=0] = 1/(1 + ${r.toFixed(2)}) = <span class="num">${fmt(post,4)}</span> (prior ½)<br>`+
+      `D<sub>X</sub>(t) = D(Bern(${fmt(post,3)}) ‖ Bern(½)) = 1 − h(${fmt(post,3)}) = <span class="num">${fmt(DX,4)}</span> bits<br>`+
+      `<div class="barwrap"><span class="lbl">D<sub>X</sub>(t)</span><span class="bar" style="width:${Math.min(1,DX)*600}px;background:${good?"var(--chk-bd)":"var(--bar2)"}"></span></div>`+
+      `<div class="barwrap"><span class="lbl">c ≈ ${fmt(c,4)}</span><span class="bar" style="width:${c*600}px;background:var(--bar1)"></span></div>`+
+      (good?'<span class="good">Good for Alice (ratio ≤ ½): D<sub>X</sub>(t) ≥ c.</span>':'<span class="bad">Not good for Alice (ratio &gt; ½): this transcript may reveal little about X; it must then be good for Bob or be one of the rare bad transcripts.</span>')+
+      `<br>Theorem 18 with ε = ${e.toFixed(2)}: IC<sub>μ</sub>(π) ≥ (c/3)(1 − 5ε) = <span class="num">${fmt(lb,4)}</span> bits${e>=0.2?' <span class="bad">(vacuous for ε ≥ 1/5)</span>':''}.`;
+  }
+  R.oninput=upd; E.oninput=upd; upd();
+}
+
+/* ---------- §5 embedding picture ---------- */
+function initEmb(){
+  const Nn=$("embN"),J=$("embJ"),M=$("embMode"); if(!Nn) return;
+  let mode="solution";
+  function upd(){ const n=+Nn.value; J.max=n; if(+J.value>n) J.value=n; const j=+J.value;
+    $("embNv").textContent=n; $("embJv").textContent=j; M.textContent= mode==="solution"?"Show: the first attempt":"Show: the solution";
+    const W=Math.min(44,560/n), x0=50, col={emb:"#7f86e6",pub:"#e57373",alice:"#f0a64b",bob:"#3cc3a3"};
+    let s=`<text x="10" y="45" font-family="Inter" font-size="14" fill="currentColor">X</text><text x="10" y="105" font-family="Inter" font-size="14" fill="currentColor">Y</text>`;
+    for(let k=1;k<=n;k++){ const xx=x0+(k-1)*W;
+      let cx,cy;
+      if(k===j){cx=cy="emb";}
+      else if(mode==="first"){cx=cy="pub";}
+      else { cx= k<j?"pub":"alice"; cy= k>j?"pub":"bob"; }
+      s+=`<rect x="${xx}" y="25" width="${W-2}" height="30" fill="${col[cx]}" opacity=".75"/><rect x="${xx}" y="85" width="${W-2}" height="30" fill="${col[cy]}" opacity=".75"/>`;
+      s+=`<text x="${xx+W/2-4}" y="140" font-family="Inter" font-size="11" fill="currentColor">${k}</text>`;
+      if(k===j){ s+=`<text x="${xx+W/2-5}" y="45" font-family="Inter" font-size="13" fill="#fff">u</text><text x="${xx+W/2-5}" y="105" font-family="Inter" font-size="13" fill="#fff">v</text><rect x="${xx-3}" y="18" width="${W+4}" height="104" fill="none" stroke="#d33" stroke-width="2" rx="4"/>`; }
+    }
+    $("embSvg").innerHTML=s;
+    $("embOut").innerHTML= mode==="first"
+      ? `First attempt: everything except coordinate ${j} is public, so it is part of Π′. If π reveals, say, the parity of X, then Π′ reveals u = X<sub>${j}</sub> completely.`
+      : `Public (in Π′): J = ${j}, X<sub>&lt;${j}</sub> and Y<sub>&gt;${j}</sub>. Alice privately samples X<sub>k</sub> ~ μ<sub>X|Y=Y<sub>k</sub></sub> for k &gt; ${j}; Bob privately samples Y<sub>k</sub> ~ μ<sub>Y|X=X<sub>k</sub></sub> for k &lt; ${j}. In every column k ≠ ${j} exactly one entry is public, and the pair (X<sub>k</sub>,Y<sub>k</sub>) is distributed by μ.`;
+  }
+  Nn.oninput=upd; J.oninput=upd; M.onclick=()=>{mode= mode==="solution"?"first":"solution"; upd();}; upd();
+}
+</script>
+</body>
+</html>
