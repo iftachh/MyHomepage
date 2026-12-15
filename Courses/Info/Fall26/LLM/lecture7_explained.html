@@ -321,10 +321,10 @@ table.cov th{background:var(--orig-h)}
 <p><b>Examples</b></p>
 <p>Inputs \(x,y\in\{0,1\}^n\), viewed also as subsets of \([n]\).</p>
 <ul class="sl">
-<li>Parity: \(\textsc{Par}_n(x,y):=\bigoplus_ix_i\oplus\bigoplus_iy_i\)<br>
-\(\mathsf A\) sends \(\bigoplus_ix_i\), and \(\mathsf B\) replies with the output: \(\Dcc(\textsc{Par}_n)\le2\)</li>
-<li>Threshold: \(\textsc{Th}_n(x,y)=1\iff|x|+|y|\ge n\)<br>
-\(\mathsf A\) sends \(|x|\), and \(\mathsf B\) replies with the output: \(\Dcc(\textsc{Th}_n)\le\lceil\log(n+1)\rceil+1\)</li>
+<li>Parity: \(\Par_n(x,y):=\bigoplus_ix_i\oplus\bigoplus_iy_i\)<br>
+\(\mathsf A\) sends \(\bigoplus_ix_i\), and \(\mathsf B\) replies with the output: \(\Dcc(\Par_n)\le2\)</li>
+<li>Threshold: \(\Th_n(x,y)=1\iff|x|+|y|\ge n\)<br>
+\(\mathsf A\) sends \(|x|\), and \(\mathsf B\) replies with the output: \(\Dcc(\Th_n)\le\lceil\log(n+1)\rceil+1\)</li>
 <li>Equality: \(\EQ_n(x,y)=1\iff x=y\)<br>
 Trivial protocol: \(\Dcc(\EQ_n)\le n+1\). <b>Can we do better?</b></li>
 <li>Disjointness: \(\DISJ_n(x,y)=1\iff x\cap y=\emptyset\)<br>
@@ -392,8 +392,8 @@ Trivial protocol: \(\Dcc(\DISJ_n)\le n+1\). <b>Can we do better?</b></li>
 <div class="box chk"><span class="tag">✅ Check yourself</span>
 <p class="q">1. Why does the proof need “at least one more transcript has output 0”, and why does that give \(n+1\) rather than \(n\)?</p>
 <details><summary>Show answer</summary>The \(2^n\) diagonal transcripts all output 1, but \(\EQ_n\) also takes the value 0, so some other transcript exists. With \(2^n+1\) transcripts, \(2^{\CC}\ge2^n+1\) forces \(\CC\ge n+1\) (since \(\CC\) is an integer).</details>
-<p class="q">2. Find a large fooling set for \(\textsc{Th}_n\). What lower bound does it give?</p>
-<details><summary>Show answer</summary>Take \(x_k=1^k0^{n-k}\) and \(y_k=1^{n-k}0^k\), for \(k=0,\dots,n\): \(|x_k|+|y_k|=n\), so the value is 1. For \(k&lt;k'\), \(|x_k|+|y_{k'}|=n-(k'-k)&lt;n\), so a cross pair has value 0. That gives \(n+1\) distinct 1-transcripts, so \(\Dcc(\textsc{Th}_n)\ge\log(n+1)\): the protocol of slide 6 is essentially optimal.</details>
+<p class="q">2. Find a large fooling set for \(\Th_n\). What lower bound does it give?</p>
+<details><summary>Show answer</summary>Take \(x_k=1^k0^{n-k}\) and \(y_k=1^{n-k}0^k\), for \(k=0,\dots,n\): \(|x_k|+|y_k|=n\), so the value is 1. For \(k&lt;k'\), \(|x_k|+|y_{k'}|=n-(k'-k)&lt;n\), so a cross pair has value 0. That gives \(n+1\) distinct 1-transcripts, so \(\Dcc(\Th_n)\ge\log(n+1)\): the protocol of slide 6 is essentially optimal.</details>
 </div>
 </section>
 
@@ -539,7 +539,7 @@ for \(\alpha(t):=\sum_{x'}\mu_X(x')a_{x'}(t)\) and \(\beta(t):=\sum_{y'}\mu_Y(y'
 <div class="box orig"><span class="tag">📘 From the slides</span><span class="slide">Slide 15</span>
 <p><b>The other examples, revisited</b></p>
 <ul class="sl">
-<li>\(\textsc{Par}_n\) and \(\textsc{Th}_n\): cheap already deterministically</li>
+<li>\(\Par_n\) and \(\Th_n\): cheap already deterministically</li>
 <li>Disjointness: randomness does <b>not</b> help
 <div class="thm"><div class="th">Theorem 10 (Kalyanasundaram–Schnitger '92, Razborov '92)</div><div class="tb">\(\R(\DISJ_n)=\Omega(n)\).</div></div></li>
 <li>Lower bounds for randomized protocols are harder: transcripts no longer determine the output, so the rectangles are no longer monochromatic</li>
@@ -1222,7 +1222,7 @@ Ineq. by Fact 13.1 (\(X_J\) and \(Y_{&lt;J}\) are independent given \((Y_{\ge J}
 <script>
 /* ---------- KaTeX ---------- */
 document.addEventListener("DOMContentLoaded", function(){
-  const macros = {"\\CC":"\\operatorname{CC}","\\Dcc":"\\operatorname{D}","\\R":"\\operatorname{R}","\\IC":"\\operatorname{IC}","\\ICext":"\\operatorname{IC}^{\\mathrm{ext}}","\\EQ":"\\textsc{Eq}","\\DISJ":"\\textsc{Disj}","\\AND":"\\textsc{And}"};
+  const macros = {"\\CC":"\\operatorname{CC}","\\Dcc":"\\operatorname{D}","\\R":"\\operatorname{R}","\\IC":"\\operatorname{IC}","\\ICext":"\\operatorname{IC}^{\\mathrm{ext}}","\\EQ":"\\text{E\\small Q}","\\DISJ":"\\text{D\\small ISJ}","\\AND":"\\text{A\\small ND}","\\Par":"\\text{P\\small AR}","\\Th":"\\text{T\\small H}"};
   function doRender(){
     if (window.renderMathInElement){
       renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
